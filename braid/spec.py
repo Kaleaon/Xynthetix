@@ -25,6 +25,12 @@ class Yarn:
     width_mm: float
     linear_density_tex: float | None = None
     modulus_gpa: float | None = None
+    # Yarn thickness (radial build) in mm. For round yarns this equals
+    # width_mm; for flat tapes it is much smaller. Drives the
+    # centreline-diameter convention in braid.geometry (validation R1)
+    # and the finished outer diameter. Optional: without it the
+    # simulator falls back to the bare core diameter.
+    thickness_mm: float | None = None
 
 
 @dataclass(frozen=True)
@@ -112,6 +118,11 @@ def spec_from_dict(data: dict) -> BraidSpec:
         modulus_gpa=(
             _positive(yarn_d["modulus_gpa"], "yarn.modulus_gpa")
             if "modulus_gpa" in yarn_d
+            else None
+        ),
+        thickness_mm=(
+            _positive(yarn_d["thickness_mm"], "yarn.thickness_mm")
+            if "thickness_mm" in yarn_d
             else None
         ),
     )

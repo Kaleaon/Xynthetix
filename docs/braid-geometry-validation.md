@@ -356,3 +356,49 @@ recommended (recommendations only — no code was changed in this run):
 examples/*.braid.json` plus direct calls to `braid.geometry`;
 published values are from an independent scratch implementation of
 P1–P5. No simulator code was modified.*
+
+## 7. Addendum — recommendations implemented, 2026-11-29 (Sunday build)
+
+R1–R5 above are now implemented in simulator 0.2.0
+(`braid/geometry.py`, `braid/spec.py`; spec stays v0 — the new
+`yarn.thickness_mm` field is optional). R6 needed no code change: the
+from-axis convention was already in the spec and is now also stated
+in `angle_from_machine`'s docstring, attached to any exported angle.
+
+Verified against this document's own worked numbers
+(`python -m unittest discover -s tests`, 21 tests, all passing;
+new tests compute the expected values from the published relations,
+not from the simulator):
+
+- **R1 — centreline diameter.** New example
+  `examples/round-yarn-tube-sleeve.braid.json` (16 carriers, 10 mm
+  core, 1.0 mm round PET monofilament, 12 rpm / 377 mm·min⁻¹) gives
+  angle **47.7°** (this doc §3.3: 47.73° at D + w), cover **K = 0.570**
+  (centreline; the §3 standards-bound value at D + 2w was 0.510), and
+  picks **0.255/mm** — nearly unchanged from the bare-core 0.255,
+  because at the centreline the angle rise and the diameter rise
+  almost exactly cancel. The −9 % to −25 % picks shift in §3 is the
+  standards-bound (D + 2w) figure, not the centreline figure; the
+  centreline correction is the smaller, physically argued one.
+- **R2 — jamming reported.** The §4.1 N = 48 row (D = 10 mm,
+  w = 1.0 mm, θ = 45°) now reports `JAMMED`, uncapped f = **1.080**,
+  `D_min` = **10.8 mm**, with K still capped at 1.000 — the
+  infeasibility is visible instead of a silent perfect braid.
+- **R3 — picks defined.** Output and spec now say "same-direction
+  carrier crossings per mm" (A-A-59569's definition), not "yarn
+  crossovers".
+- **R4 — diameter output.** The round-yarn example reports centreline
+  11.00 mm and outer 12.00 mm. Specs without `thickness_mm` report no
+  outer diameter, as before.
+- **R5 — bias direction stated.** Spec Limitations §2 now says the
+  model over-predicts angle (up to ~+15 % at high take-up) and
+  under-predicts cover (up to ~−25 %), per P6.
+
+Backward compatibility: the three pre-existing examples carry no
+`thickness_mm` and reproduce their original numbers exactly
+(tube-sleeve 45.0°, K = 0.591, picks 0.255/mm) — pinned by a test.
+
+Still open from §5: the carrier-schedule question (can the simulator
+emit a machine-ready carrier / take-up schedule?) — design note first,
+code second; it is the next unchecked braiding item in
+`docs/research-queue.md`.

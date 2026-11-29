@@ -350,3 +350,25 @@ below feeds that destination:
   cracked for small systems via actuator-model learning; MuJoCable
   adds Capstan-friction cable routing to MuJoCo — adopt-now for the
   Phase 1 finger sim). Learned-control backlog item checked off.
+- **2026-11-29 (Sun, build & verify — braiding)** — Implemented
+  validation recommendations R1–R5 from
+  `docs/braid-geometry-validation.md` in simulator 0.2.0:
+  `yarn.thickness_mm` (optional, spec stays v0), geometry evaluated
+  at the yarn-centreline diameter `D + t`, jamming reported with
+  uncapped coverage and `D_min` instead of silently capped, picks
+  defined as same-direction carrier crossings, finished outer
+  diameter `D + 2t` reported, and the physical-bias direction stated
+  in the spec (model over-predicts angle up to ~+15%, under-predicts
+  cover up to ~−25%). New example
+  `examples/round-yarn-tube-sleeve.braid.json` reproduces the
+  validation doc's centreline numbers (47.7°, K = 0.570, picks
+  0.255/mm); the three older examples reproduce their original
+  numbers exactly (pinned by test). `cover_factor()` now returns a
+  `CoverResult` instead of a tuple; `BraidResult` gains centreline /
+  outer diameter, uncapped cover, jam flag, `D_min`. Spec doc and
+  validation doc (§7 addendum) updated; README linked. 0 sources
+  newly opened (all numbers re-verified against the already-cited
+  validation sources). Tests: `python -m unittest discover -s tests`
+  — 21 tests (14 old + 7 new), OK. No backlog item checked off — the
+  validation follow-ups were not backlog items; the next braiding
+  item (carrier-schedule design note) stays open.

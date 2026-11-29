@@ -28,6 +28,7 @@ later.
 | `yarn` | object | yes | See below. |
 | `yarn.material` | string | yes | Free text, e.g. `"PET"`, `"UHMWPE"`, `"silicone-coated fibreglass"`. |
 | `yarn.width_mm` | number | yes | Effective yarn width (flat width for tapes/ribbons, diameter for round yarns) in millimetres. Drives cover factor. |
+| `yarn.thickness_mm` | number | no | Yarn thickness (radial build) in millimetres. For round yarns this equals `width_mm`; for flat tapes it is much smaller. Drives the centreline-diameter convention (see Derived quantities) and the finished outer diameter. When absent, geometry is evaluated at the bare core diameter, exactly as in the original v0. |
 | `yarn.linear_density_tex` | number | no | Yarn size in tex (g/km). Used for mass estimates. |
 | `yarn.modulus_gpa` | number | no | Young's modulus of the yarn material. Used only for the first-order stiffness estimate. |
 | `core` | object | yes | The mandrel / skeletal core the braid is laid over. |
@@ -43,18 +44,37 @@ later.
 
 Given the spec, the reference simulator computes:
 
+- **Yarn-centreline diameter** — `D_c = D + t` (core diameter plus
+  yarn thickness), the diameter the yarn path actually runs on. When
+  `thickness_mm` is absent, `D_c = D`. The cable-shield standards bound
+  is `D + 2t`; a real braid lies between `D + t` and `D + 2t`
+  depending on nesting and flattening. All geometry below is evaluated
+  at `D_c`.
+- **Finished outer diameter** — `D + 2t`, reported when thickness is
+  known; the answer to "how thick is the finished braid?".
 - **As-built braid angle** — if machine parameters are present,
-  `tan θ = (carrier surface speed at the core) / (take-up speed)`, where
-  carrier surface speed = carrier rpm × π × core diameter. If machine
-  parameters are absent, the target angle is used.
+  `tan θ = (carrier surface speed at the yarn centreline) / (take-up
+  speed)`, where carrier surface speed = carrier rpm × π × `D_c`. If
+  machine parameters are absent, the target angle is used. θ is always
+  measured from the braid axis — keep that convention attached to any
+  angle exported to a machine schedule or another tool, because part of
+  the wider literature measures from the circumferential direction.
 - **Cover factor** — fraction of the core surface covered by yarn,
   from the standard two-system overlap model:
-  per-direction coverage `f = (N/2 · w) / (π · D · cos θ)` (capped at 1),
-  total `K = 1 − (1 − f)²`. See Limitations.
+  per-direction coverage `f = (N/2 · w) / (π · D_c · cos θ)` (capped at 1),
+  total `K = 1 − (1 − f)²`. The **uncapped** `f` is always reported
+  alongside: `f > 1` is the jamming condition — the yarns cannot all lie
+  in one layer at that angle on that core — and is flagged as JAMMED
+  with the minimum single-layer core diameter
+  `D_min = N·w / (2π cos θ)`. The literal published `K` formula is
+  non-monotonic past `f = 1`, so the cap is kept for `K` and the
+  infeasibility is reported, not hidden. See Limitations.
 - **Yarn consumption** — metres of yarn per metre of finished braid
   = `1 / cos θ` per yarn, × carrier count for the whole braid.
-- **Picks per unit length** — yarn crossovers per millimetre along the
-  axis, proportional to `tan θ / (π · D)` per carrier pair.
+- **Picks per unit length** — same-direction carrier crossings per
+  millimetre along the axis, `P = (N/2) · tan θ / (π · D_c)`, per the
+  A-A-59569 definition. This counts one yarn system's crossings, not
+  every crossover point on the braid.
 - **Braid mass** — when `linear_density_tex` is present:
   yarn length × tex for all carriers.
 - **First-order axial stiffness index** — a normalised estimate scaling
@@ -85,7 +105,13 @@ intend to close them:
 2. **Cover factor is the ideal-helix model.** It ignores yarn flattening,
    nesting between layers, and friction-driven angle drift at the fell
    point. Treat it as ±10–15% until the Phase 0 physical validation
-   (three hand-braided samples) says otherwise.
+   (three hand-braided samples) says otherwise — and note the *direction*
+   of the bias, from Rawal et al.'s own measured check of these same
+   formulas: against physical braids this model family **over-predicts
+   braid angle (up to ~+15% at high take-up speeds) and under-predicts
+   cover factor (up to ~−25%, because real low-twist yarns flatten and
+   cover more)**. Yarn consumption is a lower bound: crimp adds a
+   sub-percent to few-percent length term the model omits by design.
 3. **Stiffness is an index, not a prediction.** Real braided-sleeve
    stiffness depends on inter-yarn friction and jamming at high cover
    factors, which v0 does not model. The Phase 2 angle-sweep dataset
@@ -94,7 +120,26 @@ intend to close them:
    quality variable in DIY braiding; v0 assumes it away. A tension field
    (and per-carrier settings in the spec) is planned for v1.
 5. **Single layer, biaxial only.** Triaxial (axial inlay) yarns and
-   multi-layer braids are v1+.
+   multi-layer braids are v1+. A spec whose per-direction coverage
+   exceeds 1 is reported JAMMED rather than simulated as a second
+   layer — flattening, nesting, or a second layer is real physics the
+   model does not contain.
+
+## Changes — 2026-11-29 (simulator 0.2.0, spec still v0)
+
+Implements validation recommendations R1–R5 from
+[docs/braid-geometry-validation.md](braid-geometry-validation.md)
+(see its §7 addendum for the verified numbers). New optional field
+`yarn.thickness_mm`; geometry now evaluated at the yarn-centreline
+diameter `D + t`; jamming reported with uncapped coverage and
+`D_min`; picks defined as same-direction carrier crossings; finished
+outer diameter reported; physical-bias direction stated in
+Limitations §2 above. `spec_version` stays `0`: the new field is
+optional, and files without it reproduce their original numbers
+exactly. `cover_factor()` now returns a `CoverResult` (total,
+per-direction, uncapped, jammed flag, `D_min`) instead of a tuple,
+and `BraidResult` gains centreline/outer diameter, uncapped cover,
+jam flag, and `D_min` fields.
 
 ## Versioning
 

@@ -17,6 +17,8 @@ Everything in this repository is open source and stays open source.
   its reference simulator (`braid/`), with worked examples (`examples/`)
   and tests (`tests/`). Spec: [docs/braid-spec.md](docs/braid-spec.md).
   Run it: `python -m braid examples/tube-sleeve.braid.json`
+  Geometry is evaluated at the yarn-centreline diameter and jammed
+  specs are flagged, per the [validation](docs/braid-geometry-validation.md).
 - **Roadmap** — the public company roadmap and phase exit criteria:
   [docs/company-roadmap.md](docs/company-roadmap.md).
 
