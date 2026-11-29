@@ -371,4 +371,6 @@ below feeds that destination:
   validation sources). Tests: `python -m unittest discover -s tests`
   — 21 tests (14 old + 7 new), OK. No backlog item checked off — the
   validation follow-ups were not backlog items; the next braiding
-  item (carrier-schedule design note) stays open.
+  item (carrier-schedule design note) stays open. Push verified:
+  remote main c8ce3f6264406faaa4ab4bb1af86ba4b4c075987, message/date
+  match local commit f3ce472.
