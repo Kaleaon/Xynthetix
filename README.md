@@ -31,6 +31,11 @@ Everything in this repository is open source and stays open source.
 - [DEA deep dive](docs/dea-deep-dive.md) — dielectric elastomer
   actuators in depth: geometries, materials, HV drive, lifetime, and
   the honest large-joint gap
+- [The knee-extensor problem](docs/knee-extensor-problem.md) —
+  which actuator classes can actually drive a 100 kg knee: sourced
+  demand (110–200 Nm functional band, 46 mm moment arm), per-class
+  worked counts — electric and McKibben pass, HASEL/DEA/SMA fail,
+  TCP passes on paper and fails on thermodynamics
 - [Sensing & proprioception survey](docs/sensing-proprioception-survey.md) —
   tactile skins, textile/braided sensing, muscle self-sensing, and
   gaps found in our own sensor layer spec

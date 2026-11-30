@@ -82,9 +82,10 @@ below feeds that destination:
       drive voltages and electronics, failure modes, published force
       at human-muscle scale; what a replaceable DEA cartridge implies.
       → `docs/dea-deep-dive.md` (2026-11-23).
-- [ ] Knee-extensor problem: what actuator classes can actually
+- [x] Knee-extensor problem: what actuator classes can actually
       deliver large-joint torque at 100 kg body scale — sourced
       numbers, not vibes.
+      → `docs/knee-extensor-problem.md` (2026-11-30).
 - [ ] TCP / coiled nylon: fabrication, strain/force data, thermal
       efficiency and cooling limits.
 - [ ] HASEL actuators: published performance, drive electronics,
@@ -374,3 +375,34 @@ below feeds that destination:
   item (carrier-schedule design note) stays open. Push verified:
   remote main c8ce3f6264406faaa4ab4bb1af86ba4b4c075987, message/date
   match local commit f3ce472.
+- **2026-11-30 (Mon)** — Added
+  `docs/knee-extensor-problem.md`: the knee-extensor backlog item,
+  worked per class at the 100 kg scale. Demand nailed down from
+  measured literature — stair ascent 116 Nm mean (Costigan 2002),
+  up to 150 Nm functional max; sit-to-stand up to ~197 Nm (Yoshioka
+  2007); squat ~107 Nm (arXiv 2610.41981, Oct 2026) — against a
+  200 Nm / 4,348 N reference peak at a now-measured 46 mm
+  patellar-tendon moment arm (in-vivo biplane X-ray), with a 96 mm
+  tendon excursion and a thigh-length stroke filter (only PAM, TCP,
+  hydraulic, and motor fit directly). Verdicts: electric passes
+  (4× AK10-9 peak = 212 Nm, 3.76 kg; H1/JAXON/BHR8-J1 precedent
+  318–700 Nm) and is the Phase 1 knee; McKibben passes on force
+  (one DMSP-40, 6,000 N, 1M-cycle life — the only proven soft
+  lifetime) with the compressor as the real test; hydraulic passes
+  the joint (one 25 mm bore @ 210 bar = 474 Nm) but the wearable
+  power pack is unsourced; HASEL fails (172 triple-stacks, force
+  collapses 25.3 N → 2 N with stroke); DEA fails (50 units at the
+  new 87 N compression record — which corrects the deep dive's
+  66 N figure, now the tensile record; 133 commercial stacks);
+  TCP passes on paper (81 g fibre) and fails on ~1% efficiency /
+  1–2 Hz cooling; SMA fails (125 wires, 500 A, ~20.6 kW heat,
+  <0.1 Hz). 28 sources cited; headline figures spot-checked by
+  the parent (AK10-9 18/53 Nm on OpenElab, DMSP-40 6,000 N in the
+  Festo datasheet, 81.9 Nm in the arXiv PDF text). Research via a
+  subagent (curl/arXiv API/PDFs; Semantic Scholar + OpenAlex 429'd
+  from this VM). Small dated addendum added to `dea-deep-dive.md`
+  correcting the 66 N record. README linked. Disk: 54 GB free,
+  just under the 55 GB floor — cleared my own 142 MB Hugging Face
+  cache; the 2.4 GB Calibre pile is Joe's, left alone; this run
+  adds only a few KB of text. No code changed; no tests to run.
+  Push: pending verification (see below).

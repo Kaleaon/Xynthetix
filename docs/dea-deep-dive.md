@@ -102,6 +102,17 @@ muscle and the only one with a commercial product lineage:
   **66 N is the largest single-device DEA force we found in a
   primary source for this note.**
 
+  *Addendum 2026-11-30:* the 66 N figure above is now the largest
+  **tensile** single-device force. A stacked-membrane DEA concept
+  (Sens. Actuators A, 2019) generated **87 N compression force**
+  against a 30.7 N/mm spring over 2.8 mm
+  ([ScienceDirect abstract](https://www.sciencedirect.com/science/article/abs/pii/S2352431618301019)).
+  87 N is therefore the largest single-device DEA **compression**
+  force in this repo; the knee-extensor analysis
+  ([knee-extensor-problem.md](knee-extensor-problem.md)) works from
+  that record. Year/volume of the 87 N paper not verified in that
+  pass — cite by URL/title only.
+
 Stack specific work density is quoted at "approaching 13 J/kg" in a
 simulation study citing Carpi and Kovacs
 ([SIMULIA 2013](https://www.3ds.com/assets/invest/2023-11/multi-gpu-computing-abaqus-benchmarking-scaling-multiphysics-13.pdf)) —
