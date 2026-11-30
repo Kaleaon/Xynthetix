@@ -405,4 +405,6 @@ below feeds that destination:
   just under the 55 GB floor — cleared my own 142 MB Hugging Face
   cache; the 2.4 GB Calibre pile is Joe's, left alone; this run
   adds only a few KB of text. No code changed; no tests to run.
-  Push: pending verification (see below).
+  README linked. Push verified: remote main
+  0c8c7b77d0387dd4025271b0940d43b5dd1c669f, message/date match
+  local commit a943aea.
