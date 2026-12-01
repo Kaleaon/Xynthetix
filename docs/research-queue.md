@@ -447,4 +447,6 @@ below feeds that destination:
   changed; no tests to run. README linked. Disk: 54 GB free, just
   under the 55 GB floor — text-only run, a few KB added, nothing
   cleaned (the only own cache left, ~5 MB HF, is already minimal;
-  the Calibre pile is Joe's, left alone).
+  the Calibre pile is Joe's, left alone). Push verified: remote main
+  df6beabc67e8fce57ee3b0404887d2973bc7c7d8, message/date match
+  local commit cd7330c.
