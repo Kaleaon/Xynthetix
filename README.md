@@ -51,6 +51,11 @@ Everything in this repository is open source and stays open source.
   stiffness/weight/cost/repairability with a worked femur example:
   metals tie on specific stiffness, carbon is 3.4× lighter, printed
   polymer cannot be a human-scale femur
+- [Joint design survey](docs/joint-design-survey.md) —
+  bearing joints vs printed ligament/compliant joints: the UTokyo
+  Yoshimura TPU leg read in full, backdrivability as a reducer property,
+  and a worked knee in three constructions — bearings carry the load,
+  ligaments constrain it, bushings are a friction tax at knee scale
 - [Power & thermal budget](docs/power-thermal-budget.md) — heating a
   warm body, battery/runtime arithmetic, and cooling a soft insulated
   body, with a worked reference-body budget

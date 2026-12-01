@@ -102,9 +102,10 @@ below feeds that destination:
 - [x] Skeleton materials comparison: printed polymers, carbon tube,
       aluminium, composites — stiffness/weight/cost/repairability.
       → `docs/skeleton-materials-comparison.md` (2026-11-24).
-- [ ] Joint design survey: bearing joints vs ligament/printed
+- [x] Joint design survey: bearing joints vs ligament/printed
       compliant joints (incl. the UTokyo Yoshimura TPU work), range
       of motion, backdrivability, wear.
+      → `docs/joint-design-survey.md` (2026-12-01).
 - [ ] Scaling laws: how mass, torque, and power scale from ~1.4 m to
       ~2.7 m bodies; where designs break.
 - [ ] Hands: tendon-driven hand prior art (open-source hands),
@@ -408,3 +409,42 @@ below feeds that destination:
   README linked. Push verified: remote main
   0c8c7b77d0387dd4025271b0940d43b5dd1c669f, message/date match
   local commit a943aea.
+- **2026-12-01 (Tue)** — Added
+  `docs/joint-design-survey.md`: the joint-design backlog item,
+  bearing joints vs ligament/printed compliant joints at the 100 kg
+  scale. Yoshimura et al. 2026 (UTokyo, Adv. Intell. Syst.) read in
+  full: printed TPU-95A ligament joints reach human-scale ROM (hip
+  90° flex, knee 150°) and survive 999 cycles without rupture, but
+  the ligament's own constraint torque is only ±1.5 Nm against the
+  200 Nm knee demand, stiffness drifts −13–21% at the joints (−47%
+  in the tendon lattice) over those cycles, ankle plantarflexion is
+  15° vs a 60° human bar, and the stepping demo was partially
+  weight-supported with no full-weight walking shown. Worked knee in
+  three constructions at 200 Nm / 4,348 N: a THK RB 5013
+  crossed-roller bearing passes the static check at ~4.8× margin
+  with ~0.22 Nm friction; an iglide G bushing passes pressure but
+  costs ~4.3 Nm friction (~20× the bearing) plus a wear-distance
+  budget; a printed ligament joint is a constraint, not a load path.
+  Backdrivability is a reducer property, not a bearing one (QDD
+  5.8:1: 103.7 Hz force bandwidth, 0.25 N current-based force
+  sensing; a 294 Nm harmonic needs 46 Nm just to backdrive).
+  Headline findings: no open design publishes a 200 Nm bearing
+  joint (open tops are ~20 Nm Berkeley 6512, ~15 Nm Orbita 3D yaw);
+  the bearing is not the problem at knee scale — the housing,
+  preload, and integration are the unpublished craft. Recommendation:
+  bearing joints for load (crossed-roller/ball in aluminium
+  housings), printed ligaments as secondary constraints/range
+  limiters, QDD where the joint must yield; do not build a Phase 1
+  leg on printed ligament joints alone. 47 sources cited, all
+  opened/read (research via subagent; parent spot-checked the
+  Yoshimura paper and the Berkeley Humanoid Lite paper live, and
+  re-verified the §6 arithmetic: 4,348/20,900 = 0.208,
+  0.5·0.002·4,348·0.05 = 0.22 Nm, 0.10·4,348·0.01 = 4.3 Nm,
+  42 km × 6.30 µm/km ≈ 265 µm). Unverified items flagged in the
+  doc: THK list prices, oscillating-duty L10 life, Yoshimura leg
+  mass/joint torques, any ligament data beyond 999 cycles, harmonic
+  backdrive figure from a distributor-hosted datasheet. No code
+  changed; no tests to run. README linked. Disk: 54 GB free, just
+  under the 55 GB floor — text-only run, a few KB added, nothing
+  cleaned (the only own cache left, ~5 MB HF, is already minimal;
+  the Calibre pile is Joe's, left alone).
