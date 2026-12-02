@@ -488,3 +488,7 @@ below feeds that destination:
   OK. README linked. Disk: 52 GB free, below the 55 GB floor — cleared
   my own 605 MB Hugging Face cache at run start; text-only run, ~55 KB
   added. Push status: see verification commit below.
+  Push verified: remote main
+  dab503d19aa4d79cc7512ca90ee9ce19820bb637, message/date match
+  local commit 855859c; file confirmed on main via contents API
+  (docs/carrier-schedule-design.md, 54,468 bytes).
