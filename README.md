@@ -80,6 +80,10 @@ Everything in this repository is open source and stays open source.
   PET, nylon 6,6, UHMWPE, aramid and Vectran compared from datasheets
   for braided sleeves and tendons, with worked break forces, a buying
   order, and the handling traps for each fibre
+- [Carrier schedule design](docs/carrier-schedule-design.md) — can the
+  simulator emit a machine-ready carrier / take-up schedule? A versioned
+  JSON schedule format with a worked three-segment example, ten emitter
+  validation rules, and the machine-profile gaps it must not invent
 - arXiv sweep, November 2026 — recent-literature updates tied back to
   the docs above: [materials](docs/arxiv-materials-update-2026-11.md),
   [actuators](docs/arxiv-actuators-update-2026-11.md),

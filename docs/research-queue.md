@@ -127,8 +127,9 @@ below feeds that destination:
 - [x] Yarn shortlist for first sleeves: PET, nylon, UHMWPE, aramid —
       friction / abrasion / elasticity comparison from datasheets.
       → `docs/yarn-shortlist-first-sleeves.md` (2026-11-25).
-- [ ] Carrier schedule output: can the simulator emit a machine-ready
+- [x] Carrier schedule output: can the simulator emit a machine-ready
       carrier / take-up schedule? Design note first, code second.
+      → `docs/carrier-schedule-design.md` (2026-12-02).
 
 ### Skin, power & thermal
 - [x] Skin systems survey: silicone casting, 3D-printed elastomers,
@@ -450,3 +451,40 @@ below feeds that destination:
   the Calibre pile is Joe's, left alone). Push verified: remote main
   df6beabc67e8fce57ee3b0404887d2973bc7c7d8, message/date match
   local commit cd7330c.
+- **2026-12-02 (Wed)** — Added
+  `docs/carrier-schedule-design.md`: the carrier-schedule backlog item,
+  design note first (code stage is next, §7 of the note). Verdict: yes —
+  for a constant-diameter, single-layer, biaxial maypole braid the
+  simulator already computes everything a schedule needs except the
+  machine's own transmission numbers; the note proposes a versioned
+  JSON `.schedule.json` format (segments + machine profile + events +
+  validation block), ten emitter validation rules V1–V10, and a
+  six-step implementation plan. Key research finding: no published
+  standard or open format for a machine-readable braiding schedule
+  exists — weaving has WIF (in continuous use since the 1990s, drives
+  computerized looms directly) and braiding has nothing comparable;
+  the nearest things are proprietary (Herzog CAB, Braidsim/TexMind).
+  Worked example on `round-yarn-tube-sleeve` (16 carriers, 10 mm core,
+  1.0 mm PET, centreline 11 mm): the filed 12 rpm / 377 mm·min⁻¹
+  point yields 47.7°, not the filed 45° target — flagged as the
+  mismatch validation rule V8 exists to catch. Three-segment schedule
+  at constant 12 rpm orbit: 35°/592.2, 45°/414.7, 55°/290.4 mm·min⁻¹
+  take-up; 1,000 mm in 2.47 min, 23.1 m yarn, 237 picks; picks/min
+  exactly 96.0 in every segment (R3 identity: picks/min = (N/2) ×
+  orbit rpm, angle-independent). Horn-gear conversion
+  (orbit rpm = horn-gear rpm × 2/G) cross-checked against MMBT's own
+  numbers (300 horn-gear rpm → 600 peaks/min at 16 carriers implies
+  75 rpm orbit, exactly the 8-gear prediction). 44 sources cited, all
+  opened/read (research via subagent; parent re-verified the §3
+  arithmetic independently — picks/mm, take-ups, durations, yarn and
+  cover figures all recompute — re-ran the simulator on the example
+  file: 47.7°, K = 0.570, picks 0.255/mm match; confirmed the MMBT
+  300 rpm / 600 peaks/min figures and the WIF loom-driving claim live
+  on the vendor/spec pages; schema JSON block parses; PII scan clean).
+  Unverified items flagged in the doc: horn-gear ratio needs a second
+  machine's confirmation (Q1), transition allowance 25 mm is a
+  placeholder (Q3), dwell semantics unpublished (Q7). No code changed;
+  tests run anyway: `python -m unittest discover -s tests` — 21 tests,
+  OK. README linked. Disk: 52 GB free, below the 55 GB floor — cleared
+  my own 605 MB Hugging Face cache at run start; text-only run, ~55 KB
+  added. Push status: see verification commit below.
