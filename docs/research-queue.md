@@ -534,4 +534,8 @@ below feeds that destination:
   it was restored via snapshot_download the same morning — do not
   delete it again); text-only run, ~43 KB added plus ~21 MB of
   source PDFs kept in the goal hidden_files research dir.
-  Push status: see verification commit below.
+  Push verified: remote main
+  ca422a234321306c5a2aaddeb8b576f9eabed38c, message/date match
+  local commit 4b62fb1; file confirmed on main via contents API
+  (docs/self-healing-skin-deep-dive.md, 42,350 bytes, blob sha
+  matches local).
