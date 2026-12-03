@@ -63,6 +63,12 @@ Everything in this repository is open source and stays open source.
   vs 3D-printed elastomers, fur/hair attachment, and thickness vs
   tactile transparency, with a worked skin mass budget and the
   sensitivity-vs-thickness experiment still to run
+- [Self-healing skin deep dive](docs/self-healing-skin-deep-dive.md) —
+  six self-healing mechanisms with published numbers, the strength
+  vs softness trade-off against Ecoflex/Dragon Skin baselines, robot
+  demos that healed in service, what is actually buyable (nothing
+  that is a skin), and five cheap bench experiments the literature
+  leaves unanswered
 - [Maypole braider prior art](docs/maypole-braider-prior-art.md) —
   survey of documented DIY / open braiding machines and the gaps
   Phase 1 fills

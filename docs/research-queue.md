@@ -144,6 +144,11 @@ below feeds that destination:
       → `docs/power-thermal-budget.md` (2026-11-23).
 - [x] Cooling actuators & electronics in an insulated soft body.
       → `docs/power-thermal-budget.md` (2026-11-23).
+- [x] Self-healing skin deep dive: mechanisms (H-bonding, DA,
+      disulfide, boroxine, metal–ligand, vitrimer) with published
+      numbers, trade-off vs Ecoflex/Dragon Skin, robot demos,
+      commercial availability, and the unanswered bench experiments.
+      → `docs/self-healing-skin-deep-dive.md` (2026-12-03).
 
 ### Sensing & control
 - [x] Conductive yarn options for tactile sensing: resistance per
@@ -492,3 +497,41 @@ below feeds that destination:
   dab503d19aa4d79cc7512ca90ee9ce19820bb637, message/date match
   local commit 855859c; file confirmed on main via contents API
   (docs/carrier-schedule-design.md, 54,468 bytes).
+- **2026-12-03 (Thu)** — Added
+  `docs/self-healing-skin-deep-dive.md`: the self-healing backlog item
+  (new — all four prior skin/power/thermal items were already done),
+  the deep dive the skin survey's §5 deferred. Six mechanisms with
+  published numbers (H-bonding, Diels–Alder, disulfide, boroxine,
+  metal–ligand, vitrimer), a comparison table, and the trade-off
+  verdict: room-temperature healing at useful strength is now
+  published repeatedly, but mostly in polyurethanes (16.26 MPa /
+  ~100% RT 12 h, 2025; 30–34 MPa e-skin, Nat. Commun. 2024), while
+  silicone self-healers cluster at 0.1–0.9 MPa vs Ecoflex 1.38 /
+  Dragon Skin 3.3–3.8 MPa — the closest silicone candidate is the
+  2025 Fe/indole siloxane (2.86 MPa / 487% / 99% RT 8 h, Shore
+  unreported). Robot demos: Terryn 2017 (9.5 mm cuts, 98–99%
+  functional, 80 °C bake), Yuan 2026 DLP gripper/crawler (94.5% /
+  87.5% functional, RT 24 h), Nat. Commun. 2024 e-skin gripper.
+  Commercial: nothing buyable is a skin (SYLGARD 527 gel re-closes
+  probe tracks; Feynlab heals paint scratches; one unverified
+  vendor listing at Shore D 30–40). Five cheap bench experiments
+  specified (E1 platinum-cure patch test, E2 Shore + tear, E3
+  healing-vs-thickness, E4 healing-after-fatigue, E5 sensor-layer
+  healing), with a decision rule for ever adopting a healing skin
+  layer. 45 sources cited; headline figures spot-checked by the
+  parent in the saved full texts (Terryn 67 kPa / 9.5 mm / 98–99%,
+  Yuan 3.51 MPa / 94.5% / 87.5%, Menasce ~40% in 5 min / ~90% in
+  24 h, Huang 0.23 MPa / 150 °C) and live (Nat. Commun. 2024
+  34 MPa, J. Mater. Chem. A 2025 2.86 MPa, Mater. Horiz. 2025
+  16.26 MPa). Gaps flagged in the doc (G1–G14), incl. Shore hardness
+  and tear strength essentially never reported in the literature,
+  and zero published data on platinum-cure compatibility or
+  healing-after-fatigue. No code changed; tests run anyway:
+  `python3 -m unittest discover -s tests` — 21 tests, OK.
+  README linked. Disk: 53 GB free, below the 55 GB floor — cleared
+  my own 605 MB Hugging Face cache at run start (note: that cache
+  held the faster-whisper models; a later AGENTS.md entry records
+  it was restored via snapshot_download the same morning — do not
+  delete it again); text-only run, ~43 KB added plus ~21 MB of
+  source PDFs kept in the goal hidden_files research dir.
+  Push status: see verification commit below.
