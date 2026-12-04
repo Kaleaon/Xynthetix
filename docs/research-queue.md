@@ -579,3 +579,7 @@ below feeds that destination:
   README linked. Disk: 52 GB free, below the 55 GB floor — text-only
   run, ~62 KB added; nothing cleaned (no own caches of size to
   clear; the HF cache must not be deleted again per the Dec 3 note).
+  Push verified: remote main
+  832bbac7a4c7cd45a638da8e836c1f96b2acb2d3, message/date match
+  local commit 58211b7; file confirmed on main via contents API
+  (docs/sensor-readout-electronics.md, 61,649 bytes).
