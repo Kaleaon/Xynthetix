@@ -43,6 +43,11 @@ Everything in this repository is open source and stays open source.
   silver-coated nylon vs stainless thread vs PEDOT:PSS yarns: resistance
   per metre, gauge factor and drift, wash behaviour (bleach kills silver),
   and a buying order for first tactile experiments
+- [Sensor readout electronics](docs/sensor-readout-electronics.md) —
+  how taxel signals get digitised: divider vs constant-current front ends,
+  CDC survey, the mux that corrupts readings (4067: +35–120% error) vs the
+  one that doesn't, scan-rate arithmetic, and costed BOMs — $17 vs $113 per
+  256-taxel patch, ~$930 for a mixed 8,000-taxel body
 - [Body plan research map](docs/body-plan-research-map.md) —
   subsystem decomposition, open questions, first experiments, and
   scaling for complete synthetic bodies

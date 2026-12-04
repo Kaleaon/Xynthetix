@@ -154,8 +154,9 @@ below feeds that destination:
 - [x] Conductive yarn options for tactile sensing: resistance per
       metre, wash / flex behaviour, sourcing.
       → `docs/conductive-yarn-tactile-sensing.md` (2026-11-27).
-- [ ] Sensor layer: readout electronics options (voltage divider vs
+- [x] Sensor layer: readout electronics options (voltage divider vs
       constant-current, multiplexing) costed from public listings.
+      → `docs/sensor-readout-electronics.md` (2026-12-04).
 - [x] Proprioception options: encoders, stretch sensors, muscle
       self-sensing (DEA/HASEL capacitance), fusion approaches.
       → `docs/sensing-proprioception-survey.md` (2026-11-23).
@@ -539,3 +540,42 @@ below feeds that destination:
   local commit 4b62fb1; file confirmed on main via contents API
   (docs/self-healing-skin-deep-dive.md, 42,350 bytes, blob sha
   matches local).
+- **2026-12-04 (Fri)** — Added
+  `docs/sensor-readout-electronics.md`: the sensor-layer readout
+  backlog item — the companion to the sensor-layer spec that answers
+  how a taxel signal reaches the bus. Voltage divider (10 kΩ ref)
+  is the right resistive front end (reads the full 200 Ω–100 kΩ FSR
+  span in one fixed circuit; constant-current saturates above 33 kΩ
+  at 100 µA and falls below 3 LSB at 200 Ω at 10 µA); bridges and
+  TIAs belong to load cells/strain channels only. The cheap mux is
+  the expensive mistake: a CD74HC4067 ($0.92) corrupts a hard-press
+  FSR by +35% (typ) to +120% (max) via 70–240 Ω R_on and can inject
+  ~136 mV of leakage error into a light-touch reading, while a
+  TMUX1108 ($2.10, 2.5 Ω, 3 pA) cuts both to ~1.5% and ~14 µV.
+  CDC survey (AD7147 still the default: 13 ch, 111 Hz, shielded,
+  iCub-proven; FDC1004 for remote/low-power, FDC2214 for EMI-hostile
+  pockets only — a full FDC2214 body would draw ~14 W; MPR121 for
+  touch presence; AD7746 kept for the bench, 52-week lead time).
+  Zero-potential method is the recommended matrix ghosting fix
+  (30% crosstalk errors in the literature without it). Scan rates
+  for a 256-taxel patch: MCP3008 ~293 Hz at 3.3 V, 4× ADS1115
+  13.4 Hz (fails the 50 Hz bar), AD7147 111 Hz. Costed BOMs: mux +
+  MCP3008 ~$17/patch ($0.067/taxel) vs 20× AD7147 ~$113/patch
+  ($0.44/taxel) — 13× gap; full body ~$550 vs ~$3,614; mixed body
+  (28 area + 4 hotspot patches) ~$930. Full-body raw data is
+  14–16 Mbit/s under either architecture, so the spec's event-driven
+  rule is load-bearing. 39 sources cited (datasheets, DigiKey/TI/
+  Adafruit listings read 2026-12-04, four crosstalk papers); headline
+  figures spot-checked by the parent live (MCP3008 200/75 kSPS and
+  $1.95, TMUX1108 2.5 Ω / 3 pA, MPR121 $7.95, TCA9548A $6.95) and
+  the worked arithmetic recomputed independently — three
+  inconsistencies in the draft's key findings were corrected before
+  filing (silicon-only CDC body $3,049 → $3,168 = 640 × $4.95;
+  patch silicon $8.71 → $8.25; light-touch LSB 3,714 → 3,724).
+  Gaps flagged in the doc (G1–G12), incl. AD7746 availability,
+  FDC2214 variant obsolescence, and the unmeasured DEA-EMI coupling
+  into CDC inputs. No code changed; tests run anyway:
+  `python3 -m unittest discover -s tests` — 21 tests, OK.
+  README linked. Disk: 52 GB free, below the 55 GB floor — text-only
+  run, ~62 KB added; nothing cleaned (no own caches of size to
+  clear; the HF cache must not be deleted again per the Dec 3 note).
