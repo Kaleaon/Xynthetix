@@ -474,17 +474,17 @@ half the moving mass of the arm plus the payload; the energy at the
 limit is E = F² ÷ (2k) [6]. For an example robot with 20 kg of moving
 mass and a 2 kg payload (m_R = 12 kg), the model gives [6]:
 
-| Body region | Transient force F (N) | k (N/mm) | Body mass m_H (kg) | Energy limit (J) | Max relative speed (m/s) |
-|---|---|---|---|---|---|
-| Hands and fingers | 280 | 75 | 0.6 | 0.52 | 1.35 |
-| Lower arms and wrists | 320 | 40 | 2 | 1.28 | 1.22 |
-| Upper arms and elbows | 300 | 30 | 3 | 1.50 | 1.12 |
-| Back and shoulders | 420 | 35 | 40 | 2.52 | 0.74 |
-| Chest | 280 | 25 | 40 | 1.57 | 0.58 |
-| Abdomen | 220 | 10 | 40 | 2.42 | 0.72 |
-| Pelvis | 360 | 25 | 40 | 2.59 | 0.75 |
-| Thighs and knees | 440 | 50 | 75 | 1.94 | 0.61 |
-| Lower legs | 260 | 60 | 75 | 0.56 | 0.33 |
+| Body region | Transient force F (N) | k (N/mm) | Body mass m_H (kg) | Reduced mass μ (kg) | Energy limit (J) | Max relative speed (m/s) |
+|---|---|---|---|---|---|---|
+| Hands and fingers | 280 | 75 | 0.6 | 0.57 | 0.52 | 1.35 |
+| Lower arms and wrists | 320 | 40 | 2 | 1.71 | 1.28 | 1.22 |
+| Upper arms and elbows | 300 | 30 | 3 | 2.40 | 1.50 | 1.12 |
+| Back and shoulders | 420 | 35 | 40 | 9.23 | 2.52 | 0.74 |
+| Chest | 280 | 25 | 40 | 9.23 | 1.57 | 0.58 |
+| Abdomen | 220 | 10 | 40 | 9.23 | 2.42 | 0.72 |
+| Pelvis | 360 | 25 | 40 | 9.23 | 2.59 | 0.75 |
+| Thighs and knees | 440 | 50 | 75 | 10.34 | 1.94 | 0.61 |
+| Lower legs | 260 | 60 | 75 | 10.34 | 0.56 | 0.33 |
 
 Three patterns stand out [6]: hands tolerate the highest speed
 (~1.35 m/s) because the hand is light and moves away on impact; the

@@ -619,7 +619,10 @@ below feeds that destination:
   cited in the body — the filed copy was corrected before the log
   closed (6 uncited entries removed, arXiv kept and cited in §4.3,
   list renumbered 45 → 39, every in-text reference re-verified
-  against the list). Headline findings spot-checked by the parent
+  against the list). A second pass restored the reduced-mass μ
+  column the §4.3 speed table had dropped and re-verified all 9
+  rows arithmetically (parent recomputed each μ, speed, and energy
+  independently — all match to 2 decimals); final file 71,328 bytes. Headline findings spot-checked by the parent
   live (ISO 13482 ed. 2 stage 60.00 on iso.org; 10218:2025 absorbing
   TS 15066; Annex A rows against the Physical AI Lab reproduction).
   No code changed; tests run anyway: `python3 -m unittest discover
