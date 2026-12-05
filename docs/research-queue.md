@@ -171,8 +171,9 @@ below feeds that destination:
 - [x] Open-source humanoid / body projects inventory: what exists,
       licences, what to interoperate with.
       → `docs/open-source-humanoid-inventory.md` (2026-11-28).
-- [ ] Safety standards landscape for personal robots: ISO 13482 and
+- [x] Safety standards landscape for personal robots: ISO 13482 and
       neighbours, what they require, testing approaches.
+      → `docs/safety-standards-personal-robots.md` (2026-12-05).
 
 ## Log
 
@@ -583,3 +584,39 @@ below feeds that destination:
   832bbac7a4c7cd45a638da8e836c1f96b2acb2d3, message/date match
   local commit 58211b7; file confirmed on main via contents API
   (docs/sensor-readout-electronics.md, 61,649 bytes).
+- **2026-12-05 (Sat)** — Added
+  `docs/safety-standards-personal-robots.md`: the safety-standards
+  landscape backlog item. ISO 13482:2014 mapped in full (three robot
+  types, 22-hazard minimum set, ISO 12100 risk method and three-step
+  order, PL/SIL for seven safety functions, four operational modes,
+  V&V methods) plus the live news that edition 2 — retitled for
+  service robots — is at stage 60.00, under publication, FDIS voting
+  closed 2026-11-11, and will replace the 2014 edition. ISO 10218-1/
+  -2:2025 (Feb 2025) absorbs ISO/TS 15066; the Annex A body-region
+  table is reproduced from the DGUV FB HM-080 / Fraunhofer IGCV
+  cross-check (face 65 N, abdomen 110 N, chest 140 N quasi-static;
+  transient = 2× except head/face), with the secondary-source
+  disagreement on head rows documented rather than smoothed over.
+  Speed model from the body-model formula (chest caps a 20 kg arm at
+  ~0.58 m/s; a 100 kg body has no published model at all). Test
+  methods (ISO/TR 23482-1/-2, ISO/PAS 5672 PFMD, ISO 18646 parts
+  1–5 incl. legged part 5, Jul 2026), UL 3300 SCIEE route, IEC 63327
+  set aside as out of scope, and ISO/CD 25785-1 named as the
+  humanoid-shaped hole (still a committee draft — no published
+  standard covers a walking humanoid). EU: Machinery Regulation
+  applies 20 Jan 2027 and no harmonised standard has yet been cited
+  under it, so the technical file does the work. Xynthetix mapping:
+  nine prioritised design-in-now items (hazard log first, PFL table
+  as hard ceilings, safety envelope separate from the learned
+  controller, power-loss state, pinch-point geometry, HV discharge,
+  thermal limits, battery segregation, four modes written down).
+  45 sources cited (ISO catalogue pages read; paywalled full texts
+  not read, stated plainly); 12 gaps flagged (G1–G12), incl. Annex A
+  values unverified against the paid text and UL 3300 numeric class
+  limits unconfirmed. Headline findings spot-checked by the parent
+  live (ISO 13482 ed. 2 stage 60.00 on iso.org; 10218:2025 absorbing
+  TS 15066; Annex A rows against the Physical AI Lab reproduction).
+  No code changed; tests run anyway: `python3 -m unittest discover
+  -s tests` — 21 tests, OK. README linked. Disk: 59 GB free, above
+  the 55 GB floor; text-only run, ~73 KB added.
+  Push status: see verification commit below.

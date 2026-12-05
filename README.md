@@ -84,6 +84,11 @@ Everything in this repository is open source and stays open source.
   25 open humanoid, hand, and simulation/control projects with
   licences read from their own files, activity status, what transfers
   to Xynthetix, and the closed platforms labelled as closed
+- [Safety standards landscape for personal robots](docs/safety-standards-personal-robots.md) —
+  ISO 13482 (2014 and the edition 2 now under publication), the ISO 10218
+  family's contact-force numbers, test methods, UL 3300, and the EU
+  Machinery Regulation, with the Xynthetix-specific hazards and a
+  design-in-now list — a research note, not a compliance claim
 - [Braid geometry validation](docs/braid-geometry-validation.md) —
   simulator predictions checked against published maypole geometry
   relations, with worked numbers and flagged corrections
