@@ -613,12 +613,18 @@ below feeds that destination:
   45 sources cited (ISO catalogue pages read; paywalled full texts
   not read, stated plainly); 12 gaps flagged (G1–G12), incl. Annex A
   values unverified against the paid text and UL 3300 numeric class
-  limits unconfirmed. Headline findings spot-checked by the parent
+  limits unconfirmed. Post-filing read-through caught a reference
+  flaw in the first version: 7 Sources entries (MM Science, AOMAN,
+  Physical AI Guide, UMA, NIST, Daptic, arXiv) were listed but never
+  cited in the body — the filed copy was corrected before the log
+  closed (6 uncited entries removed, arXiv kept and cited in §4.3,
+  list renumbered 45 → 39, every in-text reference re-verified
+  against the list). Headline findings spot-checked by the parent
   live (ISO 13482 ed. 2 stage 60.00 on iso.org; 10218:2025 absorbing
   TS 15066; Annex A rows against the Physical AI Lab reproduction).
   No code changed; tests run anyway: `python3 -m unittest discover
   -s tests` — 21 tests, OK. README linked. Disk: 59 GB free, above
-  the 55 GB floor; text-only run, ~73 KB added.
+  the 55 GB floor; text-only run, ~71 KB added (corrected copy).
   Push verified: remote main
   0e09c43b90ebc2034df0f7e138f1d1889b5a4343, message/date match
   local commit af029b8; file confirmed on main via contents API

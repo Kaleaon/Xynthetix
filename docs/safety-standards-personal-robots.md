@@ -408,7 +408,7 @@ IGCV measurement template, as compiled by Physical AI Lab [6], and
 confirmed against Pilz's published HRC poster, which prints the same
 values [8]. The authoritative values are in the paid standard.
 **Secondary sources disagree on some rows** — one widely read guide
-prints roughly half these values for several regions [38] — so treat
+prints roughly half these values for several regions [37] — so treat
 this table as the best public reproduction, not the standard itself, and
 verify against ISO 10218-2:2025 Annex M before any certification-
 relevant decision. Researchers also describe the limits as preliminary,
@@ -465,7 +465,7 @@ risk assessment, not a target to design up to.
 ### 4.3 From force limits to speed limits
 
 TS 15066 links the transient force limit to robot speed through a simple
-body model (Table A.3, reproduced in arXiv:2311.13814) [6]. Each body
+body model (Table A.3, reproduced in arXiv:2311.13814 [39]) [6]. Each body
 region has an effective mass and a spring constant; the maximum relative
 speed is v = F ÷ √(μ × k), where F is the transient force limit, k is
 the spring constant, and μ is the reduced mass of the person and robot,
@@ -534,7 +534,7 @@ other applicable standards [11]. The methods cover physical hazard
 characteristics, endurance characteristics, static stability, and
 reliability of autonomous decisions and actions, and the report gives
 guidance on test conditions, selection of test samples, and test reports
-[43]. The EU-Robotics newsletter describing the work in progress lists
+[38]. The EU-Robotics newsletter describing the work in progress lists
 stability tests for different travel patterns (ramps, accelerating,
 stopping) and impact tests with crash test dummies among the methods
 [3]. ISO lists the report at CHF 204 [11].
@@ -924,7 +924,7 @@ system (§1). The hazards that apply most, mapped to ISO 13482's list
 - **Test the things the standards test, at bench scale.** Stability on
   ramps and during acceleration/stopping, impact against a dummy or
   instrumented target, endurance cycling, and autonomous-decision
-  reliability are all in ISO/TR 23482-1 [11, 43] and can be run on a
+  reliability are all in ISO/TR 23482-1 [11, 38] and can be run on a
   single joint or a single limb long before a whole body exists.
 - **Score performance against ISO 18646 part 5 (legged locomotion) and
   part 3 (manipulation)** where they apply, and never cite a performance
@@ -1010,15 +1010,9 @@ reproduction.
 34. MDPI Sensors — "Design, Validation, and Metrological Limits of Biofidelic Instrumentation in PFL Collaborative Robotics" (23 Jun 2026; PFMD limitations, flexible/pendulum rigs, e-skins). https://www.mdpi.com/1424-8220/26/13/3984
 35. Sirris — "Testing pressure and force in collaborative robot applications" (ISO/PAS 5672 background; 6-year PAS life; DGUV measurement concept). https://www.sirris.be/en/print/pdf/node/12682
 36. iTeh — ISO/PAS 5672:2023 preview (contents: instrument, methods, procedure, annexes A–E; purpose re ISO 10218-2 Annex N). https://standards.iteh.ai/catalog/standards/iso/e4b174bb-e4e5-4e4d-8783-93774022df02/iso-pas-5672-2023
-37. MM Science Journal — "Power and Force Limiting Technique at Collaborative Workplace" (Jun 2021; ISO/TS 15066 Table 1 reproduction). https://www.mmscience.eu/journal/issues/june-2021/articles/power-and-force-limiting-technique-at-collaborative-workplace/download
-38. Robolist — "ISO/TS 15066 in Practice" (Annex A table as printed there — values roughly half of the DGUV/Pilz reproduction for several regions; cited here only to document the discrepancy). https://www.robolist.ai/industry-knowledge/cobot/force-limited-safety-iso-ts-15066
-39. AOMAN Future — "Service Robot Safety Standards" (ISO 13482 / Machinery Regulation / UL 3300 checklist; Regulation mandatory 20 Jan 2027). https://aomanbot.com/blog/service-robot-safety-standards-compliance-guide-2026/
-40. Physical AI Guide — "Robot Safety Standards for Working Near People" (ISO 13482 transition, ISO/TR 23482-2 role). https://physicalaiguide.com/guides/robot-safety-standards-working-near-people/
-41. UMA Technology — "Humanoid Robot Safety: A Practical Evaluation Checklist" (Nov 2026; "no single published product standard covers a walking, AI-enabled humanoid"). http://umatechnology.org/how-to-check-a-humanoid-robots-safety-before-people-work-nearby/
-42. NIST — Standards related to exoskeletons (ISO/TC 299 WG2: ISO 13482, ISO/TR 23482-1/-2). https://www.nist.gov/el/intelligent-systems-division-73500/exoskeletons-and-exosuits-research-and-standard-test-10
-43. BSI Knowledge — PD ISO/TR 23482-1:2020 (test-method coverage: physical hazard, endurance, static stability, autonomous-decision reliability; test conditions/samples/reports). https://knowledge.bsigroup.com/products/robotics-application-of-iso-13482-safety-related-test-methods
-44. Daptic — "EU Machinery Regulation: what changes in January 2027" (corrigendum date shift; Annex I Part A/B; no standards list yet). https://www.daptic.com/resource/eu-machinery-regulation/
-45. Ghanbarzadeh & Najafi — arXiv:2311.13814 (TS 15066 Table A.3 body-model reproduction, via [6]) — cited as the source of the speed-model table in §4.3. https://arxiv.org/abs/2311.13814
+37. Robolist — "ISO/TS 15066 in Practice" (Annex A table as printed there — values roughly half of the DGUV/Pilz reproduction for several regions; cited here only to document the discrepancy). https://www.robolist.ai/industry-knowledge/cobot/force-limited-safety-iso-ts-15066
+38. BSI Knowledge — PD ISO/TR 23482-1:2020 (test-method coverage: physical hazard, endurance, static stability, autonomous-decision reliability; test conditions/samples/reports). https://knowledge.bsigroup.com/products/robotics-application-of-iso-13482-safety-related-test-methods
+39. Ghanbarzadeh & Najafi — arXiv:2311.13814 (TS 15066 Table A.3 body-model reproduction, via [6]) — cited as the source of the speed-model table in §4.3. https://arxiv.org/abs/2311.13814
 
 Internal cross-references in this repo (not external sources):
 `docs/dea-deep-dive.md` (DEA drive voltages, failure modes),
@@ -1031,7 +1025,7 @@ Internal cross-references in this repo (not external sources):
 
 ## 11. Gaps / unverified
 
-- **G1 — Annex A values.** The §4 table is a secondary-source reproduction (DGUV FB HM-080 + Fraunhofer IGCV, cross-checked against Pilz). The paid text of ISO/TS 15066:2016 Annex A / ISO 10218-2:2025 Annex M was not read. Secondary sources disagree on some rows (see [38]). Verify before any certification-relevant use.
+- **G1 — Annex A values.** The §4 table is a secondary-source reproduction (DGUV FB HM-080 + Fraunhofer IGCV, cross-checked against Pilz). The paid text of ISO/TS 15066:2016 Annex A / ISO 10218-2:2025 Annex M was not read. Secondary sources disagree on some rows (see [37]). Verify before any certification-relevant use.
 - **G2 — ISO 13482 edition 2 contents.** Only the catalogue abstract and secondary reporting were available. Whether person carrier robots survive in the final scope, what functional-safety additions it makes, and its publication date are all UNVERIFIED. Check https://www.iso.org/standard/83498.html.
 - **G3 — EN ISO 13482 harmonised status.** One secondary source says EN ISO 13482:2014 is harmonised under Directive 2006/42/EC [21]; the claim was not verified against the Official Journal citation list, and a second source's account of the 2025 ISO 10218 citations already conflicts with the first source's September position [9, 21]. Re-check in the Official Journal.
 - **G4 — ISO 10218-2:2025 Annex L formula.** The SSM distance formula and constants were not checked against the standard text. Do not cite a formula from this note.
