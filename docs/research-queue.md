@@ -619,4 +619,7 @@ below feeds that destination:
   No code changed; tests run anyway: `python3 -m unittest discover
   -s tests` — 21 tests, OK. README linked. Disk: 59 GB free, above
   the 55 GB floor; text-only run, ~73 KB added.
-  Push status: see verification commit below.
+  Push verified: remote main
+  0e09c43b90ebc2034df0f7e138f1d1889b5a4343, message/date match
+  local commit af029b8; file confirmed on main via contents API
+  (docs/safety-standards-personal-robots.md, 72,588 bytes).
