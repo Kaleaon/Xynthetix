@@ -662,3 +662,8 @@ below feeds that destination:
   are listed in the model note. README linked. Disk: 57 GB free,
   above the 55 GB floor; text/code only, ~28 KB added.
   Push status: see verification commit below.
+  Push verified: remote main
+  afe8bc88593616dc24a4e0314e00677dd4317129, message/date match
+  local commit 0daa049; file confirmed on main via contents API
+  (docs/power-thermal-budget-model.md, 6,820 bytes, blob sha matches
+  local).
