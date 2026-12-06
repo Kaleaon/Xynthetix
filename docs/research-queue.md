@@ -632,3 +632,33 @@ below feeds that destination:
   0e09c43b90ebc2034df0f7e138f1d1889b5a4343, message/date match
   local commit af029b8; file confirmed on main via contents API
   (docs/safety-standards-personal-robots.md, 72,588 bytes).
+- **2026-12-06 (Sun, build & verify — skin / power / thermal)** — Built
+  the power-thermal budget as executable code: new `thermal/` package
+  (`budget.py`, `__init__.py`, `__main__.py`) implementing every
+  arithmetic result in `docs/power-thermal-budget.md` from the same
+  formulas — Du Bois area, bare/clo heat loss, passive rejection,
+  evaporative water cost, series-pack energy, pack mass, runtime,
+  battery-for-a-day, and the §4 reference-body budget as a dataclass —
+  plus `tests/test_thermal.py` (32 tests) and a model note
+  `docs/power-thermal-budget-model.md` with a doc-number vs
+  model-output validation table. All of the note's arithmetic
+  reproduces: all 12 runtime-table rows, all five heat-loss rows, all
+  three rejection rows, the 8 h-day battery (2.35 kWh, 13.06 kg), and
+  the reference budget (235.6 W total, 7.6 h runtime — the note's
+  ~235 W / ~7.7 h are the same figures rounded). One genuine
+  correction fell out of the build and is now pinned by test: the
+  note's §1.4 says each clo is "worth roughly 50–60 W", but the first
+  clo saves 121.7 W (222.3 → 100.6 W) and only the second saves 35.6 W
+  (100.6 → 65.0 W) — the loose phrasing understates the first clo.
+  Second finding: the 120 W actuation line (the note's own softest
+  number) dominates the budget — ±30 W there moves the 8 h-day
+  battery by ±1.67 kg, more than any heating or compute assumption.
+  0 new external sources (all numbers are the note's own, re-verified
+  arithmetically). Tests: `python3 -m unittest discover -s tests` —
+  53 tests (21 braid + 32 thermal), OK. `python -m thermal` prints
+  the budget. No backlog item checked off — the skin/power/thermal
+  backlog is already complete; this is the Sunday build serving that
+  workstream, and the next steps (per-zone budget, hot-room envelope)
+  are listed in the model note. README linked. Disk: 57 GB free,
+  above the 55 GB floor; text/code only, ~28 KB added.
+  Push status: see verification commit below.

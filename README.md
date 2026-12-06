@@ -64,6 +64,11 @@ Everything in this repository is open source and stays open source.
 - [Power & thermal budget](docs/power-thermal-budget.md) — heating a
   warm body, battery/runtime arithmetic, and cooling a soft insulated
   body, with a worked reference-body budget
+- [Power & thermal budget model](docs/power-thermal-budget-model.md) —
+  the same budget as runnable code (`thermal/`): every arithmetic
+  result in the note recomputed from the same formulas and pinned by
+  32 tests, incl. a correction — the first clo saves ~122 W, not the
+  ~50–60 W the note's §1.4 phrases it as
 - [Skin systems survey](docs/skin-systems-survey.md) — cast silicone
   vs 3D-printed elastomers, fur/hair attachment, and thickness vs
   tactile transparency, with a worked skin mass budget and the
