@@ -86,8 +86,9 @@ below feeds that destination:
       deliver large-joint torque at 100 kg body scale — sourced
       numbers, not vibes.
       → `docs/knee-extensor-problem.md` (2026-11-30).
-- [ ] TCP / coiled nylon: fabrication, strain/force data, thermal
+- [x] TCP / coiled nylon: fabrication, strain/force data, thermal
       efficiency and cooling limits.
+      → `docs/tcp-deep-dive.md` (2026-12-07).
 - [ ] HASEL actuators: published performance, drive electronics,
       self-sensing claims, replicability.
 - [ ] Tendon drive: cable materials (UHMWPE etc.), routing friction,
@@ -667,3 +668,41 @@ below feeds that destination:
   local commit 0daa049; file confirmed on main via contents API
   (docs/power-thermal-budget-model.md, 6,820 bytes, blob sha matches
   local).
+- **2026-12-07 (Mon)** — Added
+  `docs/tcp-deep-dive.md`: the TCP / coiled nylon backlog item.
+  Fabrication (precursor table from Haines 2014, twist densities
+  1,400–3,000 turns/m, self- vs mandrel coiling, annealing — LLDPE
+  100 °C/30 min per Witham 2025, four Joule-heating routes, SLiP
+  single-step anneal and programmable helical hierarchy 2025–2026),
+  performance (49% @ 1 MPa / 21% @ 22 MPa / 9.3% @ 50 MPa; 2.48 kJ/kg
+  and 27.1 kW/kg contraction / 5.3 kW/kg cycle-normalised; >1M cycles
+  at 1 Hz, <2% creep; SLiP 95.1% contraction, 3.5 kW/kg),
+  efficiency and cooling (~1.08% nylon / 1.32% PE, unchanged in a
+  decade; wearable-scale cooling 21.7 s passive, 12.5 s forced-air
+  at −28% stroke; 5 Hz only in water, >7.5 Hz only in helium at
+  26 µm), drive (Shieldex 117/17 <1.5 kΩ/m; 30 V/cm; 0.27 A / 2.16 W
+  nichrome point) and three self-sensing mechanisms kept distinct,
+  and the knee veto quantified (198 mm² / 81 g pass on paper;
+  18.5 kJ heat per 200 J extension, ~18.5 kW per knee at 1 Hz —
+  TCP passes on paper, fails on thermodynamics; fingers yes, knees
+  no). Ten gaps (G1–G10) and six cheap bench experiments (E1–E6),
+  incl. the decisive thermal-loop test. 35 sources cited.
+  Headline figures spot-checked by the parent live: Haines PDF text
+  (49%, 2.48 kJ/kg, 27.1 kW/kg, 1.08/1.32%, 5.3/5.26 kW/kg, >1M
+  cycles), Witham PMC full text (1.75 turns/mm, 38° bias, >40% /
+  >0.3 MPa / 8 MPa, 70±3 rev/coil, 33% shrink), Shieldex datasheet
+  (<1.5 kΩ/m), PubMed E-utilities abstracts (SLiP 95.1% / 560% /
+  3.5 kW / 40%/s; Lizotte 21.71 → 12.54 s), and all §6 computed
+  figures recomputed independently (198 mm², 81 g, 18.5 kJ,
+  457 mm, 340 / ~7,800 / ~15,500 fibres). One correction caught in
+  verification: the draft's Witham anneal was "100 °C for 30 s" —
+  the paper says 30 minutes; fixed in all three places before
+  filing. MDPI TCP review (landscape doc's source) could not be
+  re-read this pass (Access Denied) — its figures are corroborated
+  by the Haines PDF. Also filed: a dated addendum in
+  `docs/knee-extensor-problem.md` correcting its "newest TCP paper"
+  line (superseded by the Feb/Sep/Nov 2026 papers). README linked.
+  No code changed; tests run anyway: `python3 -m unittest discover
+  -s tests` — 53 tests, OK. Disk: 56 GB free, above the 55 GB floor;
+  text-only run, ~50 KB added.
+  Push status: see verification commit below.

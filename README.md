@@ -36,6 +36,12 @@ Everything in this repository is open source and stays open source.
   demand (110–200 Nm functional band, 46 mm moment arm), per-class
   worked counts — electric and McKibben pass, HASEL/DEA/SMA fail,
   TCP passes on paper and fails on thermodynamics
+- [TCP deep dive](docs/tcp-deep-dive.md) — twisted & coiled polymer
+  (coiled nylon) in depth: fabrication (twist/coil/anneal, SLiP and
+  hierarchical 2025–2026 methods), strain/force table, the ~1%
+  efficiency and cooling-limited bandwidth quantified, drive and
+  self-sensing, and the knee veto in numbers (18.5 kJ heat per
+  extension) — fingers yes, knees no
 - [Sensing & proprioception survey](docs/sensing-proprioception-survey.md) —
   tactile skins, textile/braided sensing, muscle self-sensing, and
   gaps found in our own sensor layer spec

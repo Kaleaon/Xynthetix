@@ -254,7 +254,16 @@ every failing class fail worse.
   fluid heating, is the unsolved systems problem. The newest TCP paper
   found (November 2026) is an antagonistic TCP *finger*
   ([arXiv 2611.37099](https://arxiv.org/abs/2611.37099)) — finger-scale
-  only. **Verdict: worth a small-scale thermal experiment, not a knee
+  only.
+
+  *Addendum 2026-12-07:* the "newest TCP paper" line above is now
+  superseded — see [tcp-deep-dive.md](tcp-deep-dive.md) §9 item 6.
+  The newest TCP papers are Xu et al. SLiP (Feb 2026, 95.1%
+  contraction), Zhang et al. self-sensing TCP hand (Sep 2026), and
+  Aloko et al. gel-yarn composite (Nov 2026, 39% strain at 50 °C).
+  None of them changes the verdict below: the thermodynamic veto is
+  now quantified in the deep dive (18.5 kJ of heat per 200 J
+  extension; ~12.5 s forced-air cooling per full stroke). **Verdict: worth a small-scale thermal experiment, not a knee
   design.** If the heating/cooling loop ever closes, TCP is the
   cheapest route to a soft knee; until then it is a paper muscle.
 
