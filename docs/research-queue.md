@@ -705,4 +705,8 @@ below feeds that destination:
   No code changed; tests run anyway: `python3 -m unittest discover
   -s tests` — 53 tests, OK. Disk: 56 GB free, above the 55 GB floor;
   text-only run, ~50 KB added.
-  Push status: see verification commit below.
+  Push verified: remote main
+  520bae06f3e418f69221927679a50885026d9bf4, message/date match
+  local commit 2d2363f; file confirmed on main via contents API
+  (docs/tcp-deep-dive.md, 50,133 bytes, blob sha a80744ec matches
+  local).
