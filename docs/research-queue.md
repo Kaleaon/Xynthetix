@@ -760,3 +760,8 @@ below feeds that destination:
   run, ~75 KB added; nothing cleaned (no own caches of size to clear;
   the HF cache must not be deleted again per the Dec 3 note).
   Push status: see verification commit below.
+  Push verified: remote main
+  7d568756b6e75eedba8030bf3c635331cb501715, message/date match
+  local commit 0b01c7e; file confirmed on main via contents API
+  (docs/scaling-laws-body-size.md, 74,725 bytes, blob sha
+  de7226aaa47405c490044dd56e92f20daeab71b6 matches local).
