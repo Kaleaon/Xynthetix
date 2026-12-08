@@ -67,6 +67,13 @@ Everything in this repository is open source and stays open source.
   Yoshimura TPU leg read in full, backdrivability as a reducer property,
   and a worked knee in three constructions — bearings carry the load,
   ligaments constrain it, bushings are a friction tax at knee scale
+- [Scaling laws: body size](docs/scaling-laws-body-size.md) —
+  how mass, torque and power scale from 1.4 m to 2.7 m bodies, checked
+  against 12 real 2026 humanoids (m ∝ H^2.01, R² = 0.85) and the
+  Oke et al. allometric paper read in full: the single-QDD-knee
+  breakpoint lands at ~2.1 m by three independent routes, passive
+  cooling fails for a warm-skinned body in the ~2.0–2.4 m band, and
+  structure is not the wall — the joint housing is
 - [Power & thermal budget](docs/power-thermal-budget.md) — heating a
   warm body, battery/runtime arithmetic, and cooling a soft insulated
   body, with a worked reference-body budget

@@ -107,8 +107,9 @@ below feeds that destination:
       compliant joints (incl. the UTokyo Yoshimura TPU work), range
       of motion, backdrivability, wear.
       → `docs/joint-design-survey.md` (2026-12-01).
-- [ ] Scaling laws: how mass, torque, and power scale from ~1.4 m to
+- [x] Scaling laws: how mass, torque, and power scale from ~1.4 m to
       ~2.7 m bodies; where designs break.
+      → `docs/scaling-laws-body-size.md` (2026-12-08).
 - [ ] Hands: tendon-driven hand prior art (open-source hands),
       DOF vs complexity, grasp data.
 - [ ] Spine & torso: articulated spine designs, compliance, load
@@ -710,3 +711,52 @@ below feeds that destination:
   local commit 2d2363f; file confirmed on main via contents API
   (docs/tcp-deep-dive.md, 50,133 bytes, blob sha a80744ec matches
   local).
+
+- **2026-12-08 (Tue)** — Added
+  `docs/scaling-laws-body-size.md`: the scaling-laws backlog item, the
+  deep dive the research map's §3 deferred. Anchor paper Oke et al.
+  arXiv:2603.22560v5 read in full (m ∝ L^1.91–1.95 for bipeds;
+  τ ∝ mL; fitted torque exponents L^2.92–3.49 under m ∝ L²,
+  L^3.90–4.07 under m ∝ L³; v ∝ L^0.47–0.51; feet L^0.95–1.03;
+  controlled study spans leg lengths 0.02–1.2 m only, quasi-passive
+  walkers only — stated limits). Independent check: a log–log fit over
+  12 real 2026 humanoids (Berkeley Lite 0.8 m/16 kg through Atlas
+  1.9 m/90 kg) gives m = 23.5·H^2.01, R² = 0.85 — the L² law survives
+  contact with current hardware. Knee torque/(mass×height) clusters at
+  1.6–2.0 Nm/(kg·m) for G1, Berkeley Lite and Figure 02; H1 (4.26) is a
+  dynamic-peak outlier, not a refutation — peak rating vs demand kept
+  distinct throughout. Headline findings: the single-QDD-knee
+  breakpoint is ~2.1 m by three independent routes (human-density
+  2.19 m, isometric 2.08 m, G1 light-robot family 2.10 m); buyable QDD
+  modules deliver only 40–56 Nm/kg peak (CubeMars ladder, datasheets
+  read) vs 189 Nm/kg claimed for the M107 with an unstated mass basis,
+  so the two knee motors grow from ~6% to ~12% of body mass across the
+  range on buyable hardware; tendon force scales only with mass, so
+  McKibben (2 units) and hydraulics (same 25 mm bore → 711 Nm at
+  2.7 m) scale gracefully while DEA/HASEL/TCP fail at every size;
+  passive heat rejection per kg falls 1.69 → 1.27 W/kg (empirical)
+  while warm-body heating per kg also falls (3.6 → 2.7 W/kg) — large
+  bodies are easier to keep warm and harder to keep cool, and passive
+  cooling likely fails for a warm-skinned body in the ~2.0–2.4 m band
+  (stated as a band, needs a measured duty cycle); battery fraction is
+  scale-invariant (~27% of body mass for 8 h active at 6 W/kg,
+  180 Wh/kg pack) — no energy breakpoint, the story is packaging a
+  40–77 kg pack; a femur section scaled with the body keeps its ~31×
+  Euler buckling margin, carried unchanged it drops to 2.3×/1.19× —
+  a discipline wall, not a physics wall; fall energy is the steepest
+  scaling (275 J → 1,987–3,801 J). Posture named as a design variable
+  (Biewener's elephant cheat). 40 sources cited; 17 gaps flagged
+  (G1–G17), incl. no published scaling law for soft-actuator force,
+  pack fraction, warm-skin rejection, or housing mass vs size — four
+  original contributions the programme must make by measurement.
+  Research via subagent (brief saved in the goal hidden_files research
+  dir); parent recomputed every derived figure independently (all
+  match: Du Bois areas, Euler loads, copper losses, breakpoint solves,
+  the log–log fit at 23.5·H^2.01) and re-verified the anchor paper's
+  abstract live on arXiv. One correction caught in verification: the
+  brief's fit constant 23.6 → 23.5 as recomputed. No code changed;
+  tests run anyway: `python3 -m unittest discover -s tests` — 53 tests,
+  OK. README linked. Disk: 55 GB free, at the 55 GB floor — text-only
+  run, ~75 KB added; nothing cleaned (no own caches of size to clear;
+  the HF cache must not be deleted again per the Dec 3 note).
+  Push status: see verification commit below.
