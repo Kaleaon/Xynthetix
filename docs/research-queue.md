@@ -132,6 +132,10 @@ below feeds that destination:
 - [x] Carrier schedule output: can the simulator emit a machine-ready
       carrier / take-up schedule? Design note first, code second.
       → `docs/carrier-schedule-design.md` (2026-12-02).
+- [x] McKibben braid sleeve deep dive: braid-angle mechanics, fibre
+      load sharing, bladder–sleeve friction, failure modes, and a
+      worked knee-scale sleeve spec.
+      → `docs/mckibben-braid-sleeve-deep-dive.md` (2026-12-09).
 
 ### Skin, power & thermal
 - [x] Skin systems survey: silicone casting, 3D-printed elastomers,
@@ -765,3 +769,49 @@ below feeds that destination:
   local commit 0b01c7e; file confirmed on main via contents API
   (docs/scaling-laws-body-size.md, 74,725 bytes, blob sha
   de7226aaa47405c490044dd56e92f20daeab71b6 matches local).
+
+- **2026-12-09 (Wed)** — Added
+  `docs/mckibben-braid-sleeve-deep-dive.md`: the braiding backlog's
+  new McKibben-sleeve item — what the braided sleeve itself does and
+  costs in a pneumatic muscle. Inverts the Chou & Hannaford model
+  against Festo's headline forces: DMSP-20/40 imply θ₀ = 25.29°,
+  independently confirmed by the 2026 CPAM paper's Table 1 (25°);
+  DMSP-10 implies 20.46°, DMSP-5 21.5°. The headline force is not
+  the working force: a DMSP-40 falls 6,000 N → 3,626 N at 12.5%
+  contraction → 1,568 N at 25%, so at the knee's mid-stroke it gives
+  167 Nm, not the knee doc's 276 Nm — holding 4,348 N at mid-stroke
+  at 6 bar needs a 43.8 mm muscle or two DMSP-40s (a dated correction
+  to the knee doc's headline-based verdict is flagged in the note).
+  The ideal model over-predicts badly in practice: wall thickness
+  ~8–9%, braid stretch up to 70% with a low-stiffness braid, a 2002
+  bench test measured a DMSP-10 at 235 N blocked vs 630 N
+  theoretical (37%), zero force below ~3 bar. Fibre tension is
+  small and checkable: the published relation predicts 37.4 N/thread
+  vs 38 N measured on a 22.2 mm Kevlar-braid muscle; at 48 carriers
+  a DMSP-40 loads each fibre to ~156 N at rest (SF ~4 for SK78,
+  impossible for PET at that carrier count). Festo's embedded-fibre
+  membrane (up to 240 aramid fibres in the rubber wall) sidesteps
+  the strand-on-strand friction that dominates the academic
+  literature's hysteresis — the two constructions must not be
+  modelled as one system. Bladder, not braid, dies first: latex
+  outlives silicone 24× at large contraction. Round yarn covers
+  only ~19% of a 40 mm muscle at 48 carriers; 90% cover needs
+  3.2 mm flat tape or 96–144 carriers, and cover falls as the muscle
+  contracts. DIY state of the art is a bought sleeve (LT-PAM 2026:
+  $5, rupture 600–800 N, >9,000 cycles); no published paper
+  describes braiding a McKibben sleeve on a maypole machine.
+  15 gaps (G1–G15) and 6 bench experiments (E1–E6) specified.
+  22 sources cited. Parent verification: recomputed the §2 force
+  table independently (bracket 7.959, F₀ 6,001 N, F(12.5%) 3,626 N,
+  F(25%) 1,568 N, ε_max 36.15%, mid-stroke torque 166.8 Nm,
+  LT-PAM ε_max 31.9% — all match the doc); confirmed the CPAM
+  Table 1 25° braid angle live from the MDPI PDF text; PII scan
+  clean. One doc claim rests on a source the parent could not
+  re-open in full this pass (Tondu & Lopez 2000 / Davis 2003
+  originals, paywalled — used via Tondu 2012 / Davis & Caldwell
+  2006, flagged in the doc). No code changed; tests run anyway:
+  `python3 -m unittest discover -s tests` — 53 tests, OK.
+  README linked. Disk: 55 GB free, at the 55 GB floor — text-only
+  run, ~64 KB added; nothing cleaned (no own caches of size to
+  clear; the HF cache must not be deleted again per the Dec 3 note).
+  Push status: see verification commit below.

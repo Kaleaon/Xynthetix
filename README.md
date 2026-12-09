@@ -118,6 +118,13 @@ Everything in this repository is open source and stays open source.
   simulator emit a machine-ready carrier / take-up schedule? A versioned
   JSON schedule format with a worked three-segment example, ten emitter
   validation rules, and the machine-profile gaps it must not invent
+- [McKibben braid sleeve deep dive](docs/mckibben-braid-sleeve-deep-dive.md) —
+  braid-angle mechanics of the pneumatic muscle sleeve: the Chou &
+  Hannaford model inverted against Festo's headline forces (implied
+  25° rest angle, confirmed by a 2026 characterisation), why the
+  headline force is not the working force at mid-stroke, fibre load
+  sharing, bladder–sleeve friction and failure modes, and a worked
+  knee-scale sleeve spec
 - arXiv sweep, November 2026 — recent-literature updates tied back to
   the docs above: [materials](docs/arxiv-materials-update-2026-11.md),
   [actuators](docs/arxiv-actuators-update-2026-11.md),
