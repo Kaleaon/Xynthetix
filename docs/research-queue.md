@@ -815,3 +815,8 @@ below feeds that destination:
   run, ~64 KB added; nothing cleaned (no own caches of size to
   clear; the HF cache must not be deleted again per the Dec 3 note).
   Push status: see verification commit below.
+  Push verified: remote main
+  816c6af6ea98e5cce5909ac50816bd393ec232d3, message/date match
+  local commit c115e8b; file confirmed on main via contents API
+  (docs/mckibben-braid-sleeve-deep-dive.md, 64,423 bytes, blob sha
+  0319e263785840404165b3aa7f334b6800ba2668 matches local).
