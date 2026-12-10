@@ -155,6 +155,11 @@ below feeds that destination:
       numbers, trade-off vs Ecoflex/Dragon Skin, robot demos,
       commercial availability, and the unanswered bench experiments.
       → `docs/self-healing-skin-deep-dive.md` (2026-12-03).
+- [x] Skin heater technology comparison: printed PTC vs conductive
+      nonwoven vs etched foil vs serpentine wire at the warm body's
+      design flux, zoned design, stuck-on fault analysis, and
+      supervision architecture under a long-contact burn ceiling.
+      → `docs/skin-heater-technology-comparison.md` (2026-12-10).
 
 ### Sensing & control
 - [x] Conductive yarn options for tactile sensing: resistance per
@@ -820,3 +825,49 @@ below feeds that destination:
   local commit c115e8b; file confirmed on main via contents API
   (docs/mckibben-braid-sleeve-deep-dive.md, 64,423 bytes, blob sha
   0319e263785840404165b3aa7f334b6800ba2668 matches local).
+
+- **2026-12-10 (Thu)** — Added
+  `docs/skin-heater-technology-comparison.md`: the skin-heater
+  comparison the power-thermal budget's §5 left open (the
+  skin/power/thermal backlog was otherwise complete). The design
+  flux is the surprise: 117 W/m² bare / 53 W/m² at 1 clo is
+  0.012 / 0.005 W/cm², so Omega's gentlest silicone blanket
+  (0.39 W/cm²) is ~33× overpowered for bare skin and ~74× for
+  covered — skin heating is a very weak, very even, very well
+  supervised resistor, not a catalogue heater. Five technologies
+  compared (printed PTC ink, conductive nonwoven/carbon sheet,
+  etched-foil/wire-wound in silicone, serpentine wire/thread,
+  laboratory AgNW textiles) on flux match, uniformity, and
+  failure behaviour. Safety ceiling set from the burn literature:
+  pain just above 43 °C, injury at 44 °C basal layer (Martin &
+  Falder 2017), burn signs in an 8-hour human study at
+  43–44 °C (Greenhalgh 2004) — so normal control 35–37 °C,
+  software limit 39 °C, independent hardware cutoff before the
+  touch surface reaches 41 °C; catalogue PTC regulating points
+  (45/60/80 °C; another vendor 60–65 °C, no direct skin contact)
+  are disqualified as sole protection, while a 2026 lab PTC
+  self-regulating at ~36 °C shows the physics allows better.
+  Worked design: 150 W/m² installed, 24 zones × 0.079 m² ×
+  11.9 W at 24 V (48.5 Ω, 0.50 A/zone, 285 W total installed);
+  nonwoven sheet for torso/limbs (EeonTex 8–105 Ω/sq tunable,
+  ~323 g over the body), etched foil for hands/face/feet,
+  serpentine wire prototypes only (22–57 mm pitch stripes
+  through 0.2 W/(m·K) silicone). Fault table is the core result:
+  even the normal covered flux (53 W/m²) stuck on under 2 clo
+  settles at ~44 °C, and bare-normal flux under clothing at
+  ~54 °C — no fixed power cap is both warm bare and safe under
+  a blanket, so per-zone temperature feedback plus current
+  supervision plus an independent thermal cutoff are the safety
+  mechanism, not refinements. Warm-up arithmetic: 3 mm skin is
+  ~44 Wh per 15 K, ~27 min at 100 W net — keep-warm or dock
+  pre-heat, never oversized elements. 17 sources cited, all
+  opened/read; derived figures recomputed independently
+  (fluxes, zone R/I, gradients, fault settling temperatures,
+  warm-up energy). Gaps G1–G5 and bench experiments E1–E5
+  specified, incl. the blanket stuck-on test and flex-life of
+  sheet goods. No code changed; tests run anyway:
+  `python3 -m unittest discover -s tests` — 53 tests, OK.
+  README linked. Disk: 55 GB free, at the 55 GB floor —
+  text-only run, ~22 KB added; nothing cleaned (the HF cache
+  must not be deleted again per the Dec 3 note).
+  Push status: see verification commit below.

@@ -82,6 +82,13 @@ Everything in this repository is open source and stays open source.
   result in the note recomputed from the same formulas and pinned by
   32 tests, incl. a correction — the first clo saves ~122 W, not the
   ~50–60 W the note's §1.4 phrases it as
+- [Skin heater technology comparison](docs/skin-heater-technology-comparison.md) —
+  printed PTC vs conductive nonwoven vs etched foil vs serpentine
+  wire at the warm body's unusually low design flux (53–117 W/m²,
+  where the gentlest catalogue heater is ~33× overpowered), a
+  24-zone worked design, the stuck-on-under-a-blanket fault table,
+  and a three-layer supervision architecture under a 41 °C
+  hardware ceiling
 - [Skin systems survey](docs/skin-systems-survey.md) — cast silicone
   vs 3D-printed elastomers, fur/hair attachment, and thickness vs
   tactile transparency, with a worked skin mass budget and the
