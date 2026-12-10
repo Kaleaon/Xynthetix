@@ -870,4 +870,10 @@ below feeds that destination:
   README linked. Disk: 55 GB free, at the 55 GB floor —
   text-only run, ~22 KB added; nothing cleaned (the HF cache
   must not be deleted again per the Dec 3 note).
-  Push status: see verification commit below.
+  Push verified: remote main
+  1fee2f92a11c10fc3361fd83cf3b507022a9967a, message/date match
+  local commit d5f967b; file confirmed on main via contents API
+  (docs/skin-heater-technology-comparison.md, 22,154 bytes, blob sha
+  943470f9142244175d3309fcff0b0dbe2e60ee2b matches local). First
+  push attempt dropped at the commit POST (remote disconnected);
+  head verified unchanged before the retry, which landed.
