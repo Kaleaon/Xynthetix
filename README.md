@@ -54,6 +54,11 @@ Everything in this repository is open source and stays open source.
   CDC survey, the mux that corrupts readings (4067: +35–120% error) vs the
   one that doesn't, scan-rate arithmetic, and costed BOMs — $17 vs $113 per
   256-taxel patch, ~$930 for a mixed 8,000-taxel body
+- [Tendon force sensing](docs/tendon-force-sensing.md) —
+  measuring tendon tension at finger (~50 N) and knee (~6 kN) scale:
+  inline load cells vs series-elastic deflection vs FBG vs motor
+  current, capstan friction and where the sensor sits, whole-body
+  cost spread, and a per-scale recommendation
 - [Body plan research map](docs/body-plan-research-map.md) —
   subsystem decomposition, open questions, first experiments, and
   scaling for complete synthetic bodies

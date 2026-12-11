@@ -174,6 +174,11 @@ below feeds that destination:
 - [x] Learned control for tendon-driven bodies: sim-to-real state of
       the art, MuJoCo/Isaac tooling, open datasets.
       → `docs/arxiv-control-update-2026-11.md` (2026-11-28).
+- [x] Tendon force sensing: inline load cells vs series-elastic
+      deflection vs FBG vs motor-current estimation, worked at finger
+      (~50 N) and knee (~6 kN) scale; closes proprioception-survey
+      gap G4.
+      → `docs/tendon-force-sensing.md` (2026-12-11).
 
 ### Landscape & safety
 - [x] Allonic 3D Tissue Braiding: public technical claims inventory,
@@ -877,3 +882,42 @@ below feeds that destination:
   943470f9142244175d3309fcff0b0dbe2e60ee2b matches local). First
   push attempt dropped at the commit POST (remote disconnected);
   head verified unchanged before the retry, which landed.
+
+- **2026-12-11 (Fri)** — Added `docs/tendon-force-sensing.md`: the
+  tendon-tension item closing gap G4 of the proprioception survey
+  (the sensing & control backlog was otherwise complete). The two
+  scales split cleanly: the knee is procurement — a Transducer
+  Techniques TLL-2K tension link (8,896 N, 0.25% nonlinearity, 150%
+  safe overload, $505 list) takes the 4,348 N reference peak at 49%
+  of capacity — while the finger is the hard packaging problem, and
+  the best published answer is Kim & Kim 2025's photo-reflector
+  flexure (13 × 7 × 6.5 mm, 200 N range, 9.9 mN resolution, 0.455 N
+  RMSE, 5 kHz sampling); the Shadow Hand's ~30 mN per tendon pair is
+  the production reference. Placement is a measurement choice, not a
+  mounting detail: capstan friction e^(−μθ) means at assumed μ = 0.1
+  over π rad only 73% of proximal tension reaches the joint (28% at
+  μ = 0.2 over 2π), so proximal sensors read actuator effort and
+  distal sensors read joint delivery — recommendation is proximal
+  everywhere plus distal reference tendons to identify friction.
+  FBG-in-tendon multiplexes on one fibre (1.2 pm/µε, ~10 pm/°C;
+  computed 24 pm/N at finger scale vs 0.2 pm/N at knee scale, i.e.
+  0.42 vs 50 N/°C uncompensated temperature error) but the
+  interrogator is a 4.5 kg bench instrument, so it waits for a
+  gram-scale interrogator. Motor current is a cross-check only
+  (~7% FS distal estimation, fixed sheath shape); HX711-class
+  readout at 80 SPS cannot close a force loop, ADS124S08-class
+  (4 kSPS, 12 ch, $7.68) can. Whole-body spread at 60 tendons:
+  ~$30,900 in calibrated miniature buttons vs ~$600 generic
+  (dated prices) — custom flexure plus shared bridge ADC is the
+  middle path. 30 sources cited; parent spot-checked the Kim &
+  Kim abstract and the TLL vendor page live (one correction: the
+  TLL-2K weighs 0.7 oz ≈ 20 g, not 17 g — fixed in both places)
+  and recomputed the capstan table, FBG sensitivities, fibre EA,
+  and cost/data-rate arithmetic — all match. Gaps G1–G9 and bench
+  experiments specified, incl. no published kN-scale humanoid
+  tendon sensing, Futek prices quote-only, and real routing μ
+  unmeasured. No code changed; tests run anyway:
+  `python3 -m unittest discover -s tests` — 53 tests, OK.
+  README linked. Disk: 67 GB free, above the 55 GB floor;
+  text-only run, ~51 KB added.
+  Push status: see verification commit below.
