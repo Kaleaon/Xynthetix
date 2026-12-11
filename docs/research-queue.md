@@ -920,4 +920,8 @@ below feeds that destination:
   `python3 -m unittest discover -s tests` — 53 tests, OK.
   README linked. Disk: 67 GB free, above the 55 GB floor;
   text-only run, ~51 KB added.
-  Push status: see verification commit below.
+  Push verified: remote main
+  f458f96a696d968588e11e0482bb582c426fedb9, message/date match
+  local commit 14d9b36; file confirmed on main via contents API
+  (docs/tendon-force-sensing.md, 51,057 bytes, blob sha
+  3ea5329c183808c89bfeb5b5e7f1a40d8c42130c matches local).
