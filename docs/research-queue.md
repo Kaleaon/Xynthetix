@@ -190,6 +190,11 @@ below feeds that destination:
 - [x] Safety standards landscape for personal robots: ISO 13482 and
       neighbours, what they require, testing approaches.
       → `docs/safety-standards-personal-robots.md` (2026-12-05).
+- [x] Battery safety for a human-scale soft body: which pack
+      standards apply by scope vs by analogy, thermal-runaway
+      physics at the 2.35 kWh reference scale, chemistry choice,
+      segregation/venting/BMS architecture, charging rules.
+      → `docs/battery-safety-soft-body.md` (2026-12-12).
 
 ## Log
 
@@ -925,3 +930,48 @@ below feeds that destination:
   local commit 14d9b36; file confirmed on main via contents API
   (docs/tendon-force-sensing.md, 51,057 bytes, blob sha
   3ea5329c183808c89bfeb5b5e7f1a40d8c42130c matches local).
+
+- **2026-12-12 (Sat)** — Added `docs/battery-safety-soft-body.md`:
+  the battery deep dive the safety-standards note flagged (the
+  landscape & safety backlog was otherwise complete). No battery
+  standard cleanly covers a ~2.3 kWh pack inside a personal robot:
+  IEC 62619 (industrial, AGVs named) and UL 2271 (light EVs, pack
+  plus BMS) are the closest design-reference regimes by analogy,
+  IEC 62133-2 / UL 2054 are portable-only, UL 2849/2580/9540 are
+  category mismatches (9540A borrowed as a characterisation
+  method), UN 38.3 governs transport only, and in the EU the
+  ~13 kg pack is an industrial battery by the >5 kg catch-all in
+  Regulation (EU) 2023/1542, crossing the >2 kWh battery-passport
+  threshold from 18 Feb 2027. Thermal-runaway numbers worked for
+  the 2.35 kWh reference pack (8.46 MJ stored): whole-pack
+  bounding vent gas ~510 L (LFP at 0.7 L/Ah) vs ~840–1,220 L
+  nickel-based (1.29–1.89 L/Ah), ~7–12 MJ thermal yield, 47–470 g
+  HF extrapolation — against ~10 L for a single LFP cell, the
+  ~50× ratio that makes segregation the safety mechanism. LFP
+  recommended as the main-pack chemistry (peak 440 °C vs
+  896–933 °C for NCA at 100% SoC in the same ramp series; onsets
+  similar ~140 °C, severity is the gap) at an honest 17–19 kg
+  pack vs the 13 kg nickel planning figure; LTO ruled out on
+  mass (>22 kg of cells). Architecture: sealed segregated
+  modules, lab-proven barriers (aerogel-felt threshold 6–10 mm
+  in one 18650 setup, not copyable as a thickness), directed
+  venting, per-cell fusible links, autonomous BMS with
+  second-level permanent disable, coldest-cell charge gating,
+  sub-100% default charge ceiling, off-gas detection wired to
+  action, and no charging while held/in contact or unattended
+  overnight until measured otherwise. 32 sources cited, all with
+  URLs; parent spot-checked the EU industrial/passport rules,
+  IEC 62619 scope, UL 2271 scope, UN 38.3 test list, LFP gas
+  figures, BQ76952 permanent-fail behaviour, FM off-gas timing,
+  and ISO 13482 edition-2 status live, and recomputed the §3.5
+  arithmetic — one correction caught (single-cell cross-check
+  scales to ~1,070 L, not ~780 L) and eleven Sources entries
+  completed with URLs/titles before filing. Paywalled standard
+  texts read at scope/abstract only, stated per standard; gaps
+  G1–G12 and bench experiments E1–E10 specified, with cell/module
+  abuse testing explicitly outsourced to a test laboratory. No
+  code changed; tests run anyway: `python3 -m unittest discover
+  -s tests` — 53 tests, OK. README linked. Disk: 65 GB free,
+  above the 55 GB floor; text-only run, ~47 KB added. An
+  untracked pre-existing draft in docs/ was left untouched and
+  uncommitted. Push status: see verification commit below.

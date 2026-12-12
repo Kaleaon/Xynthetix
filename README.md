@@ -119,6 +119,13 @@ Everything in this repository is open source and stays open source.
   family's contact-force numbers, test methods, UL 3300, and the EU
   Machinery Regulation, with the Xynthetix-specific hazards and a
   design-in-now list — a research note, not a compliance claim
+- [Battery safety for a human-scale soft body](docs/battery-safety-soft-body.md) —
+  which battery standards actually cover a ~2.3 kWh pack inside a
+  personal robot (none, cleanly — IEC 62619 / UL 2271 by analogy,
+  UN 38.3 for transport, EU industrial-battery law by mass),
+  thermal-runaway gas/heat numbers worked for the reference pack,
+  why LFP is the defensible chemistry despite the kilograms, and
+  the segregation, venting, BMS, and no-contact-charging rules
 - [Braid geometry validation](docs/braid-geometry-validation.md) —
   simulator predictions checked against published maypole geometry
   relations, with worked numbers and flagged corrections
