@@ -974,4 +974,9 @@ below feeds that destination:
   -s tests` — 53 tests, OK. README linked. Disk: 65 GB free,
   above the 55 GB floor; text-only run, ~47 KB added. An
   untracked pre-existing draft in docs/ was left untouched and
-  uncommitted. Push status: see verification commit below.
+  uncommitted.
+  Push verified: remote main
+  f55f12c574d0aca491bc8a57d0ea20b898269808, message/date match
+  local commit 53f6e00; file confirmed on main via contents API
+  (docs/battery-safety-soft-body.md, 47,275 bytes, blob sha
+  bf1caadcfc931298a33742af2efc286613b65324 matches local).
