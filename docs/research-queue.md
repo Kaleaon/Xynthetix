@@ -980,3 +980,48 @@ below feeds that destination:
   local commit 53f6e00; file confirmed on main via contents API
   (docs/battery-safety-soft-body.md, 47,275 bytes, blob sha
   bf1caadcfc931298a33742af2efc286613b65324 matches local).
+
+- **2026-12-13 (Sun, build & verify — sensing & control)** — Built
+  the tendon-force note as executable code: new `sensing/` package
+  (`tendon.py`, `__init__.py`, `__main__.py`) computing every
+  arithmetic result in `docs/tendon-force-sensing.md` from the same
+  formulas — torque/tension conversion, sensor sizing, capstan
+  transmission, series-elastic deflection/resolution, cantilever
+  flexure strain/stress/deflection, FBG sensitivity/resolution/
+  temperature error, pulley geometry, sampling/multiplexing/data
+  rate — plus `tests/test_sensing.py` (29 tests) and a model note
+  `docs/tendon-force-sensing-model.md` with a doc-number vs
+  model-output validation table. All of the note's arithmetic
+  reproduces (capstan table, SEA table, both flexures, FBG figures,
+  480 kbit/s); the one loose rounding is the 7,500 N safety trip,
+  345 Nm at 46 mm where the note says ~350 Nm. Three derived
+  findings quantified from the note's own formulas at its assumed
+  mu values (gap G9 still open): (1) full scale must be sized at
+  the sensor, not the joint — delivering the 4,348 N knee peak
+  through a pi-rad routing needs 5,953 N proximally at mu = 0.10,
+  99% of the 6,000 N FS, and 8,150 N at mu = 0.20, past FS; the
+  TLL-2K recommendation survives (92% of its 8,896 N capacity at
+  mu = 0.20), the generic 6,000 N design point does not unless
+  mu*theta is small. (2) At rest the stationary hysteresis band
+  e^(-mu*theta)..e^(+mu*theta) leaves joint tension uncertain by
+  a factor of 1.87 at mu = 0.10/theta = pi (12.3 at mu = 0.20/
+  theta = 2pi) from a proximal reading alone. (3) Friction
+  identification from a proximal/distal pair needs load: mu*theta
+  uncertainty ~0.0085 near finger full scale vs ~0.085 at a tenth
+  of it, so continuous re-identification needs a load gate. Two
+  smaller closures: the section 5.2 springs need 1 um (finger) /
+  2.8 um (knee) displacement readout to hit the section 2
+  resolution targets, or softer springs with 10 mm / 7.2 mm
+  deflection; the section 5.3 finger flexure runs 150 MPa at full
+  scale and 450 MPa at its 3x overload point, an alloy question
+  for experiment E2. 0 new external sources (all inputs are the
+  note's own, re-verified arithmetically). Tests:
+  `python3 -m unittest discover -s tests` — 82 tests (21 braid +
+  32 thermal + 29 sensing), OK. `python -m sensing` prints the
+  design points and findings. No backlog item checked off — the
+  sensing & control backlog is already complete; this is the
+  Sunday build serving that workstream (next Sunday rotates to
+  landscape & safety). README linked. Disk: 64 GB free, above the
+  55 GB floor; text/code only. The untracked pre-existing draft
+  in docs/ was left untouched and uncommitted.
+  Push status: see verification commit below.

@@ -59,6 +59,13 @@ Everything in this repository is open source and stays open source.
   inline load cells vs series-elastic deflection vs FBG vs motor
   current, capstan friction and where the sensor sits, whole-body
   cost spread, and a per-scale recommendation
+- [Tendon force sensing model](docs/tendon-force-sensing-model.md) —
+  the same note as runnable code (`sensing/`): every computed number
+  pinned by 29 tests, plus three derived findings — full scale must
+  be sized at the sensor not the joint (a μ = 0.10 routing eats the
+  knee sensor's whole headroom), a stationary tendon leaves joint
+  tension uncertain by a factor of ~1.9 from a proximal reading
+  alone, and friction identification only works under load
 - [Body plan research map](docs/body-plan-research-map.md) —
   subsystem decomposition, open questions, first experiments, and
   scaling for complete synthetic bodies
