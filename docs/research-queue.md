@@ -1024,4 +1024,7 @@ below feeds that destination:
   landscape & safety). README linked. Disk: 64 GB free, above the
   55 GB floor; text/code only. The untracked pre-existing draft
   in docs/ was left untouched and uncommitted.
-  Push status: see verification commit below.
+  Push verified: remote main
+  6d7368e25a434bb267a41d70df8460bfc7977a9f, message/date match
+  local commit 5128e1c; file confirmed on main via contents API
+  (docs/tendon-force-sensing-model.md, 8,416 bytes).
