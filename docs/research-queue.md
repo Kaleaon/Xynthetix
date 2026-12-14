@@ -1076,4 +1076,8 @@ below feeds that destination:
   README linked. Disk: 55 GB free, at the 55 GB floor — text-only
   run, ~43 KB added; the untracked pre-existing draft in docs/
   was left untouched and uncommitted.
-  Push status: see verification commit below.
+  Push verified: remote main
+  69c6072785deb21386ec491b6a44b0f04ecf3c2a, message/date match
+  local commit b6f3e58; file confirmed on main via contents API
+  (docs/hasel-deep-dive.md, 43,059 bytes, blob sha
+  9ff86f7a844f6c184410d9252c74dfb96046c60e matches local).
