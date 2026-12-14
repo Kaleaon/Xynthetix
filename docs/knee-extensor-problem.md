@@ -209,6 +209,14 @@ every failing class fail worse.
   without a fundamental force-density step-change.** No published
   HASEL device is within two orders of magnitude of the knee force in
   a single unit.
+- **Addendum (2026-12-14).** The attribution above is wrong in one
+  detail, corrected in [hasel-deep-dive.md](hasel-deep-dive.md) §1.2:
+  25.3 N → 2.0 N over 6 mm is the hand's **two-stack** (22 g); the
+  three-stack (34 g) is 26.1 N → 0.8 N over 8.5 mm, both at 5.5 kV
+  ([arXiv 2603.24357](https://arxiv.org/abs/2603.24357), full text
+  re-read). The verdict is unchanged; the deep dive recomputes the
+  knee count from the current commercial catalogue (280 units /
+  40 kg at blocking-force optimism) instead of lab stacks.
 
 ### DEA — fails, ~50× short in a single device even after the 2024–2025 updates
 

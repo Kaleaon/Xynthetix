@@ -42,6 +42,15 @@ Everything in this repository is open source and stays open source.
   efficiency and cooling-limited bandwidth quantified, drive and
   self-sensing, and the knee veto in numbers (18.5 kJ heat per
   extension) — fingers yes, knees no
+- [HASEL deep dive](docs/hasel-deep-dive.md) — hydraulically amplified
+  self-healing electrostatic actuators in depth: geometries and the
+  force–stroke collapse that governs design (92–97% force loss across
+  stroke in the 2026 hand), published performance per device, the open
+  toolkit's fabrication process, kilovolt drive (polarity reversal, DC
+  decay, catch-state holds), capacitive self-sensing limits, and the
+  commercial reality check — a 160 N catalogue unit, no rated lifetime,
+  no published price; hands/face/tail yes, knee no (280 catalogue units
+  at optimistic force)
 - [Sensing & proprioception survey](docs/sensing-proprioception-survey.md) —
   tactile skins, textile/braided sensing, muscle self-sensing, and
   gaps found in our own sensor layer spec

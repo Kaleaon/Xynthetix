@@ -89,8 +89,9 @@ below feeds that destination:
 - [x] TCP / coiled nylon: fabrication, strain/force data, thermal
       efficiency and cooling limits.
       → `docs/tcp-deep-dive.md` (2026-12-07).
-- [ ] HASEL actuators: published performance, drive electronics,
+- [x] HASEL actuators: published performance, drive electronics,
       self-sensing claims, replicability.
+      → `docs/hasel-deep-dive.md` (2026-12-14).
 - [ ] Tendon drive: cable materials (UHMWPE etc.), routing friction,
       motor placement (proximal mass strategy), series elasticity.
 - [ ] LT-PAM (HardwareX 2026) replication data sheet: pressures,
@@ -1028,3 +1029,51 @@ below feeds that destination:
   6d7368e25a434bb267a41d70df8460bfc7977a9f, message/date match
   local commit 5128e1c; file confirmed on main via contents API
   (docs/tendon-force-sensing-model.md, 8,416 bytes).
+
+- **2026-12-14 (Mon)** — Added `docs/hasel-deep-dive.md`: the HASEL
+  backlog item. Eleven geometries catalogued with the force–stroke
+  curve as the design object: the 2026 hand's Peano stacks lose
+  92–97% of force across their stroke (two-stack 25.3 N → 2.0 N over
+  6 mm; three-stack 26.1 N → 0.8 N over 8.5 mm at 5.5 kV), which
+  corrects the knee doc's attribution of the 25.3 N figure to a
+  triple-stack — a dated addendum now sits in
+  `docs/knee-extensor-problem.md`, verdict unchanged. Performance
+  table per device (donut/planar records through HALVE at 1.1 kV);
+  specific work of practical contracting devices is 2.3–4.9 J/kg,
+  an order under muscle, while specific power holds at 50–160 W/kg;
+  efficiency 15–21% full-cycle in founding hardware vs a 2026 PNAS
+  best-condition 63.6% — budget 20%. Commercial state re-checked
+  live: Artimus's catalogue now lists a 160 N / 10 mm / 144 g
+  contracting unit (C-3509-24-12) and 90 N C-6519, PS2 drivers to
+  10 kV — with no lifetime figure and no price on the product pages,
+  so the old 10^4–10^5 datasheet vs 1M+ marketing gap is now
+  unrated vs marketing. Replicability: Mitchell toolkit process in
+  full (18 µm BOPP, FR3, carbon paint, CNC heat seal at 195 °C,
+  ~$0.10/actuator materials); no licensed open-source HASEL design
+  found, core patents exist, Peta-pico-Voltron (GPL v3) is the open
+  HV supply. Drive rules verified: BOPP charge retention forces
+  polarity-reversing waveforms, displacement decays under constant
+  DC (AC + series elasticity fixes it), catch-state hold is
+  milliwatt-scale, charge recovery is potential only (PELE's 85%
+  recuperation electronics "yet must be designed"). Self-sensing:
+  <4% displacement error, F-HASEL dedicated electrodes to 20 Hz,
+  current-only contact detection — but one capacitance scalar
+  cannot separate load from actuation or measure force; PELE still
+  carries encoders. Knee recomputed in buyable units: 28 parallel
+  × 10 series C-3509 = 280 units / 40 kg / ~51 L at blocking-force
+  optimism, ~1 kW electrical at 1 Hz at 20% efficiency; win zone
+  is fingers/hands/face/tail/haptics, elbow-class only
+  prototype-plausible. 30 sources cited, all opened/read; parent
+  spot-checked the Artimus catalogue live, the hand's force
+  figures in the saved full text, Mitchell's process numbers, and
+  the PNAS 63.6% via Crossref abstract, and recomputed every
+  derived figure (280 units, 40.3 kg, 51.0 L, 237 kPa, collapse
+  percentages, energy bounds — all match). One unreliable 2026
+  search result was excluded entirely. Gaps G1–G9 and bench
+  experiments E1–E7 specified, incl. originating the cycle-life
+  dataset the vendor does not publish. No code changed; tests run
+  anyway: `python3 -m unittest discover -s tests` — 82 tests, OK.
+  README linked. Disk: 55 GB free, at the 55 GB floor — text-only
+  run, ~43 KB added; the untracked pre-existing draft in docs/
+  was left untouched and uncommitted.
+  Push status: see verification commit below.
