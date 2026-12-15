@@ -95,6 +95,13 @@ Everything in this repository is open source and stays open source.
   breakpoint lands at ~2.1 m by three independent routes, passive
   cooling fails for a warm-skinned body in the ~2.0–2.4 m band, and
   structure is not the wall — the joint housing is
+- [Tendon-driven hands](docs/tendon-driven-hands.md) —
+  open-source and commercial hand prior art (Yale OpenHand, LEAP,
+  DASH, InMoov, ORCA, Shadow, iCub), DOF vs complexity against the
+  Feix/Cutkosky grasp taxonomies, grasp-force data, tendon failure
+  modes, and a worked 19 cm hand sizing: 10 N at the fingertip
+  already needs ~113 N of tendon tension, human tip pinch needs
+  394–540 N — and no open hand hardware is cleanly MIT-licensed
 - [Power & thermal budget](docs/power-thermal-budget.md) — heating a
   warm body, battery/runtime arithmetic, and cooling a soft insulated
   body, with a worked reference-body budget

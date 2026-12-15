@@ -111,8 +111,9 @@ below feeds that destination:
 - [x] Scaling laws: how mass, torque, and power scale from ~1.4 m to
       ~2.7 m bodies; where designs break.
       → `docs/scaling-laws-body-size.md` (2026-12-08).
-- [ ] Hands: tendon-driven hand prior art (open-source hands),
+- [x] Hands: tendon-driven hand prior art (open-source hands),
       DOF vs complexity, grasp data.
+      → `docs/tendon-driven-hands.md` (2026-12-15).
 - [ ] Spine & torso: articulated spine designs, compliance, load
       paths with proximal motor mass.
 - [ ] Head & face: expressive face mechanisms, eyes, jaw, ears —
@@ -1081,3 +1082,55 @@ below feeds that destination:
   local commit b6f3e58; file confirmed on main via contents API
   (docs/hasel-deep-dive.md, 43,059 bytes, blob sha
   9ff86f7a844f6c184410d9252c74dfb96046c60e matches local).
+
+- **2026-12-15 (Tue)** — Added
+  `docs/tendon-driven-hands.md`: the hands backlog item — tendon-driven
+  hand prior art, DOF vs complexity, and grasp data. Human baseline
+  first (20–23 kinematic DOF by counting convention; median hand
+  180–193 mm, ~0.4 kg; grip 235–548 N vs tip pinch 35–48 N — the
+  ~10× gap means force targets must name grasp type and population),
+  then Feix GRASP (33 types, reducible to 17) and Cutkosky (16) as
+  coverage checklists rather than actuator counts — BiDexHand covers
+  33/33 at 2.14 N fingertip force, so coverage is not force. Prior
+  art with actuated-vs-kinematic DOF, motor placement, mass, force by
+  test type, sensing, and cost: Yale OpenHand T/T42/O/Q/M2, LEAP v1
+  (direct-drive counterpoint), DASH, InMoov/i2, ORCA, Shadow, iCub,
+  Ability, Allegro V4, Tesollo DG-5F, Robotiq 2F-85, plus 2024–2026
+  SoftHand-A, Lee et al. proprioception hand, PHANTOM, Aero Hand
+  Open, BiDexHand. Headline licence finding: no open hand hardware
+  is cleanly MIT — Yale/InMoov CC BY-NC 3.0, LEAP's readme claims
+  MIT while its LICENSE file is CC BY-NC 4.0, several recent hands
+  state no licence at all, ORCA and iCub wording is ambiguous or
+  inconsistent; only Yale's `openhand_node` code is clearly MIT, so
+  the recommendation is a clean-room implementation. Failure modes
+  quantified: capstan friction F = e^(μθ) (36.9% penalty at 90° with
+  μ = 0.2, 1.87× at 180°), Dyneema DM20 cyclic elongation 22.41 mm
+  over a 239 mm length in 500 cycles against a "<1%" catalogue
+  stretch figure, D/d wear dependence, spring-return vs antagonistic
+  pair trade. Worked sizing at 19 cm with 8 mm moment arms: 10 N
+  fingertip force needs 113 N tendon tension at the MCP joint
+  (180 N at 5 mm arms), 20 N needs 225 N, human tip pinch needs
+  394–540 N — which is why light hands do not reach it; scaling
+  tied to the scaling-laws doc (same-objects tendon force is
+  scale-free, empirical-payload ∝ s², isometric-payload ∝ s³ and
+  breaks). Recommendation: first build is a one-motor-per-finger
+  underactuated forearm-tendon hand, ~15–17 kinematic / 6 actuated
+  DOF with dedicated thumb opposition, 10–15 N fingertip target
+  (20 N stretch), distal tension sensing on thumb and index; six
+  bench experiments and eight open questions listed. 46 sources
+  cited, all opened/read (research via subagent); parent recomputed
+  the sizing and capstan arithmetic independently (112.5/68.75/31.25 N
+  per joint at 10 N, 180 N at 5 mm, 225 N at 20 N, 394–540 N pinch,
+  e^0.314 = 1.369, e^0.628 = 1.874 — all match) and confirmed the
+  LEAP CC BY-NC 4.0 LICENSE file and Yale OpenHand README live.
+  Unverified items flagged in the doc: unpublished masses (DASH,
+  iCub hand, SoftHand-A, PHANTOM), ambiguous forearm inclusion in
+  ORCA/InMoov masses, Shadow price secondary-source only, no
+  published tendon-hand backlash figure, Aero Hand 12 N vs 10 N
+  discrepancy. No code changed; tests run anyway:
+  `python3 -m unittest discover -s tests` — 82 tests, OK.
+  README linked. Disk: 41 GB free, below the 55 GB floor — own
+  caches total only 144 MB, nothing of size to clear; text-only
+  run, ~60 KB added; the untracked pre-existing draft in docs/
+  was left untouched and uncommitted.
+  Push status: see verification commit below.
