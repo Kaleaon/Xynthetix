@@ -1134,3 +1134,8 @@ below feeds that destination:
   run, ~60 KB added; the untracked pre-existing draft in docs/
   was left untouched and uncommitted.
   Push status: see verification commit below.
+  Push verified: remote main
+  82cd287d728dbb17d2785b9f09e9cd0c001eca1f, message/date match
+  local commit e70eac9; file confirmed on main via contents API
+  (docs/tendon-driven-hands.md, 60,322 bytes, blob sha
+  06d24035be5b849c466fbeece49ffc7c2f89d890 matches local).
