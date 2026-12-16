@@ -1175,4 +1175,7 @@ below feeds that destination:
   tests run anyway: `python3 -m unittest discover -s tests` — 82 tests, OK. README linked. Disk: 50 GB free, below the 55 GB floor —
   text-only run, ~23 KB added; the untracked pre-existing draft in
   docs/ was left untouched and uncommitted.
-  Push status: see verification commit below.
+  Push verified: remote main
+  9807bcfb2edf363872c76c4fc19738490b17c41c, message/date match
+  local commit 224f61e; file confirmed on main via contents API
+  (docs/triaxial-axial-inlay.md, 23,049 bytes).
