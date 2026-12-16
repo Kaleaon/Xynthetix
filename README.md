@@ -167,6 +167,12 @@ Everything in this repository is open source and stays open source.
   headline force is not the working force at mid-stroke, fibre load
   sharing, bladder–sleeve friction and failure modes, and a worked
   knee-scale sleeve spec
+- [Triaxial braid and axial inlay yarns](docs/triaxial-axial-inlay.md) —
+  the third (0°) yarn system the `.braid` spec defers to v1: measured
+  axial stiffness/strength gains in composite, dry tubular and flat
+  braid, the efficiency and geometry-locking costs, why axial yarns
+  are vetoed in a contracting McKibben sleeve, machine implications,
+  and the spec fields v1 should carry
 - arXiv sweep, November 2026 — recent-literature updates tied back to
   the docs above: [materials](docs/arxiv-materials-update-2026-11.md),
   [actuators](docs/arxiv-actuators-update-2026-11.md),

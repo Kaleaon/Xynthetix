@@ -138,6 +138,11 @@ below feeds that destination:
       load sharing, bladder–sleeve friction, failure modes, and a
       worked knee-scale sleeve spec.
       → `docs/mckibben-braid-sleeve-deep-dive.md` (2026-12-09).
+- [x] Triaxial braid & axial inlay yarns: measured axial gains in
+      composite / dry tubular / flat braid, efficiency and
+      geometry-locking costs, the McKibben veto, machine changes,
+      and the `.braid` v1 fields.
+      → `docs/triaxial-axial-inlay.md` (2026-12-16).
 
 ### Skin, power & thermal
 - [x] Skin systems survey: silicone casting, 3D-printed elastomers,
@@ -1139,3 +1144,35 @@ below feeds that destination:
   local commit e70eac9; file confirmed on main via contents API
   (docs/tendon-driven-hands.md, 60,322 bytes, blob sha
   06d24035be5b849c466fbeece49ffc7c2f89d890 matches local).
+
+- **2026-12-16 (Wed)** — Added `docs/triaxial-axial-inlay.md`: the
+  triaxial / axial-inlay item the `.braid` spec defers to v1 (the
+  braiding backlog was otherwise complete). Measured gains, kept in
+  their regimes: carbon composite at ±45° goes 14.7 → 42.9 GPa axial
+  modulus and 127 → 657 MPa axial strength when the axial system is
+  added (Heieck & Middendorf 2016, normalised to 60% fibre volume),
+  but cover 99.4% → 94.0% costs the triaxial laminate 28.9% of
+  strength via axial misalignment; dry tubular braid on a 16-carrier
+  machine at 40° — 8 axial basalt yarns out-pull 12 basalt bias
+  yarns, with staged double-peak failure and a 0.43–0.47 void
+  correction on the axial term (Ghamkhar et al. 2022); flat PET
+  braid — multi-strand inlay cores raise breaking load predictably
+  while strength efficiency falls 0.89 → 0.75–0.76, no further loss
+  as core count rises (Jordan et al. 2026). Worked 16 + 8
+  construction: axial yarns are 26% of mass at 45° (20% at 60°) and
+  carry 50–67% (67–89% at 60°) of axial stiffness across the
+  cos²–cos⁴ orientation bracket; 8 axial SK78 yarns are 4,944 N of
+  straight fibre at 5.4 g/m total. Verdicts: axial inlay earns its
+  place in tendons/ligaments, structural tubes, dimensionally
+  stable sleeves and slack length limiters; it is vetoed taut in a
+  McKibben sleeve (it fixes the length the muscle exists to change)
+  and it kills the biaxial sleeve's expand-over-the-part trick.
+  Machine change is guide tubes + creel + axial tension control, not
+  a new deck; `.braid` v1 field proposal and six bench experiments
+  (E1–E6) included. 10 sources cited, all opened/read; derived
+  figures recomputed (axial content, stiffness shares, ECCM ratios
+  2.9×/5.2×, SK78 loads/mass, axial cover ~11%). No code changed;
+  tests run anyway: `python3 -m unittest discover -s tests` — 82 tests, OK. README linked. Disk: 50 GB free, below the 55 GB floor —
+  text-only run, ~23 KB added; the untracked pre-existing draft in
+  docs/ was left untouched and uncommitted.
+  Push status: see verification commit below.
