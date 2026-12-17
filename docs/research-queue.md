@@ -167,6 +167,12 @@ below feeds that destination:
       design flux, zoned design, stuck-on fault analysis, and
       supervision architecture under a long-contact burn ceiling.
       → `docs/skin-heater-technology-comparison.md` (2026-12-10).
+- [x] Power distribution & charging interface: bus voltage under the
+      60 V DC boundary, wiring worked per gauge, flexing-joint
+      conductors, rated connectors + hot-swap sequencing, USB-C EPR
+      vs docked charger vs Qi2 charge times; fills battery-safety
+      gap G10.
+      → `docs/power-distribution-charging.md` (2026-12-17).
 
 ### Sensing & control
 - [x] Conductive yarn options for tactile sensing: resistance per
@@ -1179,3 +1185,41 @@ below feeds that destination:
   9807bcfb2edf363872c76c4fc19738490b17c41c, message/date match
   local commit 224f61e; file confirmed on main via contents API
   (docs/triaxial-axial-inlay.md, 23,049 bytes).
+
+- **2026-12-17 (Thu)** — Added `docs/power-distribution-charging.md`:
+  the skin/power/thermal backlog was complete, so this fills
+  battery-safety gap G10 (connector limits unread, no IP claim).
+  Bus: 48 V-class nominal with every maximum voltage kept under
+  60 V DC (IEC 62368-1 ES1 / SELV boundary, secondary summaries
+  labelled); currents 4.9/9.8/19.6 A at the 235 W average for
+  48/24/12 V, 20.8 A at an assumed 1 kW burst. Wiring worked per
+  gauge on a worst-case 3 m loop: 14 AWG loses 0.60 W at 48 V vs
+  9.53 W at 12 V (62.1 W at assumed 600 W/12 V); copper 56–141 g,
+  so mass never justifies the lower voltage. Flexing joints are
+  continuous-flex duty (igus CF30 5–10M cycles only at ≥7.5–9.5×OD
+  radius; generic silicone wire carries no cycle rating; solid
+  core, CCA and liquid-metal traces excluded with numbers — EGaIn
+  trace 20 Ω/m). No catalogue connector gives current + sealing +
+  interlock + touch-proofing at once: XT90 40–45 A and Anderson
+  PP45 45 A/0.525 mΩ are unsealed, sealed Bulgin 6000 (IP66/68/69K
+  mated, 16 A) only bounds contact R <10 mΩ (<3.13 W/pair at
+  12.5 A at that bound), pogo contacts are dock signalling only;
+  hot-swap sequence specified (ground first, precharge, power,
+  presence last; reversed on removal). Charging: USB-C EPR 240 W
+  refills 1.88 kWh usable in ~8.7 h at assumed 90% efficiency —
+  opportunity charging; docked 360 W Satiator-class ~5.8 h;
+  Qi2 25 W needs 75.2 h lossless and is rejected. Architecture:
+  48 V star, per-branch eFuse (TI TPS1663 0.6–6 A/31 mΩ fits a
+  limb, not the main), right-sized point-of-load conversion
+  (Vicor example peaks 96.5% but idles at 5.4–7.5 W). 21 sources
+  cited, all opened/read (research via subagent); parent
+  recomputed the wiring/charge/contact/inrush/conversion
+  arithmetic independently (all match) and spot-checked USB-IF
+  EPR 240 W, TI TPS1663 and Grin Satiator live. Gaps G1–G20 and
+  bench experiments E1–E6 in the doc, incl. primary Amass
+  datasheet still unread and no sourced 500 W charger. No code
+  changed; tests run anyway: `python3 -m unittest discover
+  -s tests` — 82 tests, OK. README linked. Disk: 59 GB free,
+  above the 55 GB floor; text-only run, ~30 KB added; the
+  untracked pre-existing draft in docs/ was left untouched and
+  uncommitted. Push status: see verification commit below.

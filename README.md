@@ -117,6 +117,12 @@ Everything in this repository is open source and stays open source.
   24-zone worked design, the stuck-on-under-a-blanket fault table,
   and a three-layer supervision architecture under a 41 °C
   hardware ceiling
+- [Power distribution & charging interface](docs/power-distribution-charging.md) —
+  bus voltage (48 V-class, maximum kept under the 60 V DC ES1/SELV
+  boundary), wiring drop/loss/mass worked per gauge, conductors
+  across flexing joints, rated connectors and hot-swap sequencing,
+  and charging: USB-C EPR 240 W as opportunity charging, a docked
+  360 W-class charger as primary, Qi2 rejected by arithmetic
 - [Skin systems survey](docs/skin-systems-survey.md) — cast silicone
   vs 3D-printed elastomers, fur/hair attachment, and thickness vs
   tactile transparency, with a worked skin mass budget and the
