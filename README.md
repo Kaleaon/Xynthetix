@@ -75,6 +75,12 @@ Everything in this repository is open source and stays open source.
   knee sensor's whole headroom), a stationary tendon leaves joint
   tension uncertain by a factor of ~1.9 from a proximal reading
   alone, and friction identification only works under load
+- [Joint position sensing](docs/joint-position-sensing.md) —
+  measuring joint angle at every skeletal axis: magnetic vs inductive
+  vs capacitive vs optical encoders from datasheets, why 14 bits is
+  really ±0.7–1.2° uncalibrated, magnet placement as the dominant
+  error, latency as an interface choice, and a costed 40-axis example
+  ($96–120 of magnetic silicon vs $1,400–2,200 of capacitive modules)
 - [Body plan research map](docs/body-plan-research-map.md) —
   subsystem decomposition, open questions, first experiments, and
   scaling for complete synthetic bodies

@@ -192,6 +192,11 @@ below feeds that destination:
       (~50 N) and knee (~6 kN) scale; closes proprioception-survey
       gap G4.
       → `docs/tendon-force-sensing.md` (2026-12-11).
+- [x] Joint position sensing: magnetic vs inductive vs capacitive vs
+      optical encoders from datasheets — INL vs bits, magnet-placement
+      error physics, latency by interface, power-on absolute, finger
+      packaging, costed 40-axis example.
+      → `docs/joint-position-sensing.md` (2026-12-18).
 
 ### Landscape & safety
 - [x] Allonic 3D Tissue Braiding: public technical claims inventory,
@@ -1227,3 +1232,34 @@ below feeds that destination:
   72a2aa13734f94255ef434dcbe82ebae2abaed28, message/date match
   local commit b831507; file confirmed on main via contents API
   (docs/power-distribution-charging.md, 29,549 bytes).
+
+- **2026-12-18 (Fri)** — Added `docs/joint-position-sensing.md`: the
+  sensing & control backlog was complete, so this fills the
+  proprioception survey's unnamed encoder rule (§3.1) with parts.
+  Magnetic absolute ICs are the default axis (MA732 class 3×3 mm,
+  8–10 µs, ~$2.40 listed; AS5047P class with 1.5–1.9 µs DAEC ABI vs
+  90–110 µs SPI — latency is an interface choice); headline finding is
+  that 14 bits means ±0.7–1.2° INL uncalibrated, and magnet placement
+  dominates every electronic term (0.1 mm eccentricity at 15 mm radius
+  = 0.76°; ±5° magnetisation tilt ≈ 2.5°), so per-joint harmonic
+  calibration at assembly is the accuracy lever. Inductive IPS2550
+  ($2.50 budgetary @1k, <5 µs, stray-field immune, 25–30 mm coils) is
+  the stray-field/through-shaft answer; capacitive AMT modules (0.2°,
+  ~28.6 mm, 200 ms stationary startup) are bench/bought-in only;
+  optical incremental is motor-side only, never posture. Practice:
+  dual encoders only where deflection must be observed (SEA), single
+  motor-side for QDD, and a walking open humanoid on 12-bit magnetic
+  encoders at 250 Hz CAN sets the real accuracy bar. Worked 40-axis
+  example: $96–120 magnetic silicon and ~1.5–2.0 W always-on vs
+  $1,400–2,200 / 3.2 W for capacitive modules. 30 sources cited, all
+  opened/read (research via subagent); parent recomputed the phase-lag
+  table, eccentricity/tilt figures, and 40-axis cost/power
+  independently (all match) and spot-checked the IPS2550 product page
+  live ($2.50 @1ku, <5 µs, stray-field immunity). Gaps G1–G8 and bench
+  experiments E1–E6 in the doc, incl. no degrees-per-mT stray-field
+  data and unverified AMT multiturn retention. No code changed; tests
+  run anyway: `python3 -m unittest discover -s tests` — 82 tests, OK.
+  README linked. Disk: 57 GB free, above the
+  55 GB floor; text-only run, ~31 KB added; the untracked pre-existing
+  draft in docs/ was left untouched and uncommitted.
+  Push status: see verification commit below.
