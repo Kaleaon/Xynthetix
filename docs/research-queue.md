@@ -1309,4 +1309,8 @@ below feeds that destination:
   tests` — 82 tests, OK. README linked. Disk:
   56 GB free, above the 55 GB floor; text-only run, ~15 KB added;
   the untracked pre-existing draft in docs/ was left untouched and
-  uncommitted. Push status: see verification commit below.
+  uncommitted.
+  Push verified: remote main
+  284ce68b2c90a59873113ee31da6085affb84ea8, message/date match
+  local commit 76d2996; file confirmed on main via contents API
+  (docs/safety-standards-status-2026-12-19.md, 14,701 bytes).
