@@ -154,6 +154,13 @@ Everything in this repository is open source and stays open source.
   family's contact-force numbers, test methods, UL 3300, and the EU
   Machinery Regulation, with the Xynthetix-specific hazards and a
   design-in-now list — a research note, not a compliance claim
+- [Safety standards status check 2026-12-19](docs/safety-standards-status-2026-12-19.md) —
+  dated update to the safety landscape: the EU Machinery Regulation
+  harmonised-standards list adopted 16 Dec 2026 (OJ 31 Dec, with
+  corruption/self-evolving-control restrictions on the robot
+  standards), ISO 13482 edition 2 still under publication with the
+  person-carrier question open, ISO/CD 25785-1 explicitly
+  industrial-only, and the AI Act high-risk dates
 - [Battery safety for a human-scale soft body](docs/battery-safety-soft-body.md) —
   which battery standards actually cover a ~2.3 kWh pack inside a
   personal robot (none, cleanly — IEC 62619 / UL 2271 by analogy,

@@ -213,6 +213,11 @@ below feeds that destination:
       physics at the 2.35 kWh reference scale, chemistry choice,
       segregation/venting/BMS architecture, charging rules.
       → `docs/battery-safety-soft-body.md` (2026-12-12).
+- [x] Safety standards status check: ISO 13482 ed.2 / ISO 25785-1 /
+      ISO 12100 revision stages, EU harmonised-standards citations
+      under the Machinery Regulation, UL 3300 — closing gaps
+      G2/G3/G5/G11 of the Dec 5 landscape note.
+      → `docs/safety-standards-status-2026-12-19.md` (2026-12-19).
 
 ## Log
 
@@ -1267,3 +1272,41 @@ below feeds that destination:
   99a96522e757f15c00a1c6582de0410b57eeb7e5, message/date match
   local commit 095b5e7; file confirmed on main via contents API
   (docs/joint-position-sensing.md, 31,255 bytes).
+
+- **2026-12-19 (Sat)** — Added
+  `docs/safety-standards-status-2026-12-19.md`: the landscape &
+  safety backlog was complete, so this is a dated status check
+  closing/narrowing gaps G2/G3/G5/G11 of the Dec 5 safety note.
+  Headline change: the EU Machinery Regulation harmonised-standards
+  list was adopted 16 Dec 2026 (~800 standards, OJ publication
+  scheduled 31 Dec 2026 as OJ L, 2026/2813 per the preliminary
+  list; Regulation applies 20 Jan 2027) — EN ISO 13482:2014 (entry
+  386, the 2014 edition), EN ISO 10218-1/-2:2011 + :2025 (2011
+  editions run to 7 Sep 2028, correcting the Dec 5 note), EN ISO
+  12100:2010, and new CENELEC EN 50742:2026 machinery-cybersecurity
+  standard; the robot standards carry restrictions excluding
+  Annex III 1.1.9 (corruption) and 1.2.1(f)/self-evolving-control
+  points, so the learned-controller hole survives with clause-level
+  precision. G3 closed: EN ISO 13482:2014 is cited under Directive
+  2006/42/EC (Decision (EU) 2023/1586 entry 419; 10218:2025 added
+  by Decision (EU) 2026/2015 rows 223a/224a). ISO 13482 edition 2
+  still stage 60.00 under publication — abstract widens scope to
+  personal + professional/commercial service robots with added
+  functional-safety information, but names no robot types, so
+  person-carrier inclusion stays unverified (G2 narrowed, not
+  closed). ISO/CD 25785-1 still 30.60 and explicitly excludes
+  non-industrial use — it will not cover a personal body.
+  ISO/DIS 12100.3 at 40.60 close of voting (G11 stage verified,
+  content open). UL 3300:2026 unchanged, price verified at
+  462 USD (G5 half-closed; numeric limits still in the paid text).
+  EU AI Act high-risk dates added from Regulation (EU) 2026/1744:
+  2 Dec 2027 (Annex III) / 2 Aug 2028 (Annex I), classification
+  unassessed. 15 sources cited, all primary (ISO catalogue,
+  EUR-Lex, Commission, ANSI) and opened/read; parent spot-checked
+  the Commission adoption announcement and the ISO 13482 catalogue
+  page live (stage 60.00, abstract scope) — both match. No code
+  changed; tests run anyway: `python3 -m unittest discover -s
+  tests` — 82 tests, OK. README linked. Disk:
+  56 GB free, above the 55 GB floor; text-only run, ~15 KB added;
+  the untracked pre-existing draft in docs/ was left untouched and
+  uncommitted. Push status: see verification commit below.
