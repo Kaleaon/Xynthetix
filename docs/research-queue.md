@@ -1358,3 +1358,7 @@ below feeds that destination:
   free, above the 55 GB floor; text/code only, ~45 KB added; the
   untracked pre-existing draft in docs/ was left untouched and
   uncommitted. Push status: see verification commit below.
+  Push verified: remote main
+  51a8fdc343d2d43997afcfad45d5ff55d14d249f, message/date match
+  local commit a4e3d50; file confirmed on main via contents API
+  (docs/contact-force-limits-model.md, 9,011 bytes).
