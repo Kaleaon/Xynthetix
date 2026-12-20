@@ -1314,3 +1314,47 @@ below feeds that destination:
   284ce68b2c90a59873113ee31da6085affb84ea8, message/date match
   local commit 76d2996; file confirmed on main via contents API
   (docs/safety-standards-status-2026-12-19.md, 14,701 bytes).
+
+- **2026-12-20 (Sun, build & verify — landscape & safety)** — Built
+  the safety note's §4 as executable code: new `safety/` package
+  (`contact.py`, `__init__.py`, `__main__.py`) carrying the
+  29-location ISO/TS 15066 Annex A force/pressure table (secondary-
+  source reproduction, warning carried into the code) and the
+  9-region body model — reduced mass, effective robot mass,
+  v = F/√(μk), E = F²/(2k), force+pressure contact checks naming
+  the binding limit — plus `tests/test_safety.py` (33 tests) and a
+  model note `docs/contact-force-limits-model.md` with a doc-number
+  vs model-output validation table. All of §4's arithmetic
+  reproduces at the note's rounding: the full speed table at
+  m_R = 12 kg (1.35 hands … 0.33 lower legs), all nine energy
+  limits, the 2× transient multiplier with the three head/face
+  rows at 1×. Four derived findings quantified from the note's own
+  table/formulas: (1) the crossover patch area F/p spans only
+  0.47–1.31 cm² over all 29 locations — padding a contact past
+  ~1.3 cm² buys nothing under the table (force binds), a sub-0.5 cm²
+  point contact is pressure-bound everywhere; (2) robot mass costs
+  speed only where the person is heavy — at m_R = 50 kg (100 kg
+  body's M/2) chest falls 0.58 → 0.38 m/s and lower legs
+  0.33 → 0.19, hands barely move 1.35 → 1.33, and every region has
+  an infinite-mass floor (chest 0.28, lower legs 0.12) because μ
+  saturates at m_H; (3) resting weight busts quasi-static limits at
+  zero speed — sternum 140 N = 14.3 kg of resting load (14% of a
+  100 kg body's weight), abdomen 110 N = 11.2 kg, face 65 N =
+  6.6 kg — so leaning needs active unloading, not a speed cap;
+  (4) robot-side padding in series with the body spring is a speed
+  lever priced in travel: chest padding at 25 N/mm raises the
+  allowed speed ×1.41 but doubles compression at the limit
+  (11.2 → 22.4 mm) and only until it bottoms out; whether the
+  series-spring argument would be credited is unverified. 0 new
+  external sources (all inputs are the note's, re-verified
+  arithmetically; its Sources section carries the citations).
+  Tests: `python3 -m unittest discover -s tests` — 115 tests
+  (21 braid + 32 thermal + 29 sensing + 33 safety), OK; pytest is
+  not installed on this VM, the stdlib runner is the repo standard.
+  `python -m safety` prints the tables and findings. No backlog item
+  checked off — the landscape & safety backlog is already complete;
+  this is the Sunday build serving that workstream (next Sunday
+  rotates back to artificial muscles). README linked. Disk: 56 GB
+  free, above the 55 GB floor; text/code only, ~45 KB added; the
+  untracked pre-existing draft in docs/ was left untouched and
+  uncommitted. Push status: see verification commit below.

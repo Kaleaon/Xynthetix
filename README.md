@@ -161,6 +161,14 @@ Everything in this repository is open source and stays open source.
   standards), ISO 13482 edition 2 still under publication with the
   person-carrier question open, ISO/CD 25785-1 explicitly
   industrial-only, and the AI Act high-risk dates
+- [Contact force limits model](docs/contact-force-limits-model.md) —
+  the safety note's §4 as runnable code (`safety/`): the 29-location
+  force/pressure table and the transient speed model pinned by 33
+  tests, plus four derived findings — padding past ~1.3 cm² buys
+  nothing under the table, robot mass costs speed only where the
+  person is heavy (and every region has a floor), resting weight
+  busts quasi-static limits at zero speed, and soft padding trades
+  speed for compression travel
 - [Battery safety for a human-scale soft body](docs/battery-safety-soft-body.md) —
   which battery standards actually cover a ~2.3 kWh pack inside a
   personal robot (none, cleanly — IEC 62619 / UL 2271 by analogy,
