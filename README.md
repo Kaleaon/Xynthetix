@@ -51,6 +51,14 @@ Everything in this repository is open source and stays open source.
   commercial reality check — a 160 N catalogue unit, no rated lifetime,
   no published price; hands/face/tail yes, knee no (280 catalogue units
   at optimistic force)
+- [Tendon drive at body scale](docs/tendon-drive.md) —
+  cable materials as bought (UHMWPE, Vectran, aramid, stainless wire
+  rope), creep and termination efficiency, routing friction as an
+  exponential wrap-angle budget, proximal motor placement quantified
+  (~42× swing-inertia saving in the worked case), and series
+  elasticity — the cable alone is ~2,190 Nm/rad at the knee, several
+  times stiffer than published humanoid leg springs, so deliberate
+  softness must be added on purpose; worked elbow and knee sizing
 - [Sensing & proprioception survey](docs/sensing-proprioception-survey.md) —
   tactile skins, textile/braided sensing, muscle self-sensing, and
   gaps found in our own sensor layer spec

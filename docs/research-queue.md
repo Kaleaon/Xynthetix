@@ -92,8 +92,9 @@ below feeds that destination:
 - [x] HASEL actuators: published performance, drive electronics,
       self-sensing claims, replicability.
       → `docs/hasel-deep-dive.md` (2026-12-14).
-- [ ] Tendon drive: cable materials (UHMWPE etc.), routing friction,
+- [x] Tendon drive: cable materials (UHMWPE etc.), routing friction,
       motor placement (proximal mass strategy), series elasticity.
+      → `docs/tendon-drive.md` (2026-12-21).
 - [ ] LT-PAM (HardwareX 2026) replication data sheet: pressures,
       contraction, force, materials, cost — sourced.
 
@@ -1362,3 +1363,43 @@ below feeds that destination:
   51a8fdc343d2d43997afcfad45d5ff55d14d249f, message/date match
   local commit a4e3d50; file confirmed on main via contents API
   (docs/contact-force-limits-model.md, 9,011 bytes).
+
+- **2026-12-21 (Mon)** — Added `docs/tendon-drive.md`: the tendon-drive
+  backlog item, the whole-body transmission note the hand and sensing
+  notes defer to. Cable mass turns out not to be the decision at knee
+  force: at 4,348 N with a factor of ~4–5 on spliced strength the
+  options are 5 mm UHMWPE (15 g/m), 4 mm Vectran (13 g/m), 6 mm aramid,
+  or 4.76 mm 7×19 stainless (~80 g/m computed; even steel is <50 g
+  over a 0.6 m route). Creep, bend fatigue, termination, temperature,
+  and pulley packaging decide instead. UHMWPE creep forces oversizing:
+  DSM's modelled 20%-of-break, 16 °C case creeps 0.5%/yr (SK78) vs
+  2.3%/yr (SK75), and the 5 mm knee tendon peaks at ~20.2% of break, so
+  standing load fraction governs. Routing friction is an exponential
+  wrap budget: Spectra–Teflon μ = 0.055 costs ×1.19 at 180° of sliding
+  bend, steel–steel μ = 0.15 costs ×1.60 (×2.03 at 270°). Proximal
+  placement cuts swing inertia ~42× in the worked case (1.5 kg at
+  0.65 m vs 0.10 m). The cable alone is a stiff spring — knee tendon
+  ≈2,190 Nm/rad at the joint vs 500–700 Nm/rad published humanoid leg
+  SEA springs (DLR C-Runner; a later configuration reports
+  451/560/423) — so deliberate softness needs a discrete spring.
+  Terminations set real strength: splice ~90%, knot ~40% HMPE/LCP and
+  ~30% aramid; knots prohibited in primary load paths. Phase 1
+  recommendation: arm first, 2.5–3 mm SK78-class UHMWPE spliced eyes
+  with one Vectran comparison tendon, pulleys for turns over ~30°,
+  sliding wrap under 180° per tendon, D/d ≥ 10, motors proximal by one
+  segment, discrete sensed series spring per joint, antagonistic
+  pairs. 31 sources cited (research via subagent); parent recomputed
+  the capstan table, inertia examples, elbow/knee sizing, stretch,
+  motor-side forces, and series-spring arithmetic independently (all
+  match after three rounding corrections and one citation fix —
+  stainless density was misattributed to the Vectran brochure, now
+  labelled assumed; an unsourced knee-width figure was removed), and
+  spot-checked Yale Vectrus, Marlow knot/splice guidance, SERKA
+  friction values, and Roboy core live. Flagged in-doc: Agrawal
+  cable-conduit values provisional (full text not opened), DLR finger
+  paper abstract-level, gaps G1–G9 and bench experiments E1–E6. No
+  code changed; tests run anyway: `python3 -m unittest discover -s
+  tests` — 115 tests, OK. README linked. Disk: 58 GB free, above the
+  55 GB floor; text-only run, ~54 KB added; the untracked pre-existing
+  draft in docs/ was left untouched and uncommitted.
+  Push status: see verification commit below.
