@@ -116,6 +116,19 @@ Everything in this repository is open source and stays open source.
   modes, and a worked 19 cm hand sizing: 10 N at the fingertip
   already needs ~113 N of tendon tension, human tip pinch needs
   394–540 N — and no open hand hardware is cleanly MIT-licensed
+- [Spine and torso](docs/spine-and-torso.md) —
+  articulated spine designs, compliance, and load paths with
+  proximal motor mass: the waist at 100 kg scale is a hip-class
+  ~200 Nm pitch joint (45° bow 116 Nm, bow + 10 kg carry
+  185–196 Nm, matching Unitree's published ~220 Nm H1-2 waist
+  rating), every working humanoid uses 1–3 waist DOF in a rigid
+  torso while multi-vertebra spines remain research-only
+  (Kenta's 40 spine muscles, Flexinoid's 2-motor tensegrity
+  column at ~15 kg payload demo scale), a tendon routed 80 mm
+  off the spine axis changes length ~63 mm over a 45° bend, and
+  a chest battery costs ~48 mm of CoM height — Phase 1
+  recommendation: rigid pelvis/chest, actuated pitch+yaw waist,
+  passive lockable roll, heavy mass low
 - [Power & thermal budget](docs/power-thermal-budget.md) — heating a
   warm body, battery/runtime arithmetic, and cooling a soft insulated
   body, with a worked reference-body budget

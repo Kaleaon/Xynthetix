@@ -115,8 +115,9 @@ below feeds that destination:
 - [x] Hands: tendon-driven hand prior art (open-source hands),
       DOF vs complexity, grasp data.
       → `docs/tendon-driven-hands.md` (2026-12-15).
-- [ ] Spine & torso: articulated spine designs, compliance, load
+- [x] Spine & torso: articulated spine designs, compliance, load
       paths with proximal motor mass.
+      → `docs/spine-and-torso.md` (2026-12-22).
 - [ ] Head & face: expressive face mechanisms, eyes, jaw, ears —
       actuation options and published builds.
 - [ ] Tails & extra morphologies: active tail actuation, balance
@@ -1406,3 +1407,51 @@ below feeds that destination:
   c55eaf8011c2d7cbdc14344711da89ee27769951, message/date match
   local commit 1d175b9; file confirmed on main via contents API
   (docs/tendon-drive.md, 53,983 bytes).
+
+- **2026-12-22 (Tue)** — Added `docs/spine-and-torso.md`: the spine &
+  torso backlog item, the targeted non-arXiv pass the Nov 28 sweep
+  asked for. The waist turns out to be a hip-class joint: at the
+  100 kg / 1.8 m reference, ~49 kg sits above an L5/S1-equivalent
+  waist with CoM 0.34 m above it, a 45° bow needs 116 Nm of pitch
+  torque, and bowing with 10 kg at arm's length needs 185–196 Nm —
+  the same bracket as the 200 Nm knee anchor, corroborated by the
+  only vendor waist torque found anywhere, Unitree's ~220 Nm H1-2
+  rating. Every working machine surveyed uses 1–3 waist DOF in a
+  rigid torso (Valkyrie/HRP-5P/Justin/COMAN/iCub 3, TORO/Robonaut 2
+  1, 1X NEO spine 2); the variation is range — HRP-5P 300° yaw,
+  Atlas continuous rotation — not count. Multi-vertebra spines stay
+  research-only and are bought with actuator count (Kenta 10 joints
+  / 40 muscles, Kenshiro 11 spine DOF / 76 trunk muscles, ECCE
+  four-vertebra chain); the one recent load-bearing compliant
+  column, Flexinoid (2025, five tensegrity vertebrae, 2 motors,
+  −30°/+65° flexion), is a ~15 kg payload demonstration with
+  locomotion explicitly out of scope. Two couplings get numbers:
+  a tendon routed 80 mm from the spine axis changes length ~63 mm
+  over a 45° bend, so waist crossings belong at the neutral axis or
+  in symmetric pairs; and a 12 kg battery moved pelvis→chest raises
+  CoM 48 mm and adds 1.92 kg·m² (~30% of HAT pitch inertia), so
+  heavy mass belongs low. Tendon-driven waist pitch re-imports
+  human-style compression (3,920 N at a 50 mm offset for the
+  bow-and-carry case) that a rotary actuator with a brake avoids.
+  Recommendation: rigid pelvis + rigid chest, actuated pitch+yaw
+  waist (≥250 Nm pitch peak), passive damped lockable roll flexure,
+  battery and hip motors in the pelvis, lattice shell as pinch
+  cover only, breathing as a separate shell actuator; compliant
+  column demoted to a Phase 2 bench track gated on three
+  measurements. 42 sources cited, all opened/read (research via
+  subagent); parent recomputed the segment first moment, bow/carry
+  torques, extensor compression, tendon excursion, battery
+  CoM/inertia, bearing couple, pinch force, fall energy, and
+  scaling table independently (all match), verified every source
+  is cited in the body, ran a PII scan (clean), and spot-checked
+  Unitree's waist torque, the Flexinoid paper, and 1X NEO's spine
+  DOF live. Flagged in-doc: waist DOF/torque unpublished for
+  Figure 02/Optimus/Digit/Atlas and for most research humanoids,
+  Apollo torso ranges are MuJoCo model limits not hardware,
+  thoracic/cervical ROM and ISO/TS 15066 trunk limits are
+  secondary reproductions, gaps G1–G8 and bench experiments E1–E6.
+  No code changed; tests run anyway: `python3 -m unittest discover
+  -s tests` — 115 tests, OK. README linked. Disk: 59 GB free, above
+  the 55 GB floor; text-only run, ~60 KB added; the untracked
+  pre-existing draft in docs/ was left untouched and uncommitted.
+  Push status: see verification commit below.
