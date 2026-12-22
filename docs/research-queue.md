@@ -1455,3 +1455,10 @@ below feeds that destination:
   the 55 GB floor; text-only run, ~60 KB added; the untracked
   pre-existing draft in docs/ was left untouched and uncommitted.
   Push status: see verification commit below.
+  Push verified: remote main
+  a1258af8c211e992172802e99615815c487c6c33, message/date match
+  local commit c443fd6; file confirmed on main via contents API
+  (docs/spine-and-torso.md, 60,124 bytes). Note: a first push
+  attempt passed an empty remote-parent sha (truncated JSON
+  parse) and was refused 422 not-a-fast-forward — main never
+  moved; the retry with the regex-extracted head landed.
