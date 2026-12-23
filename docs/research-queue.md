@@ -1499,3 +1499,7 @@ below feeds that destination:
   Disk: 58 GB free, above the 55 GB floor; text/code only. The
   untracked pre-existing draft in docs/ was left untouched and
   uncommitted. Push status: see verification commit below.
+  Push verified: remote main
+  c07be025980948dfed9aed0a0af3abd21cc502a0, message/date match
+  local commit 49a074f; file confirmed on main via contents API
+  (braid/schedule.py, 29,779 bytes).
