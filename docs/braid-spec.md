@@ -141,6 +141,60 @@ per-direction, uncapped, jammed flag, `D_min`) instead of a tuple,
 and `BraidResult` gains centreline/outer diameter, uncapped cover,
 jam flag, and `D_min` fields.
 
+## Carrier schedules (derived artifact, schedule v1)
+
+A `.braid` file describes the job; a `.schedule.json` file commands a
+machine to run it. The schedule is *derived, never authored*: it is
+generated from a spec plus a machine profile (`machines/*.json`) plus a
+list of angle segments, names the spec file and its SHA-256 so a stale
+schedule is detectable, and carries its validation results with it.
+Design and rationale: [carrier-schedule-design.md](carrier-schedule-design.md);
+implementation: `braid/schedule.py` (2026-12-23).
+
+```
+python -m braid.schedule examples/round-yarn-tube-sleeve.braid.json \
+    machines/diy-8gear-ring.json \
+    --segment '200:35:lead-in, open braid' \
+    --segment '600:45:main body' \
+    --segment '200:55:close, dense end' \
+    --out examples/round-yarn-tube-sleeve.schedule.json
+```
+
+Each segment is one target angle over one length at a commanded carrier
+orbit speed; the emitter derives the take-up speed
+(`π·D_c·rpm / tan θ`), lay length, duration, expected cover, picks, and
+yarn use. Angles are labelled `from_braid_axis_deg` in the header and on
+every segment — part of the literature (and at least one vendor's
+software by default) measures from the circumferential direction, and a
+silent convention flip reads as a ~40° error at 45°.
+
+Before writing, the emitter runs validation rules V1–V10 (design note
+§5): angle range, jamming, carrier occupancy against the declared deck,
+machine limits, bobbin yarn, transition length, convention labelling,
+speed/angle consistency (recompute the deposited angle from the emitted
+speed pair; fail over 0.1° off target), length totals, and reverse
+capability. Failures are not written at all — the operator gets the
+failure list, not a file that looks valid. Warnings travel in the file:
+placeholder machine limits, an unstated bobbin capacity, and the
+uncalibrated 25 mm transition allowance all say so in
+`validation.warnings` rather than being silently assumed.
+
+Scope limits, stated in every emitted file's `assumptions` block:
+constant circular core, single-layer biaxial braid, open-loop speeds
+(no braid-point feedback, no take-up slip compensation), and the
+horn-gear ratio `orbit = horn-gear × 2/G` as a stated assumption not yet
+confirmed on a second machine. `tension_target_cN` is present and null
+until a machine in scope can command or report tension. The schedule
+commands motion, never safety; a profile declares the safety functions
+the machine actually has (the shipped DIY profile declares none,
+because none have been demonstrated).
+
+This is not a spec revision: `spec_version` stays `0`, and no `.braid`
+field changed. The golden example is
+`examples/round-yarn-tube-sleeve.schedule.json`, pinned byte-for-byte
+(as parsed JSON) by `tests/test_schedule.py` against the design note's
+§4.3 worked table.
+
 ## Versioning
 
 Breaking field changes bump `spec_version`. The loader must refuse a

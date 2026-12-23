@@ -207,7 +207,11 @@ Everything in this repository is open source and stays open source.
 - [Carrier schedule design](docs/carrier-schedule-design.md) — can the
   simulator emit a machine-ready carrier / take-up schedule? A versioned
   JSON schedule format with a worked three-segment example, ten emitter
-  validation rules, and the machine-profile gaps it must not invent
+  validation rules, and the machine-profile gaps it must not invent;
+  implemented 2026-12-23 as `braid/schedule.py` with machine profiles in
+  `machines/`, a golden example schedule, and V1–V10 enforced before any
+  file is written (`python -m braid.schedule <spec> <profile>
+  --segment LENGTH:ANGLE[:PURPOSE] ...`)
 - [McKibben braid sleeve deep dive](docs/mckibben-braid-sleeve-deep-dive.md) —
   braid-angle mechanics of the pneumatic muscle sleeve: the Chou &
   Hannaford model inverted against Festo's headline forces (implied

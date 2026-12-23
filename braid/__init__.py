@@ -6,6 +6,10 @@ model limitations that apply to every number this package produces.
 
 from .spec import BraidSpec, SpecError, load_spec
 from .geometry import BraidResult, CoverResult, simulate, mckibben_geometry
+from .schedule import (
+    MachineProfile, ScheduleError, Segment, build_schedule, load_profile,
+    validate_schedule, write_schedule,
+)
 
 __all__ = [
     "BraidSpec",
@@ -15,6 +19,13 @@ __all__ = [
     "CoverResult",
     "simulate",
     "mckibben_geometry",
+    "MachineProfile",
+    "ScheduleError",
+    "Segment",
+    "build_schedule",
+    "load_profile",
+    "validate_schedule",
+    "write_schedule",
 ]
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"

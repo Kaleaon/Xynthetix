@@ -145,6 +145,14 @@ below feeds that destination:
       geometry-locking costs, the McKibben veto, machine changes,
       and the `.braid` v1 fields.
       → `docs/triaxial-axial-inlay.md` (2026-12-16).
+- [x] Carrier schedule emitter (code stage of the 2026-12-02 design
+      note, steps 1–5): `braid/schedule.py` helpers, machine profiles,
+      V1–V10 validator, CLI, golden example schedule.
+      → `braid/schedule.py`, `machines/diy-8gear-ring.json`,
+      `examples/round-yarn-tube-sleeve.schedule.json` (2026-12-23).
+- [ ] Braid termination & end finishing: how sleeve/tendon ends are
+      cut, whipped, spliced, or potted without unravelling — measured
+      pull-out data and what the `.braid` spec should carry.
 
 ### Skin, power & thermal
 - [x] Skin systems survey: silicone casting, 3D-printed elastomers,
@@ -1462,3 +1470,32 @@ below feeds that destination:
   attempt passed an empty remote-parent sha (truncated JSON
   parse) and was refused 422 not-a-fast-forward — main never
   moved; the retry with the regex-extracted head landed.
+
+- **2026-12-23 (Wed)** — Built the carrier schedule emitter: the code
+  stage (steps 1–5 of §7) of the 2026-12-02 design note, taken because
+  the braiding backlog was fully checked off. New `braid/schedule.py`
+  (pure helpers, strict machine-profile loader, emitter, V1–V10
+  validator that re-audits a document alone, `python -m braid.schedule`
+  CLI), shipped placeholder profile `machines/diy-8gear-ring.json`
+  (limits explicitly uncharacterised, no safety functions declared,
+  tension null), and the §4.3 golden file
+  `examples/round-yarn-tube-sleeve.schedule.json`. The worked table
+  reproduces at its stated precision — take-ups 592.2 / 414.7 /
+  290.4 mm/min at 35°/45°/55°, picks/min 96.0 in every segment,
+  1,000 mm in 2.47 min, 23.1 m yarn, 237 picks — and a failed schedule
+  is refused by `write_schedule` rather than written. Two rounding
+  notes pinned by test: yarn per carrier is 1,441.4 mm unrounded
+  (the design table's 1,442 mm sums segment-rounded figures), and the
+  §7 jammed case (N = 48, f = 1.080) predates the centreline
+  convention — at 1.0 mm thickness f falls to 0.982 and does not jam,
+  so the test pins the no-thickness form. 0 new external sources (all
+  numbers are the design note's own, re-verified arithmetically; its
+  Sources section carries the citations). Tests:
+  `python3 -m unittest discover -s tests` — 139 tests (115 prior +
+  24 schedule), OK; pytest is not installed on this VM, the stdlib
+  runner is the repo standard. `braid` package version 0.3.0; spec
+  stays v0. README and `docs/braid-spec.md` linked/sectioned; design
+  note addendum records what landed and what (step 6, Q1–Q8) did not.
+  Disk: 58 GB free, above the 55 GB floor; text/code only. The
+  untracked pre-existing draft in docs/ was left untouched and
+  uncommitted. Push status: see verification commit below.

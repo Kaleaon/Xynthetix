@@ -765,6 +765,31 @@ module that calls them.
   specified in v1; the Phase 0 physical validation (three
   hand-braided samples) is the place to define one.
 
+## Addendum — 2026-12-23: code stage landed
+
+Steps 1–5 of §7 are implemented; step 6 (braidpy occupancy cross-check,
+GRBL translation) remains stretch. `braid/schedule.py` carries the pure
+helpers, the strict machine-profile loader, the emitter, the V1–V10
+validator, and the `python -m braid.schedule` CLI;
+`machines/diy-8gear-ring.json` is the shipped placeholder profile;
+`examples/round-yarn-tube-sleeve.schedule.json` is the §4.3 golden
+file, and `tests/test_schedule.py` pins the §3.2/§4.3 numbers, the
+MMBT cross-check, and each validation rule (24 new tests, 139 total,
+all passing). The §4.3 table reproduces exactly at its stated
+precision; two rounding notes surfaced in the build: yarn per carrier
+is 1,441.4 mm unrounded (the table's 244 + 849 + 349 = 1,442 mm sums
+segment-rounded figures), and the §7 jammed test case (N = 48,
+f = 1.080) predates the centreline convention — with 1.0 mm yarn
+thickness the path diameter moves to 11 mm and f falls to 0.982, so
+the test pins the jam on the no-thickness form the validation doc
+measured. Emitted documents additionally carry `assumptions`,
+`validation.failures`, per-segment `picks_per_min` and `yarn_m`, and
+job-level `spec_target_length_mm` / `yarn_per_carrier_m`, so
+`validate_schedule` can re-audit a hand-edited file from the document
+alone. Open questions Q1–Q8 are unchanged: nothing in the code stage
+measures a real machine, and the placeholder warnings in every emitted
+file say so.
+
 ## 9. Sources
 
 44 sources opened and read for this note (search-result text read
