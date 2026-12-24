@@ -1539,4 +1539,7 @@ below feeds that destination:
   linked. Disk: 58 GB free, above the 55 GB floor; text-only
   run, ~21 KB added; the untracked pre-existing draft in docs/
   was left untouched and uncommitted. Push status: see
-  verification commit below.
+  verification commit below.  Push verified: remote main
+  0dcd83b4e4f7c63aa5d96ce23e39ba971449032b, message/date match
+  local commit 633e134; file confirmed on main via contents API
+  (docs/evaporative-skin-hot-room.md, 21,149 bytes).
