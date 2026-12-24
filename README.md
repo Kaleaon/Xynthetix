@@ -150,6 +150,13 @@ Everything in this repository is open source and stays open source.
   across flexing joints, rated connectors and hot-swap sequencing,
   and charging: USB-C EPR 240 W as opportunity charging, a docked
   360 W-class charger as primary, Qi2 rejected by arithmetic
+- [Evaporative skin & the hot room](docs/evaporative-skin-hot-room.md) —
+  sweating sized as a hidden, gated booster for warm rooms, not a
+  damp touch skin: 50–200 W shortfall above 27 °C, 0.15 kg/h per
+  100 W at the skin-temperature latent heat (correcting the budget
+  note's boiling-point figure), flux margin vs Kengoro/Hochberg/
+  hydrogel demos, the humidity bound, and drainable/no-aerosol
+  water hygiene
 - [Skin systems survey](docs/skin-systems-survey.md) — cast silicone
   vs 3D-printed elastomers, fur/hair attachment, and thickness vs
   tactile transparency, with a worked skin mass budget and the

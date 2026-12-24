@@ -183,6 +183,10 @@ below feeds that destination:
       vs docked charger vs Qi2 charge times; fills battery-safety
       gap G10.
       → `docs/power-distribution-charging.md` (2026-12-17).
+- [x] Evaporative skin & hot-room operation: reservoir sizing,
+      hidden-panel vs damp-skin placement, gating, humidity bound,
+      water hygiene — closes the power-thermal budget §5 question.
+      → `docs/evaporative-skin-hot-room.md` (2026-12-24).
 
 ### Sensing & control
 - [x] Conductive yarn options for tactile sensing: resistance per
@@ -1503,3 +1507,36 @@ below feeds that destination:
   c07be025980948dfed9aed0a0af3abd21cc502a0, message/date match
   local commit 49a074f; file confirmed on main via contents API
   (braid/schedule.py, 29,779 bytes).
+
+- **2026-12-24 (Thu)** — Added `docs/evaporative-skin-hot-room.md`:
+  the skin/power/thermal backlog was complete, so this takes the
+  evaporative-skin / hot-climate open question from §5 of the
+  power-thermal budget. The job is narrower than "sweating body":
+  passive dry rejection at 37 °C skin falls from 237 W at 21 °C
+  room to 104 W at 30 °C and 74 W at 32 °C, so against the
+  ~235 W reference draw the evaporative booster only owes
+  50–200 W, and only in warm rooms — off is the normal state.
+  Water arithmetic corrected: latent heat at skin temperature is
+  2,426 kJ/kg (Gagnon et al. calorimetry), not the budget note's
+  boiling-point 2,257, so 100 W costs 0.148 kg/h and a 1–2 L
+  reservoir covers a hot day. Flux is not the limit — need is
+  0.005–0.05 W/cm² vs ~0.9 W/cm² cited for Kengoro's porous
+  skeleton and 0.375 W/cm² heater density in a 2026 gated cooler
+  — but vapour-pressure gradient is, so humid heat collapses the
+  mechanism and load-shedding behaviour is the fallback.
+  Architecture verdict: hidden zoned wick panels fed by the
+  coolant loop, dry touch skin, active gating (published
+  autonomic materials trigger at 30 °C / 35.7 °C, at or below
+  skin service temperature, so they would sweat whenever warm),
+  hydrogel buffers only for joint peak-shaving. Hygiene is a
+  design constraint, not an afterthought: the network lives at
+  30–37 °C, inside CDC's 25–42 °C Legionella growth range, so
+  no aerosol, drainable/dryable, replaceable wet parts, no dead
+  legs. 10 sources cited, all opened/read (two 2026 papers
+  abstract-level, flagged); worked arithmetic recomputed
+  independently. No code changed; tests run anyway:
+  `python3 -m unittest discover -s tests` — 139 tests, OK. README
+  linked. Disk: 58 GB free, above the 55 GB floor; text-only
+  run, ~21 KB added; the untracked pre-existing draft in docs/
+  was left untouched and uncommitted. Push status: see
+  verification commit below.
