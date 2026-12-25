@@ -211,6 +211,10 @@ below feeds that destination:
       error physics, latency by interface, power-on absolute, finger
       packaging, costed 40-axis example.
       → `docs/joint-position-sensing.md` (2026-12-18).
+- [x] IMU / vestibular sensing & balance state estimation: capture-
+      point latency budgets, MEMS grades from datasheets, placement,
+      contact-aided estimation, costed pelvis/feet/head set.
+      → `docs/imu-vestibular-balance-sensing.md` (2026-12-25).
 
 ### Landscape & safety
 - [x] Allonic 3D Tissue Braiding: public technical claims inventory,
@@ -1543,3 +1547,44 @@ below feeds that destination:
   0dcd83b4e4f7c63aa5d96ce23e39ba971449032b, message/date match
   local commit 633e134; file confirmed on main via contents API
   (docs/evaporative-skin-hot-room.md, 21,149 bytes).
+
+- **2026-12-25 (Fri)** — Added
+  `docs/imu-vestibular-balance-sensing.md`: the sensing & control
+  backlog was complete, so this takes the uncovered inertial gap —
+  no prior note covers balance sensing. Headline: balance needs low
+  latency, honest calibration, and contact correction every step,
+  not navigation grade — at a 0.32 s unstable time constant
+  (√(L/g), L ≈ 1 m) an 8 °/hr bias-instability gyro drifts only
+  ~0.0009° per 0.4 s step, while an uncalibrated ±0.5 °/s zero-rate
+  offset drifts 0.2°. Best consumer MEMS (2.8 mdps/√Hz gyro,
+  60–70 µg/√Hz accel) already sit below the balance noise floor;
+  what calibrated modules sell is printed bias stability
+  (ADIS16545-1: 0.5 °/hr), alignment, and temperature/vibration
+  characterisation. One pelvis IMU is the published humanoid norm
+  (Atlas research version: tactical pelvis IMU, 333 Hz estimator;
+  Berkeley: torso cellphone-grade part); feet IMUs earn their place
+  on contact timing, head IMU on gaze; iCub's head compass was
+  reported noisy and of scarce utility — no magnetometer in the
+  balance path. Estimator verdict: contact-aided invariant EKF as
+  the state of the art, Pronto-style EKF as the deployed pattern,
+  Mahony-class filter as an independent sanity layer. Foot force
+  beats IMU-only contact detection (98.44% sim vs 77.12% hardware
+  for a momentum observer); pressure insoles give CoP to ~3–8 mm
+  RMSE with 20–60 ms event errors. Soft-tissue mounting is
+  disqualifying for the balance IMU (25–50 Hz mount resonance sits
+  in the control band) — rigid skeleton mount required. Worked
+  capture-point error budget ~1.9 cm RSS; costed five-IMU set
+  ~US$165 consumer-tier. 43 sources cited, all opened/read
+  (research via subagent; parent recomputed the time constants,
+  drift figures, and RSS budget independently, verified every
+  source is cited in the body, ran a PII scan (clean), and
+  spot-checked the ICM-42688-P noise figures live against the
+  datasheet). Unverified items flagged in-doc: IMU model/rate for
+  current commercial humanoids (vendors do not publish them),
+  several bias-stability figures, two estimator-code licences;
+  gaps G1–G8, bench experiments E1–E9. No code changed; tests run
+  anyway: `python3 -m unittest discover -s tests` — 139 tests, OK.
+  README linked. Disk: 58 GB free, above the 55 GB floor;
+  text-only run, ~46 KB added; the untracked pre-existing draft
+  in docs/ was left untouched and uncommitted.
+  Push status: see verification commit below.

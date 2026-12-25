@@ -89,6 +89,11 @@ Everything in this repository is open source and stays open source.
   really ±0.7–1.2° uncalibrated, magnet placement as the dominant
   error, latency as an interface choice, and a costed 40-axis example
   ($96–120 of magnetic silicon vs $1,400–2,200 of capacitive modules)
+- [IMU / vestibular sensing](docs/imu-vestibular-balance-sensing.md) —
+  balance state estimation: capture-point latency budgets, MEMS IMU
+  grades from datasheets, pelvis/feet/head placement, contact-aided
+  invariant EKF vs simpler filters, and why calibration and contact
+  correction matter more than navigation-grade bias stability
 - [Body plan research map](docs/body-plan-research-map.md) —
   subsystem decomposition, open questions, first experiments, and
   scaling for complete synthetic bodies
