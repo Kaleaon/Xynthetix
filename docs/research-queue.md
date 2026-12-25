@@ -1587,4 +1587,7 @@ below feeds that destination:
   README linked. Disk: 58 GB free, above the 55 GB floor;
   text-only run, ~46 KB added; the untracked pre-existing draft
   in docs/ was left untouched and uncommitted.
-  Push status: see verification commit below.
+  Push verified: remote main
+  3be89223f66d3f7c41b3e896f712e3945b80b438, message/date match
+  local commit 59f7fed; file confirmed on main via contents API
+  (docs/imu-vestibular-balance-sensing.md, 45,501 bytes).
