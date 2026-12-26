@@ -1639,3 +1639,8 @@ below feeds that destination:
   at the 55 GB floor — text-only run, ~29 KB added; the
   untracked pre-existing draft in docs/ was left untouched and
   uncommitted. Push status: see verification commit below.
+  Push verified: remote main
+  29f4d22761bba3bf216da7ba97d2c847b546b25f, message/date match
+  local commit a6b48d1; file confirmed on main via contents API
+  (docs/cybersecurity-protection-against-corruption.md, 28,545
+  bytes).
