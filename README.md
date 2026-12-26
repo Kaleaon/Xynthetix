@@ -194,6 +194,12 @@ Everything in this repository is open source and stays open source.
   standards), ISO 13482 edition 2 still under publication with the
   person-carrier question open, ISO/CD 25785-1 explicitly
   industrial-only, and the AI Act high-risk dates
+- [Cybersecurity as a safety function](docs/cybersecurity-protection-against-corruption.md) —
+  protection against corruption for a synthetic body: EN 50742:2026
+  scope/method (closing the Dec 19 gap), Machinery Regulation Annex III
+  1.1.9/1.2.1, the Cyber Resilience Act, ISO 10218-1:2025 threat
+  assessment, the 2025–2026 robot exploit record (UniPwn, G1 telemetry,
+  unauthenticated DDS), a worked SRSL table, and twelve design rules
 - [Contact force limits model](docs/contact-force-limits-model.md) —
   the safety note's §4 as runnable code (`safety/`): the 29-location
   force/pressure table and the transient speed model pinned by 33

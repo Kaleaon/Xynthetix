@@ -236,6 +236,11 @@ below feeds that destination:
       under the Machinery Regulation, UL 3300 — closing gaps
       G2/G3/G5/G11 of the Dec 5 landscape note.
       → `docs/safety-standards-status-2026-12-19.md` (2026-12-19).
+- [x] Cybersecurity / protection against corruption: EN 50742:2026
+      scope and method, Machinery Regulation 1.1.9/1.2.1, CRA,
+      robot exploit record, SRSL assignment, design rules.
+      → `docs/cybersecurity-protection-against-corruption.md`
+      (2026-12-26).
 
 ## Log
 
@@ -1591,3 +1596,46 @@ below feeds that destination:
   3be89223f66d3f7c41b3e896f712e3945b80b438, message/date match
   local commit 59f7fed; file confirmed on main via contents API
   (docs/imu-vestibular-balance-sensing.md, 45,501 bytes).
+
+- **2026-12-26 (Sat)** — Added
+  `docs/cybersecurity-protection-against-corruption.md`: the
+  landscape & safety backlog was complete, so this closes the
+  EN 50742:2026 scope gap the Dec 19 status check left open.
+  From a catalogue preview of the prEN text (flagged as draft
+  evidence, ratified text unread): scope covers hardware
+  interfaces, software, and data that could influence safety,
+  across the full lifecycle; Approach A stands alone, Approach B
+  builds on EN IEC 62443-3-3/-4-1/-4-2; threat assessment after
+  the ISO 12100 risk assessment, eliminate-then-mitigate-then-
+  compensate, target likelihood explicitly irrelevant; SRSL0–3
+  per safety function; intervention evidence with five-year,
+  tamper-protected, automatically collected tracing logs.
+  Machinery Regulation Annex III 1.1.9/1.2.1 read in full on
+  EUR-Lex (connection must not create a hazard, identified and
+  protected compliance-critical software, intervention evidence,
+  five-year tracing log, one-year self-evolving decision
+  records); CRA dates (reporting from 11 Sep 2026, full
+  application 11 Dec 2027), ISO 10218-1:2025 threat-assessment
+  clause via manufacturer summary, IEC 62443 SL1–SL4, and the
+  FCC's 28 Jul 2026 Covered List addition for foreign-produced
+  advanced robotic devices mapped alongside. Exploit record as
+  the threat baseline: UniPwn (hardcoded fleet BLE keys, shell
+  injection via Wi-Fi fields, root, wormable — Sep 2025), G1
+  static-key encryption and undisclosed telemetry, and
+  CVE-2026-27509 unauthenticated DDS publishing arbitrary Python
+  executed as root (Feb 2026). Worked SRSL table for the
+  reference body (envelope limits, thermal ceilings, mode
+  selection, BMS parameters at SRSL3; calibration and log
+  integrity at SRSL2; learned-controller outputs need no SRSL
+  if the envelope boundary holds) and twelve design rules
+  (separate safety compute, per-device identity, signed
+  everything, SROS2 Enforce, telemetry off by default, debug
+  interfaces dead at manufacture, disclosure process with a
+  clock). 15 sources cited, all opened/read; gaps G1–G6 and
+  bench experiments E1–E5 flagged, incl. OJ citation
+  restrictions unchecked until after 31 Dec 2026. No code
+  changed; tests run anyway: `python3 -m unittest discover
+  -s tests` — 139 tests, OK. README linked. Disk: 55 GB free,
+  at the 55 GB floor — text-only run, ~29 KB added; the
+  untracked pre-existing draft in docs/ was left untouched and
+  uncommitted. Push status: see verification commit below.
