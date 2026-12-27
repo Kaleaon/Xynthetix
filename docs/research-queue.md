@@ -1644,3 +1644,43 @@ below feeds that destination:
   local commit a6b48d1; file confirmed on main via contents API
   (docs/cybersecurity-protection-against-corruption.md, 28,545
   bytes).
+
+- **2026-12-27 (Sun, build & verify — artificial muscles)** — Built
+  the knee-extensor note as executable code: new `actuators/`
+  package (`knee.py`, `__init__.py`, `__main__.py`) computing every
+  arithmetic figure in `docs/knee-extensor-problem.md` from the
+  same inputs — demand conversions, stroke-filter rest lengths,
+  per-class unit counts (electric, hydraulic `F = P·A`, McKibben,
+  HASEL, DEA, TCP, SMA), and the §4 summary table with counts
+  computed, not typed — plus `tests/test_actuators.py` (23 tests)
+  and a model note `docs/knee-extensor-model.md` with a
+  note-number vs model-output validation table. Every worked
+  figure in the note reproduces; the only systematic offset is
+  excursion rounding (note 96 mm, model 96.3 mm; rest lengths
+  <0.5% apart, no verdict moves). Four derived findings from the
+  note's own inputs: (1) at the flexed MRI moment arm (36.2 mm at
+  60°) the reference force rises 27% to 5,525 N — DEA 50 → 64
+  units, HASEL 172 → 219, SMA 125 → 158 wires, and one DMSP-40's
+  margin falls 38% → 9%, so tendon designs must size at the
+  flexed arm or hold the arm near 46 mm as a stated requirement;
+  (2) at the measured DMSP derating (235/630 N = 37%, extrapolated
+  to the DMSP-40 and labelled as such) one muscle gives ~103 Nm,
+  so the honest McKibben planning count is 2 units at ~3% margin,
+  not 1 at 38% — the mid-stroke curve is the decisive measurement;
+  (3) lever penalty in a 400 mm package priced: TCP ×1.15 (×1.02
+  even at 450 mm — "borderline" made exact), DEA ×2.19, HASEL
+  ×2.41, SMA ×6.02, McKibben ×1.00; levered counts 110 / 414 / 748;
+  (4) body-mass ceilings at 2.0 Nm/kg: 4× AK10-9 peak caps at
+  106 kg, one DMSP-40 at 138 kg (109 kg at the flexed arm). 0 new
+  external sources (all inputs are the note's, re-verified
+  arithmetically; its Sources section carries the citations).
+  Tests: `python3 -m unittest discover -s tests` — 162 tests
+  (139 existing + 23 new), OK. `python -m actuators` prints the
+  tables and findings. No backlog item checked off — the
+  artificial-muscles backlog's one open item (LT-PAM data sheet)
+  is a Monday research item; this is the Sunday build serving
+  that workstream (next Sunday rotates to the 3D body plan).
+  README linked. Disk: 84 GB free, above the 55 GB floor;
+  text/code only, ~35 KB added; the untracked pre-existing draft
+  in docs/ was left untouched and uncommitted. Push status: see
+  verification commit below.

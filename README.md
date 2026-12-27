@@ -36,6 +36,13 @@ Everything in this repository is open source and stays open source.
   demand (110–200 Nm functional band, 46 mm moment arm), per-class
   worked counts — electric and McKibben pass, HASEL/DEA/SMA fail,
   TCP passes on paper and fails on thermodynamics
+- [Knee-extensor model](docs/knee-extensor-model.md) — the same note
+  as runnable code (`actuators/`): every worked count computed and
+  regression-tested, plus four derived findings — the flexed 36.2 mm
+  moment arm cuts the DMSP-40 margin 38% → 9%, measured mid-stroke
+  derating makes the McKibben count two units not one, levering
+  DEA/HASEL/SMA into a thigh multiplies force ×2.2–×6.0, and the
+  4× AK10-9 baseline caps at a 106 kg body
 - [TCP deep dive](docs/tcp-deep-dive.md) — twisted & coiled polymer
   (coiled nylon) in depth: fabrication (twist/coil/anneal, SLiP and
   hierarchical 2025–2026 methods), strain/force table, the ~1%
