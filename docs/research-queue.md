@@ -1682,5 +1682,8 @@ below feeds that destination:
   that workstream (next Sunday rotates to the 3D body plan).
   README linked. Disk: 84 GB free, above the 55 GB floor;
   text/code only, ~35 KB added; the untracked pre-existing draft
-  in docs/ was left untouched and uncommitted. Push status: see
-  verification commit below.
+  in docs/ was left untouched and uncommitted.
+  Push verified: remote main
+  1b6967ca09e21c61972b3b8b50f0f27b41213079, message/date match
+  local commit 8e9aa22; file confirmed on main via contents API
+  (docs/knee-extensor-model.md, 6,179 bytes).
