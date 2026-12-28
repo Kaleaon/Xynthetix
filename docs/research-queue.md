@@ -95,8 +95,9 @@ below feeds that destination:
 - [x] Tendon drive: cable materials (UHMWPE etc.), routing friction,
       motor placement (proximal mass strategy), series elasticity.
       → `docs/tendon-drive.md` (2026-12-21).
-- [ ] LT-PAM (HardwareX 2026) replication data sheet: pressures,
+- [x] LT-PAM (HardwareX 2026) replication data sheet: pressures,
       contraction, force, materials, cost — sourced.
+      → `docs/lt-pam-replication-data-sheet.md` (2026-12-28).
 
 ### 3D body plan
 - [x] Synthetic body plan map: subsystems, interfaces, and the open
@@ -1687,3 +1688,34 @@ below feeds that destination:
   1b6967ca09e21c61972b3b8b50f0f27b41213079, message/date match
   local commit 8e9aa22; file confirmed on main via contents API
   (docs/knee-extensor-model.md, 6,179 bytes).
+
+- **2026-12-28 (Mon)** — Added
+  `docs/lt-pam-replication-data-sheet.md`: the LT-PAM backlog item,
+  closing the artificial-muscles backlog. Naniwa et al. HardwareX
+  27 (2026) e00824 read in full; Zenodo record checked live (v3,
+  nine files, CERN-OHL-P-2.0 design files + CC BY 4.0 docs).
+  Headline correction: the quotable 600–800 N rupture / ≈400 N
+  working load are tensile limits of the actuator body, not
+  generated force — the paper tabulates no blocked-force number,
+  and the Chou–Hannaford model at the measured θ₀ = 32°,
+  D = 10 mm gives ≈194 N blocked at 0.6 MPa falling to ≈129 N at
+  9.5% contraction and ≈36 N at 25% (upper-bound estimate,
+  friction/bladder losses omitted; consistent with the paper's
+  200 N cyclic operating point). Loaded stroke is ≈14.6 mm
+  (≈9.7% of the 150 mm reference), not the unloaded 25%; >9,000
+  cycles is a censored test with endpoint drift +28%/+14%, not a
+  lifetime. Cost audited: ¥605 metered material vs the ≈¥800/US$5
+  headline; first-build purchase units ¥2,029 plus ¥2,290 crimper,
+  printer, regulator, and 0.8 MPa air. Knee bundle recount with
+  the right column: 34 units at 129 N for 4,348 N (not 11 at
+  400 N), ≈990 mm contractile length for 96 mm excursion at the
+  loaded stroke fraction, litre-scale free air per full stroke —
+  air supply, not muscle cost, is the scaling budget. Gaps
+  G1–G8 flagged, incl. no tabulated generated force, no unit
+  mass, single-fabricator reproducibility, untested bundles.
+  5 sources cited, all opened/read. No code changed; tests run
+  anyway: `python3 -m unittest discover -s tests` — 162 tests, OK.
+  README linked. Disk: 83 GB free, above the 55 GB floor;
+  text-only run; the untracked pre-existing draft in docs/ was
+  left untouched and uncommitted. Push status: see verification
+  commit below.

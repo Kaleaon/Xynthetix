@@ -58,6 +58,13 @@ Everything in this repository is open source and stays open source.
   commercial reality check — a 160 N catalogue unit, no rated lifetime,
   no published price; hands/face/tail yes, knee no (280 catalogue units
   at optimistic force)
+- [LT-PAM replication data sheet](docs/lt-pam-replication-data-sheet.md) —
+  the open HardwareX 2026 McKibben build as a bench sheet: exact BOM
+  and marginal-vs-first-build cost, characterised performance of the
+  150 mm unit, and the sizing trap — 400 N is a tensile working
+  limit, not generated force (≈130–190 N usable per unit by the
+  ideal model), so a knee bundle is 30–40 long units and air supply,
+  not muscle cost, is the scaling budget
 - [Tendon drive at body scale](docs/tendon-drive.md) —
   cable materials as bought (UHMWPE, Vectran, aramid, stainless wire
   rope), creep and termination efficiency, routing friction as an
