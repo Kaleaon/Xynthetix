@@ -1718,4 +1718,7 @@ below feeds that destination:
   README linked. Disk: 83 GB free, above the 55 GB floor;
   text-only run; the untracked pre-existing draft in docs/ was
   left untouched and uncommitted. Push status: see verification
-  commit below.
+  commit below.  Push verified: remote main
+  76d4e6b2aedda1c3db1d2c573706db17c00ba843, message/date match
+  local commit 274ae0d; file confirmed on main via contents API
+  (docs/lt-pam-replication-data-sheet.md, 15,924 bytes).
