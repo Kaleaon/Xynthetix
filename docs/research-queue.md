@@ -1776,3 +1776,7 @@ below feeds that destination:
   text-only run, ~71 KB added; the untracked pre-existing draft
   in docs/ was left untouched and uncommitted. Push status: see
   verification commit below.
+  Push verified: remote main
+  1ea86115ec75c548010c12dcee587de2977b93e6, message/date match
+  local commit a944fab; file confirmed on main via contents API
+  (docs/head-and-face.md, 71,001 bytes).
