@@ -148,6 +148,18 @@ Everything in this repository is open source and stays open source.
   a chest battery costs ~48 mm of CoM height — Phase 1
   recommendation: rigid pelvis/chest, actuated pitch+yaw waist,
   passive lockable roll, heavy mass low
+- [Head and face](docs/head-and-face.md) — expressive face
+  mechanisms, eyes, jaw, and ears: the human demand signal is ~30
+  muscle-based FACS action units, published expressive heads cluster
+  at 15–36 channels, and measured recognition on Ameca collapses for
+  anger (12.5%) and disgust (22.5%) while surprise reaches 65% —
+  skin coupling, not channel count, binds; blinking is a fatigue
+  spec (~5.3M cycles/year, no published eyelid actuator life);
+  speech jaw and biting jaw are different machines (1 pitch DOF vs
+  300 N-class); ears are 2 DOF/side of cheap expression on
+  animal-form heads; worked reference-body sizing (head+neck 6.94 kg
+  budget, neck pitch peak ~20 Nm, 28 actuated DOF above the
+  shoulders) and a Phase 1 architecture with six bench experiments
 - [Power & thermal budget](docs/power-thermal-budget.md) — heating a
   warm body, battery/runtime arithmetic, and cooling a soft insulated
   body, with a worked reference-body budget

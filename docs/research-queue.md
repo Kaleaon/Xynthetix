@@ -119,8 +119,9 @@ below feeds that destination:
 - [x] Spine & torso: articulated spine designs, compliance, load
       paths with proximal motor mass.
       → `docs/spine-and-torso.md` (2026-12-22).
-- [ ] Head & face: expressive face mechanisms, eyes, jaw, ears —
+- [x] Head & face: expressive face mechanisms, eyes, jaw, ears —
       actuation options and published builds.
+      → `docs/head-and-face.md` (2026-12-29).
 - [ ] Tails & extra morphologies: active tail actuation, balance
       role, structural attachment.
 
@@ -1722,3 +1723,56 @@ below feeds that destination:
   76d4e6b2aedda1c3db1d2c573706db17c00ba843, message/date match
   local commit 274ae0d; file confirmed on main via contents API
   (docs/lt-pam-replication-data-sheet.md, 15,924 bytes).
+
+- **2026-12-29 (Tue)** — Added `docs/head-and-face.md`: the head &
+  face backlog item, answering the research map §2.10 questions.
+  Human demand is ~30 muscle-based FACS action units (44 total),
+  not one motor per muscle; published expressive heads cluster at
+  15–36 face/head channels (Kismet 15, Affetto 16 deformation
+  units, Emo 26 actuators, Ameca 27 head DOF, Sophia ~36 head+neck
+  on inconsistent secondary totals). Measured ceiling (Schwarz et
+  al. 2026, n=40, Ameca): surprise recognised by 65% and fear
+  57.5%, but anger 12.5% and disgust 22.5% against 65%/60% for the
+  human originals — wrinkle/press expressions fail on skin
+  coupling, not channel count; speech plus motion rescues
+  recognition. Blink duty is a fatigue specification: 15–20/min
+  is 5.26–7.01M cycles/year at 16 h/day, and no vendor or paper
+  found publishes eyelid/face actuator life or skin fold fatigue
+  (gap G1). Jaw splits in two: speech needs 1 pitch DOF plus lip
+  channels (Columbia 2026 spends 10 DOF on lips+jaw and still
+  struggles with closure), chewing is 100–300 N at the molars —
+  biting jaw explicitly deferred. Ears: 2 DOF/side (swivel +
+  tilt-flatten) captures the readable signal on animal-form heads;
+  ball-pivot loosening under gravity is the documented failure.
+  Noise barely published: ≤30 dB(A) cable-driven head is the solid
+  anchor. Worked sizing at 1.8 m / 100 kg: head+neck budget
+  6.94 kg, Phase 1 allocation ≈5.35 kg; neck static pitch ≤5.89 Nm
+  human-form, muzzle offset 4.91 Nm continuous animal-form;
+  proposed neck peaks 20/12/8 Nm pitch/roll/yaw; 18 skin channels
+  + 3 gaze + 4 ears + 3 neck = 28 actuated DOF; face power ~12 W
+  peak expression, smart-servo standby (0.48 W × 18 ≈ 8.6 W)
+  would dominate if chosen. Recommendation: micro servos in skull
+  + linkage levers + magnetic replaceable silicone skin (Emo
+  pattern) with cast-in fold lines, 3-channel gaze with eye
+  cameras, per-unit face calibration, six bench experiments from
+  the single-expression coupon. 65 sources cited; 5 read as full
+  text/page (FACS PMC, Schwarz 2026 PMC, Engineered Arts specs,
+  Ishihara 2021 PMC, iCub3 arXiv), ~15 abstract/record, rest
+  search-extract/secondary — weaker read depth than recent notes,
+  flagged in place where load-bearing. Parent spot-checked live:
+  Ameca specs (61 DOF total, head 27, neck 5, 8 MP eye cameras,
+  400 W) and Schwarz recognition percentages match exactly;
+  citation integrity verified (65 listed, all cited, none dangling);
+  §8 arithmetic recomputed independently (blink cycles, neck
+  torques, inertia, mass/power sums all match); two internal
+  inconsistencies corrected before filing (key-finding channel
+  list now matches §8.3; §8.2 actuator-class wording). Gaps
+  G1–G10 flagged, incl. Hanson/Frubber figures unverified
+  (vendor site returned nothing; secondary totals inconsistent)
+  and InMoov CC BY-NC licence from secondary summary, not a
+  LICENSE file. No code changed; tests run anyway:
+  `python3 -m unittest discover -s tests` — 162 tests, OK.
+  README linked. Disk: 80 GB free, above the 55 GB floor;
+  text-only run, ~71 KB added; the untracked pre-existing draft
+  in docs/ was left untouched and uncommitted. Push status: see
+  verification commit below.
