@@ -1817,4 +1817,7 @@ below feeds that destination:
   anyway: `python3 -m unittest discover -s tests` — 162 tests, OK.
   README linked. Disk: 77 GB free, above the 55 GB floor; text-only
   run; the untracked pre-existing draft in docs/ was left untouched
-  and uncommitted. Push status: see verification commit below.
+  and uncommitted. Push verified: remote main
+  a2b6a8e76f9fde6f813bf87baa1e44472954ccf7, message/date match
+  local commit 541f3be; file confirmed on main via contents API
+  (docs/braid-termination-end-finishing.md, 18,851 bytes).
