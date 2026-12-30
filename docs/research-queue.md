@@ -2185,3 +2185,15 @@ below feeds that destination:
   v0.7. Doc-only change; no code changed and no code tests were run.
   Next step is hardware: first real knee numbers under the amended
   protocol.
+  Push verified: remote main
+  282daf01d48ee3669fd61835b5d073bce2b4dc21, tree
+  516435451475acb99ab5ba0d6b645565f274697d, message/date match
+  local commit c516ba56; files confirmed on main at
+  `docs/open-body-service-standard.md` (118,447 bytes) and
+  `docs/knee-bundle-bench-protocol.md` (36,104 bytes), blob SHAs
+  matching the local commit. Checks: revised standard, protocol,
+  and walkthrough sections read back, Markdown links in changed
+  files resolved, `git diff --check` passed, added lines scanned
+  for private names and placeholder text, worked-example arithmetic
+  checked programmatically, disk 76 GB free, and the untracked
+  pre-existing draft in docs/ left untouched and uncommitted.
