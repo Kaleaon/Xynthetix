@@ -208,6 +208,17 @@ Everything in this repository is open source and stays open source.
   25 open humanoid, hand, and simulation/control projects with
   licences read from their own files, activity status, what transfers
   to Xynthetix, and the closed platforms labelled as closed
+- [Open-body service standard](docs/open-body-service-standard.md) —
+  owner-repairable synthetic bodies as numbered, testable
+  requirements (OBS-1–OBS-7): owner-removable panels and skins with
+  named standard fasteners, published part interfaces, real repair
+  manuals with no parts-pairing locks, fail-soft behaviour with
+  plain-language fault reports and logged drift, offline diagnostics
+  with no cloud account, stated parts availability and honest
+  consumables, and lockout/tagout safety without technician-only
+  trapdoors; written 2026-12-30 against the sealed-skin/warranty
+  model of the first shipped home humanoids, with a buyer-runnable
+  conformance checklist and its unsettled parameters marked open
 - [Safety standards landscape for personal robots](docs/safety-standards-personal-robots.md) —
   ISO 13482 (2014 and the edition 2 now under publication), the ISO 10218
   family's contact-force numbers, test methods, UL 3300, and the EU
