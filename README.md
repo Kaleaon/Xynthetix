@@ -209,8 +209,10 @@ Everything in this repository is open source and stays open source.
   licences read from their own files, activity status, what transfers
   to Xynthetix, and the closed platforms labelled as closed
 - [Open-body service standard](docs/open-body-service-standard.md) —
-  draft v0.2 for owner-repairable synthetic bodies as numbered,
-  testable requirements with anti-circularity floors by body class:
+  draft v0.3 for owner-repairable synthetic bodies as numbered,
+  testable requirements with anti-circularity floors by body class and
+  anchored rated continuous force/speed that percentage ceilings must
+  use as denominators:
   removable panels, skin, and armour with named standard fasteners
   and service-frequency cycle life; published interfaces and
   manufacturing packages; real repair manuals with no parts-pairing
@@ -221,15 +223,19 @@ Everything in this repository is open source and stays open source.
   connector/cable/fastener failure, thermal runaway and dead thermal
   sensors, stale calibration, armour damage, total sensor loss or
   false contact); offline diagnostics that expiry cannot defeat and
-  owner-held recovery keys; ten-year parts/support floor with escrow,
+  owner-held recovery keys; ten-year parts/support floor with named,
+  funded, periodically audited escrow and court-free release,
   royalty-free repair manufacture, patent non-assert, third-party
-  spares, spares-basket pricing, consumable-life basis, wear
-  inspection, and substitutes; S1–S3 service classes with S3
-  anti-gerrymandering mass/price fractions and depot-only service
-  rejected; lockout/tagout safety without technician-only trapdoors;
-  witnessed/reproducible conformance evidence for the highest-risk
-  failure cases; and a documentation-package and conformance
-  checklist with unsettled parameters marked open
+  spares, minimum spares-basket pricing with validity and exclusions,
+  consumable-life basis, wear inspection, and substitutes; S1–S3
+  service classes with per-unit and aggregate S3 anti-gerrymandering
+  mass/price fractions, routine-repair S3 crossing counts, and
+  depot-only service rejected; lockout/tagout safety without
+  technician-only trapdoors; witnessed/reproducible conformance
+  evidence for the highest-risk failure cases with witness
+  independence and support-period raw-data retention; and a
+  documentation-package and conformance checklist with unsettled
+  parameters marked open
 - [Safety standards landscape for personal robots](docs/safety-standards-personal-robots.md) —
   ISO 13482 (2014 and the edition 2 now under publication), the ISO 10218
   family's contact-force numbers, test methods, UL 3300, and the EU

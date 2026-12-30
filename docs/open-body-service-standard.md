@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-30
 
-**Status:** draft standard, v0.2, for design and review. Requirements are
+**Status:** draft standard, v0.3, for design and review. Requirements are
 numbered (`OBS-n`) and each carries a verification method, so a builder can
 design against it and a buyer, wearer, or reviewer can test a delivered body
 against it. Parameters this project has not settled are marked **open** in
@@ -53,10 +53,16 @@ permission.
    design must meet that bound. Where a bound is still open, the design must
    publish its number in this standard's units and test conditions, with
    evidence; silence, vagueness, or a private limit chosen after the fact is
-   failure, not conformance.
+   failure, not conformance. Rated values used as denominators are anchored
+   by OBS-0.5–OBS-0.7, not defined down by the manufacturer.
 8. **Degraded mode is a bridge, not a residence.** A fault may reduce force,
    speed, or function for a bounded time while repair is arranged. It must
-   not become permanent full operation carrying only a warning.
+   not become permanent full operation carrying only a warning, and paperwork
+   alone does not renew it.
+9. **Boundaries are judged in aggregate.** A service boundary that looks small
+   unit by unit can still recreate depot dependence in total. S3 mass, price,
+   and routine-repair crossings are therefore published for the whole body,
+   not only per unit.
 
 ## Why this standard exists
 
@@ -104,15 +110,28 @@ bodies. Until they settle, a design states its class and the mass, load, and
 reliance assumptions behind that choice; choosing a lighter class to escape a
 floor is non-conformance.
 
+Plainly stated, body class currently changes only a few numbers. B3 is stricter
+where failure energy and reliance scale: degraded-mode force/speed and duration
+in the table below, dead-thermal-sensor derating, collapse evidence in FC-2,
+and witnessed-evidence duties in §12. B1, B2, and B3 do **not** yet have
+different draft values for panel cycles, drift-detection contacts, parts/support
+period, consumable-life basis, per-unit or aggregate S3 ceilings, spares-basket
+composition, escrow audit, or raw-data retention. Those equal values are a
+known gap, not evidence that risk is equal across classes; §14 keeps the
+missing class-specific floors open rather than inventing precision.
+
 | Parameter | Draft floor / ceiling | Units and test conditions |
 |---|---|---|
-| Degraded-mode force and speed (OBS-4.7) | ≤50% of rated continuous force and ≤50% of rated speed for the affected subsystem, or lower where the hazard analysis requires | Percent of published rated continuous values, measured at the joint or end effector under the manual's reference load |
-| Degraded-mode duration (OBS-4.7) | ≤7 calendar days and ≤10 power-ups, whichever ends first, per fault episode | Calendar time and power-up count from first fault report; renewal requires repair, recalibration, or a new fault assessment recorded in the owner log |
+| Rated continuous force (OBS-0.5) | Anchored rating: force sustainable indefinitely without derating at the highest stated operating ambient | Newtons or newton-metres at the stated joint/end effector, load direction, posture, supply, cooling, and skin/armour state; thermal steady state demonstrated by test |
+| Rated speed (OBS-0.6) | Anchored rating: speed sustainable indefinitely without derating under the reference load at the highest stated operating ambient | Radians/second, degrees/second, or metres/second as applicable, under stated load/inertia, direction, range, supply, and cooling; no-load peak speed is not rated speed |
+| Degraded-mode force and speed (OBS-4.7) | B1/B2: ≤50% of anchored rated continuous force and ≤50% of anchored rated speed. B3 draft: ≤35% of each. Lower where the hazard analysis requires | Percent of anchored ratings under OBS-0.5–OBS-0.7, measured at the joint or end effector under the manual's reference load |
+| Degraded-mode duration (OBS-4.7) | B1/B2: ≤7 calendar days and ≤10 power-ups per fault episode. B3 draft: ≤3 calendar days and ≤5 power-ups. Draft annual cap: ≤21 total degraded days per fault per rolling 12 months | Calendar time and power-up count from first fault report; renewal requires changed physical state, repair attempt, or recalibration with evidence — not a new assessment alone |
 | S3 unit size (§8) | Presumptive ceiling: ≤10% of body mass and ≤10% of body sale price per S3 unit | Mass fraction of complete body as sold; price fraction against the body's sale price, with unit price published |
+| Aggregate S3 size (§8) | Draft presumptive ceiling: ≤25% of body mass and ≤25% of body sale price summed over all fitted S3 units | Sum over distinct fitted S3 units in the configuration sold, counting duplicates fitted to the body; routine-repair S3 crossings published per common repair path |
 | Parts/support period (OBS-6.1) | ≥10 years from last sale of the model, unless complete openness under OBS-6.3/OBS-6.8 removes dependence sooner | Calendar years from last sale; catalogue, software, and escrow status checked at sale and at discontinuation |
 | Access-panel cycles (OBS-1.1) | ≥50 remove/refit cycles and ≥3× expected openings over the support period, whichever is greater | Cycles per panel/fastener set using listed tools and torque; expected openings stated per panel |
 | Drift detection (OBS-4.3, FC-3) | Detection and uncertainty report within ≤3 qualifying reference contacts after the drift exceeds the published threshold | Reference contacts defined per sensor/tendon class; drift in physical units (degrees, millimetres, newtons, percent of full scale) |
-| Dead thermal sensor (OBS-4.8, FC-5) | Affected bundle/group derated to ≤50% rated continuous force until sensing is restored or inspected | Percent of rated continuous force; sensor fault injected or disconnected on a test unit |
+| Dead thermal sensor (OBS-4.8, FC-5) | B1/B2: affected bundle/group derated to ≤50% anchored rated continuous force. B3 draft: ≤35%. Until sensing is restored or inspected | Percent of anchored rated continuous force; sensor fault injected or disconnected on a test unit |
 | Consumable life (OBS-6.2) | No bare cycle count: life stated at a named percentile under a named duty profile | Percentile (for example B10), load spectrum, environment, and end-of-life criterion published with the life figure |
 
 - **OBS-0.1** Every numeric claim used for conformance states value, unit,
@@ -134,6 +153,44 @@ floor is non-conformance.
   must meet it, or the exception must be named with its hazard case.
   *Verify:* sample the largest, hottest, most-loaded, and hardest-to-reach
   units, not only the convenient ones.
+- **OBS-0.5** Rated continuous force is anchored, not manufacturer-defined.
+  It is the force or torque, at a stated joint or end effector and load
+  direction, that the subsystem can sustain indefinitely without thermal,
+  electrical, pneumatic/hydraulic, material, or controller derating, at the
+  highest ambient temperature in its stated operating envelope and under
+  stated posture, supply, cooling, duty, and skin/armour conditions.
+  “Indefinitely” is demonstrated by reaching thermal and performance steady
+  state under the published test — including a stated equilibrium criterion,
+  such as temperature and delivered force no longer trending beyond stated
+  tolerances — and then holding the rating for a further stated period with
+  no derating, damage, or drift beyond published limits. The rating is a
+  production lower bound under OBS-0.4, not the best unit tested. Peak,
+  stall, short-duration, cold-start, and favourable-ambient forces may be
+  published separately; none is rated continuous force. *Verify:* run the
+  published steady-state test at the stated worst operating ambient and
+  conditions on the hottest/most-loaded units; delivered force, temperatures,
+  supply state, and any derating are recorded against criteria fixed before
+  the test.
+- **OBS-0.6** Rated speed is anchored the same way. It is the joint,
+  end-effector, or locomotion speed sustainable indefinitely without derating
+  under a stated reference load and inertia, direction, range of motion,
+  supply, cooling, skin/armour state, and the highest stated operating
+  ambient. No-load speed, unloaded swing speed, and short burst speed may be
+  published separately; none is rated speed. Where speed varies with load,
+  the rating states the load/speed point used by every percentage-of-rated
+  requirement. *Verify:* sustain the rated speed under the reference load to
+  steady state as in OBS-0.5, with speed, load, temperatures, and derating
+  recorded.
+- **OBS-0.7** Every percentage-of-rated requirement in this standard —
+  degraded mode, thermal derating, dead-sensor derating, and any future
+  percentage ceiling — uses the anchored ratings of OBS-0.5 and OBS-0.6.
+  Test conditions are published before testing under OBS-0.1 and OBS-0.3.
+  If operating conditions differ from rating conditions, the design publishes
+  the conversion or derating relation and applies the lower applicable rating;
+  it may not choose the denominator that makes a ceiling easiest to meet.
+  *Verify:* audit each percentage claim back to its anchored rating, conditions,
+  and raw test record; a percentage of peak, stall, no-load, or
+  favourable-condition performance fails.
 
 ## 1. Opening the body
 
@@ -326,19 +383,29 @@ floor is non-conformance.
   degraded mode is capped. Until post-repair calibration and a low-force
   self-test pass, the affected subsystem remains force/speed limited and says
   why. Owner-confirmed degraded operation, where the hazard analysis permits
-  it at all, is limited to at most 50% of rated continuous force and 50% of
-  rated speed for the affected subsystem, for at most seven calendar days and
-  ten power-ups per fault episode, whichever ends first. The body re-warns at
-  every power-up, states the remaining time/power-ups and the repair required,
-  and logs each owner confirmation with timestamp and limits accepted. When
-  the cap expires without repair or recalibration, the subsystem moves to its
-  documented safe limited state; it does not silently renew, reset by power
-  cycling, or return to full force. Full force returns only after calibration
-  and the low-force test pass. *Verify:* fit a part with stale calibration;
-  the body refuses full force, guides recalibration, enforces the degraded
-  ceiling, re-warns and logs confirmations across power-ups, expires at the
-  stated cap in simulated time/count, and restores limits only after the
-  low-force test passes.
+  it at all, is limited for B1/B2 to at most 50% of anchored rated continuous
+  force and 50% of anchored rated speed for the affected subsystem, for at
+  most seven calendar days and ten power-ups per fault episode, whichever
+  ends first. The B3 draft cap is stricter: at most 35% of each anchored
+  rating, three calendar days, and five power-ups. Total degraded operation
+  for the same fault is draft-capped at 21 days per rolling 12 months. The
+  body re-warns at every power-up, states the remaining episode and annual
+  allowance and the repair required, and logs each owner confirmation with
+  timestamp and limits accepted. When a cap expires without repair or
+  recalibration, the subsystem moves to its documented safe limited state; it
+  does not silently renew, reset by power cycling, or return to full force.
+  Renewal requires evidence of changed physical state, a repair attempt, or
+  recalibration — a new fault assessment, re-acknowledgement, software update,
+  or reclassification of the same fault does not renew it. Each renewal is
+  logged with the evidence relied on, escalates the warning and inspection
+  requirement, and counts against the annual cap; after the annual cap, only
+  the safe limited state is permitted until repair and verification pass.
+  Full force returns only after calibration and the low-force test pass.
+  *Verify:* fit a part with stale calibration; the body refuses full force,
+  guides recalibration, enforces the class ceiling, re-warns and logs
+  confirmations across power-ups, refuses paperwork-only renewal, expires at
+  episode and annual caps in simulated time/count, and restores limits only
+  after the low-force test passes.
 - **OBS-4.8** Thermal sensing is local by default. Each muscle bundle or
   actuator group whose local heating can damage itself, sleeves, insulation,
   skin, or nearby tissue has its own temperature sensing. Sharing one sensor
@@ -346,8 +413,9 @@ floor is non-conformance.
   test showing the shared sensor detects the hottest bundle's rise before its
   damage threshold under worst stated load and cooling conditions. A dead,
   disconnected, or implausible temperature sensor means thermal state unknown:
-  the affected bundle/group is derated to at most 50% rated continuous force,
-  the fault is reported under OBS-4.2, and the body must not infer “cool” from
+  the affected bundle/group is derated to at most 50% of anchored rated
+  continuous force for B1/B2, or the B3 draft ceiling of 35%, the fault is
+  reported under OBS-4.2, and the body must not infer “cool” from
   absence of signal. *Verify:* heat one bundle with neighbours cool, then
   disconnect its sensor; detection, derating, reporting, and unknown-state
   behaviour match the published argument.
@@ -458,27 +526,45 @@ floor is non-conformance.
   *Verify:* select spares for three configurations from the catalogue without
   manufacturer assistance.
 - **OBS-6.7** The cost of keeping the body is knowable before purchase. At
-  sale, the manufacturer publishes a spares-basket price: a defined basket of
-  wear and service parts for the exact configuration, each part priced, with
-  the basket total, currency, date, and what labour, shipping, and consumables
-  are excluded. The basket includes at least the routine consumables expected
-  over the first support interval and one each of the highest-wear replaceable
-  modules per limb/subsystem class present. Basket composition changes are
-  revisioned; a cheaper basket may not be created by quietly removing parts.
-  *Verify:* price the basket from the public catalogue at sale; totals match
-  and every basket part is orderable or covered by OBS-6.3/OBS-6.8.
-- **OBS-6.8** Manufacturing packages are escrowed before dependence begins.
-  At first sale, and at every hardware/firmware revision, the complete
-  OBS-2.5 package for every serviceable part — drawings/CAD, BOM, materials,
-  tolerances, fabrication files, firmware/source or recovery image, calibration
-  and acceptance tests, and licence/non-assert text — is deposited with an
-  independent escrow agent or published outright. Escrow releases automatically
-  on discontinuation, insolvency, support expiry, failure to supply within the
-  contract period, or abandonment of repair software/diagnostics. Release
-  terms must permit the OBS-6.3 repair-manufacture rights without further
-  permission. *Verify:* escrow certificate or public package is checked against
-  the serviceable-parts list at sale and at each revision; release triggers and
-  licence text are read, not merely asserted.
+  sale, the manufacturer publishes a spares-basket price for the exact
+  configuration, in a table giving each part, quantity, unit price, line total,
+  basket total, currency, price date, validity period, and labour, shipping,
+  tax, tooling, and consumable exclusions stated line by line. The minimum
+  basket includes: the highest-wear consumables expected over the first
+  support interval; one each of the highest-wear replaceable modules per
+  limb/subsystem class present; one S3 unit — the most expensive fitted S3
+  unit, named; one battery pack or the largest owner-replaceable battery unit;
+  and the parts needed to complete FC-1 through FC-8 repairs for the
+  architecture sold, without double-counting a part already in the basket.
+  If a failure case cannot occur, the table says why instead of silently
+  omitting its parts. Basket composition changes are revisioned; a cheaper
+  basket may not be created by quietly removing parts, shortening validity, or
+  moving included costs into exclusions. *Verify:* price the basket from the
+  public catalogue at sale; composition meets the minimum, totals match,
+  validity and exclusions are explicit, and every basket part is orderable or
+  covered by OBS-6.3/OBS-6.8.
+- **OBS-6.8** Manufacturing packages are escrowed before dependence begins,
+  and escrow is audited, funded, and operable. At first sale, and at every
+  hardware/firmware revision, the complete OBS-2.5 package for every
+  serviceable part — drawings/CAD, BOM, materials, tolerances, fabrication
+  files, firmware/source or recovery image, calibration and acceptance tests,
+  and licence/non-assert text — is deposited with a named independent escrow
+  agent or published outright. The deposit is completeness-audited against
+  OBS-2.5 at deposit, at each revision, and at a published periodic interval
+  throughout the support period; audit date, agent, scope, deficiencies, and
+  cure status are published in the conformance statement. Funding for storage,
+  audit, and release is prepaid or otherwise insolvency-proof for the support
+  period, so release does not depend on a failing manufacturer's remaining
+  cash. Escrow releases automatically on discontinuation, insolvency, support
+  expiry, failure to supply within the contract period, or abandonment of
+  repair software/diagnostics, through a trigger process operable without
+  court action or manufacturer consent. Release terms must permit the OBS-6.3
+  repair-manufacture rights without further permission. Unfunded, unnamed,
+  unaudited, or court-gated escrow is non-conformance, as is an audit deficiency
+  left uncured past its published cure period. *Verify:* escrow certificate,
+  funding proof, audit reports, and public package are checked against the
+  serviceable-parts list at sale, at each revision, and periodically; release
+  triggers and licence text are read, not merely asserted.
 
 ## 7. Safety without lockout
 
@@ -510,11 +596,14 @@ floor is non-conformance.
   unit price, mass fraction, and price fraction are published for every S3
   unit, and a unit over the §0 presumptive ceiling (10% of body mass or 10% of
   body sale price) fails unless the hazard case proves a smaller boundary
-  cannot control the named hazard. A sealed whole arm, leg, torso, or head
-  presented as a swappable unit is depot repair in disguise unless that proof
-  is made. Secrecy is not a hazard control. *Verify:* every exception has a
-  written hazard case, published mass/price fractions, and a replaceable-unit
-  boundary at the smallest unit the hazard requires.
+  cannot control the named hazard. Aggregate S3 fractions and routine-repair
+  crossings under §8 must also conform; slicing one depot-repair assembly into
+  many nominal S3 units does not cure a gerrymandered boundary. A sealed whole
+  arm, leg, torso, or head presented as a swappable unit is depot repair in
+  disguise unless that proof is made. Secrecy is not a hazard control.
+  *Verify:* every exception has a written hazard case, published per-unit and
+  aggregate mass/price fractions, routine-repair crossing counts, and a
+  replaceable-unit boundary at the smallest unit the hazard requires.
 - **OBS-7.5** A repaired body proves itself. After serviceable-part
   replacement, calibration, or hazard-system work, the body runs a self-test
   covering the replaced part and neighbours, beginning at low force/pressure/
@@ -548,6 +637,32 @@ serviceable-parts list therefore publishes, for every S3 unit, the named
 hazard, why a smaller boundary cannot control it, unit mass, unit price, and
 both fractions of the complete body.
 
+- **OBS-8.1** S3 dependence is bounded in aggregate. The conformance statement
+  publishes aggregate S3 mass fraction and aggregate S3 price fraction for the
+  exact configuration sold: summed over distinct fitted S3 units, counting
+  duplicates fitted to the body, against complete body mass and body sale
+  price. The §0 draft presumptive ceiling is 25% by mass and 25% by price;
+  exceeding either fails unless each contributing boundary is hazard-proved
+  under OBS-7.4 and the aggregate excess is named as provisional. *Verify:*
+  recompute both fractions from the serviceable-parts list, fitted-unit count,
+  published unit masses/prices, body mass, and sale price.
+- **OBS-8.2** Routine repair paths state their S3 crossings. For each common
+  repair in the manual — at minimum the FC-1 through FC-8 repairs and each
+  consumable replacement — the procedure states how many S3 boundaries it
+  crosses, which units they are, and why. A routine wear repair that crosses
+  an S3 boundary is presumed gerrymandered unless the hazard case proves the
+  wear part cannot be serviced without isolating or replacing that hazardous
+  unit. *Verify:* follow the common repair paths in the manual and count S3
+  crossings against the published table.
+- **OBS-8.3** Anti-slicing rule. Dividing one large sealed assembly into
+  multiple nominal S3 units, splitting one hazardous system across labels, or
+  moving serviceable wear parts inside S3 units does not conform if the
+  aggregate fractions, crossing counts, or repair outcomes recreate depot
+  dependence. Boundaries are judged by hazard, aggregate dependence, and what
+  the owner must buy or ship — not by how the parts list is sliced. *Verify:*
+  audit the largest aggregate S3 subsystem and the highest-crossing routine
+  repair against OBS-7.4, OBS-8.1, and OBS-8.2.
+
 ## 9. Documentation package checklist
 
 A conforming design ships, or freely publishes before sale, all of the
@@ -563,18 +678,25 @@ following for the exact configuration sold:
 - [ ] Manufacturing packages under OBS-2.5, published outright or escrowed
       under OBS-6.8 with release triggers and licence/non-assert text.
 - [ ] Body-class floor table under §0: every conformance number with unit,
-      conditions, sample basis, and provisional items named.
+      conditions, sample basis, and provisional items named; anchored rated
+      continuous force and rated speed with steady-state test conditions;
+      per-unit and aggregate S3 mass/price fractions and routine-repair S3
+      crossing counts.
 - [ ] Bills of materials, acceptable substitutes, consumables with
       duty/load/environment/percentile life basis, inspection intervals, and
       reject criteria.
-- [ ] Spares-basket definition and price at sale under OBS-6.7.
+- [ ] Spares-basket table at sale under OBS-6.7: minimum composition,
+      quantities, unit/line/basket prices, validity period, and labour,
+      shipping, tax, tooling, and consumable exclusions.
 - [ ] Diagnostic dictionary: codes, plain-language meanings, likely causes,
       isolation steps, limits imposed, and repair references.
 - [ ] Firmware/software versions, update and rollback procedure, recovery
       image/procedure, owner-key enrolment/transfer/reset, and offline tools.
 - [ ] Hazard procedures under OBS-7.1 and OBS-7.3, including disposal routes.
 - [ ] Warranty, parts-availability, escrow, and repair-manufacture terms
-      consistent with OBS-1.3, OBS-6.1, OBS-6.3, and OBS-6.8.
+      consistent with OBS-1.3, OBS-6.1, OBS-6.3, and OBS-6.8, including named
+      escrow agent, funding/insolvency proof, periodic completeness audits,
+      and court-free release triggers.
 - [ ] Failure-case records and acceptance tests under §10 for known wear and
       fault modes, with evidence class under §12.
 - [ ] A conformance statement listing every requirement not met and every
@@ -629,8 +751,9 @@ statement says why.
 - **Acceptance test:** remove power during bench stand/step simulations at
   several gait phases. Pass if joint travel/descent stays within published
   limits, releases work unpowered, and restored power causes no motion before
-  explicit re-enable.
-- **Requirements:** OBS-4.2, OBS-4.6, OBS-7.1, OBS-7.6.
+  explicit re-enable. For B3, collapse limits are stated before testing and
+  the evidence is witnessed under §12, not manufacturer summary alone.
+- **Requirements:** OBS-4.2, OBS-4.6, OBS-7.1, OBS-7.6, §12.
 
 ### FC-3 — Sensor drift or tendon stretch
 
@@ -702,9 +825,10 @@ statement says why.
   offline and without a manufacturer account.
 - **Acceptance test:** replace a part and deliberately retain stale calibration.
   Pass if full force is refused, degraded operation stays within the OBS-4.7
-  cap and expires without silent renewal, low-force calibration/self-test
+  class cap and expires without silent or paperwork-only renewal, annual
+  degraded-day accounting is enforced, low-force calibration/self-test
   identifies the mismatch, correct calibration restores operation, and the log
-  records confirmations and the full sequence.
+  records confirmations, renewal evidence, and the full sequence.
 - **Requirements:** OBS-3.6, OBS-4.2, OBS-4.7, OBS-5.1, OBS-5.5, OBS-7.5.
 
 ### FC-7 — Armour or skin panel damage
@@ -774,8 +898,12 @@ behaviour from assertion.
   witnessed evidence or an independently reproducible test: published setup,
   load, instrumentation, pass criteria fixed before the test, raw result, and
   enough detail for a competent third party to repeat it. Manufacturer-only
-  summary assertion does not conform for those cases. *Verify:* repeat or
-  witness one case from the published procedure and compare with the record.
+  summary assertion does not conform for those cases. For B3, FC-1, FC-2,
+  FC-5, and FC-6 require witnessed evidence by an independent witness under
+  OBS-12.5; independently reproducible manufacturer testing alone is not
+  enough where collapse or load-bearing failure can drop, crush, or strand a
+  person. *Verify:* repeat or witness one case from the published procedure
+  and compare with the record.
 - **OBS-12.2** Every production unit runs self-test and fault-path checks
   before sale and after repair: sensor plausibility, thermal-sensor presence,
   calibration state, degraded-mode limits, manual safe-state controls where
@@ -795,6 +923,24 @@ behaviour from assertion.
   body service standard” claim without that statement does not conform.
   *Verify:* the claim can be traced to a dated conformance statement for the
   configuration sold.
+- **OBS-12.5** Witness independence is defined, not asserted. A witness for
+  §12 evidence must not be an employee, contractor with a success-contingent
+  fee, equity holder, sales agent, or other party whose compensation depends on
+  a pass for the model under test; must not have designed the subsystem under
+  test; and must disclose financial, employment, and prior consulting
+  relationships with the manufacturer in the evidence record. The witness
+  receives pass criteria before the test, may record failures without
+  manufacturer editing, and signs the raw result, not only a summary.
+  *Verify:* witness disclosure and signature are present, exclusions are
+  checked, and the signed record matches the raw data retained under OBS-12.6.
+- **OBS-12.6** Raw conformance data is retained for the support period. Test
+  setups, criteria fixed before testing, instrumentation, raw measurements,
+  failures and retests, batch/sample records, witness disclosures, escrow
+  audits, and conformance statements are retained in exportable form for at
+  least the OBS-6.1 parts/support period from last sale, or longer where the
+  support promise is longer. Summaries may be published, but they do not
+  replace the raw record. *Verify:* retrieve the raw record for an old model
+  revision and trace a current conformance claim back to it.
 
 ## 13. Conformance checklist
 
@@ -837,9 +983,10 @@ Every “no” is a named failure.
     damage, and does sensor loss mean unknown-and-derated rather than cool?
     (FC-5, OBS-4.8)
 14. Fit a part with stale calibration: is full force refused, is degraded mode
-    capped in force/speed, days, and power-ups with re-warning and logged
-    confirmations, and does it expire without silent renewal until calibration
-    and low-force self-test pass? (FC-6, OBS-4.7)
+    capped against anchored ratings in force/speed, days, power-ups, and total
+    degraded days per fault per year, with re-warning and logged confirmations,
+    and does it expire without silent or paperwork-only renewal until repair,
+    calibration, and low-force self-test pass? (FC-6, OBS-4.7, OBS-0.5–OBS-0.7)
 15. Can I read diagnostics, drift, thermal, calibration, and repair logs
     offline with no account? (OBS-5.1, OBS-3.6)
 16. Does core function survive a month offline, the manufacturer disappearing,
@@ -848,25 +995,28 @@ Every “no” is a named failure.
     transfer recovery keys myself? (OBS-5.3, OBS-5.4, OBS-5.7)
 18. Are parts orderable at published prices for at least ten years from last
     sale (or genuinely substituted by complete openness), consumable lives
-    stated with duty/load/environment/percentile, substitutes named, spares-
-    basket price published at sale, and escrow/licence/non-assert terms in
-    force? (OBS-6.1–OBS-6.8)
+    stated with duty/load/environment/percentile, substitutes named, the
+    minimum spares basket priced in a table at sale with validity and
+    exclusions, and escrow named, funded, periodically audited, court-free on
+    release, with licence/non-assert terms in force? (OBS-6.1–OBS-6.8)
 19. Can I lock out battery, pressure, voltage, heat, springs/tendons, and
     raised limbs, prove the safe state, service the body, and have it prove
     itself afterwards? (OBS-7.1–OBS-7.6)
 20. Is every serviceable part classed S1, S2, or S3 — with no S4 depot-only
-    route required, and every S3 boundary hazard-justified with published
-    mass/price fractions rather than gerrymandered around a whole limb? (§8,
-    OBS-7.4)
+    route required, every S3 boundary hazard-justified with published per-unit
+    and aggregate mass/price fractions, routine-repair S3 crossings stated, and
+    no slicing of one depot assembly into nominal S3 units? (§8, OBS-7.4)
 21. Are conformance numbers stated against §0 floors in comparable units and
-    conditions, with provisional open parameters named instead of passed by a
-    laxer private limit? (OBS-0.1–OBS-0.4)
+    conditions, with rated continuous force and rated speed anchored to
+    steady-state tests and provisional open parameters named instead of passed
+    by a laxer private limit? (OBS-0.1–OBS-0.7)
 22. Kill, freeze, saturate, or spoof a safety-relevant sensor, including false
     contact: does the body distrust the estimate, limit dependent motion/force,
     and report it? (FC-8, OBS-4.9)
 23. Are FC-1, FC-2, FC-5, and FC-6 backed by witnessed or independently
-    reproducible evidence, every unit self-tested, and fault injection sampled
-    per production batch? (§12)
+    reproducible evidence — witnessed for B3 — with witness independence
+    disclosed, raw data retained for the support period, every unit
+    self-tested, and fault injection sampled per production batch? (§12)
 
 ## 14. Open parameters and questions
 
@@ -875,13 +1025,20 @@ until replaced by better-evidenced numbers, and provisional conformance must
 say so:
 
 - **Body-class boundaries and floor values (§0).** B1/B2/B3 boundaries,
-  degraded-mode ceiling/duration, S3 mass/price fractions, panel-cycle
-  multiplier, drift-detection contacts, and dead-sensor derating need bench
-  data, hazard analysis, and costing across architectures.
+  degraded-mode ceiling/duration/annual cap, per-unit and aggregate S3
+  mass/price fractions, panel-cycle multiplier, drift-detection contacts, and
+  dead-sensor derating need bench data, hazard analysis, and costing across
+  architectures. B3 draft values for degraded mode, dead-sensor derating,
+  collapse evidence, and witnessed evidence are stricter first; class-specific
+  values for the remaining parameters are still open.
+- **Rated-value test details (OBS-0.5–OBS-0.7).** Steady-state equilibrium
+  criteria, hold duration after equilibrium, reference-load definitions by
+  subsystem, and production sample basis for anchored ratings need bench
+  practice so ratings compare like with like.
 - **Parts/support period and openness substitution (OBS-6.1, OBS-6.8).** Ten
   years from last sale is the draft floor. What complete openness must include
-  before it can substitute for duration, and how escrow is funded and audited
-  for low-volume bodies, remain open.
+  before it can substitute for duration, escrow audit interval and cure period,
+  and how escrow is funded and audited for low-volume bodies, remain open.
 - **Actuator, torque, response-time, thermal, and failure-rate figures** for a
   reference body. Those belong in actuator/body-plan notes; this standard sets
   service behaviour that should hold across the eventual numbers.
@@ -894,7 +1051,8 @@ say so:
   jurisdiction of sale.
 - **Service-class thresholds (§8).** Which masses, voltages, pressures,
   temperatures, and stored energies move a task from S1 to S2 or S3 needs
-  hazard analysis per architecture, beyond the S3 anti-gerrymandering ceiling.
+  hazard analysis per architecture, beyond the per-unit and aggregate S3
+  anti-gerrymandering ceilings and routine-repair crossing counts.
 - **Drift and uncertainty thresholds (OBS-4.3, FC-3).** Reference-contact
   definitions, derating-curve shapes, and uncertainty budgets need bench data
   for each sensor/tendon class.
@@ -902,11 +1060,13 @@ say so:
   the default; coupling arguments, sensor placement, and damage thresholds
   remain architecture-specific.
 - **Conformance evidence sampling (§12).** Batch definition, fault-injection
-  sample sizes, witness independence, and raw-data retention periods remain
-  open.
-- **Spares-basket composition (OBS-6.7).** The minimum basket by body class,
-  price-validity period, and treatment of labour/shipping exclusions need a
-  common definition so basket prices compare like with like.
+  sample sizes, witness accreditation, and raw-data formats remain open;
+  witness exclusions/disclosure and support-period raw-data retention are now
+  required, but their administration needs practice.
+- **Spares-basket composition (OBS-6.7).** The minimum basket is now defined;
+  body-class additions, price-validity floor, and labour/shipping exclusion
+  conventions still need common definitions so basket prices compare like
+  with like.
 
 ## Sources and grounding
 

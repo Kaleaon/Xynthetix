@@ -246,13 +246,14 @@ below feeds that destination:
       (2026-12-26).
 - [x] Open-body service standard: owner/independent repair as
       numbered, testable requirements — anti-circularity floors,
-      access, interfaces, manufacturing packages, manuals, legible
-      fail-soft faults, capped degraded mode, offline
-      diagnostics/recovery, parts escrow/licence/wear, hazard
-      controls, anti-gerrymandered service classes, documentation
-      package, conformance evidence, and eight normative failure
-      cases with acceptance tests.
-      → `docs/open-body-service-standard.md` (2026-12-30, v0.2).
+      anchored rated force/speed, access, interfaces, manufacturing
+      packages, manuals, legible fail-soft faults, capped degraded
+      mode with renewal teeth, offline diagnostics/recovery, parts
+      escrow/licence/wear, hazard controls, per-unit and aggregate
+      anti-gerrymandered service classes, documentation package,
+      conformance evidence, and eight normative failure cases with
+      acceptance tests.
+      → `docs/open-body-service-standard.md` (2026-12-30, v0.3).
 
 ## Log
 
@@ -1915,3 +1916,38 @@ below feeds that destination:
   private names and placeholder text, disk 77 GB free, and the
   untracked pre-existing draft in docs/ left untouched and
   uncommitted.
+
+- **2026-12-30 (Wed, service standard v0.3)** — Revised
+  `docs/open-body-service-standard.md` from draft v0.2 to v0.3 after
+  review diffing v0.2 against v0.1. The review confirmed the
+  anti-circularity spine (limits fixed before testing, failures kept,
+  worst unit not hidden by averages) and identified remaining gaming
+  routes. V0.3 anchors rated continuous force and rated speed
+  (OBS-0.5–OBS-0.7): sustainable indefinitely without derating at the
+  highest stated operating ambient, rated speed under a stated
+  reference load, steady-state test conditions published before
+  testing, and every percentage-of-rated ceiling using those anchored
+  denominators rather than peak, stall, no-load, or
+  favourable-condition figures. Aggregate S3 dependence is bounded
+  (OBS-8.1–OBS-8.3): aggregate mass/price fractions over all fitted
+  S3 units against a 25% draft presumptive ceiling, routine-repair
+  S3 crossing counts for common repairs, and an anti-slicing rule so
+  one depot assembly cannot be divided into nominal S3 units.
+  Degraded-mode renewal now requires changed physical state, a repair
+  attempt, or recalibration with evidence; paperwork-only renewal
+  fails, total degraded days per fault are draft-capped at 21 per
+  rolling 12 months, and renewals escalate warning/inspection. §0
+  states plainly where body class changes numbers and where it does
+  not yet; B3 draft values are stricter first for degraded force/
+  speed/duration, dead-sensor derating, collapse evidence, and
+  witnessed evidence. Escrow must be named, funded/insolvency-proof,
+  periodically completeness-audited against OBS-2.5, and releasable
+  without court action; unfunded or unaudited escrow is
+  non-conformance. The spares basket gains a minimum composition
+  (highest-wear consumables, one most-expensive S3 unit, battery,
+  FC-1–FC-8 repair parts) with validity and labour/shipping/tax/
+  tooling/consumable exclusions in a table. Witness independence
+  exclusions/disclosure and raw-data retention for the support period
+  are required. README and backlog updated to v0.3. Doc-only change;
+  no code changed and no code tests were run. Push status: see
+  verification entry below.
