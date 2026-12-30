@@ -2236,3 +2236,15 @@ below feeds that destination:
   code tests were run. Next step is hardware in the locked order:
   shakedown unit, anomaly disposition, pre-registration, then the
   claim-bearing sample.
+  Push verified: remote main
+  17060f03a55f8eea4af99b1318f685b3cad96901, tree
+  15c177c9fe961a6cab677df17c2f14a048e02ae7, message/date match
+  local commit 54ec3ce1; files confirmed on main at
+  `docs/open-body-service-standard.md` (124,552 bytes) and
+  `docs/knee-bundle-bench-protocol.md` (43,048 bytes), blob SHAs
+  matching the local commit. Checks: revised standard, protocol,
+  and walkthrough sections read back, Markdown links in changed
+  files resolved, `git diff --check` passed, added lines scanned
+  for private names and placeholder text, disk 76 GB free, and the
+  untracked pre-existing draft in docs/ left untouched, unread, and
+  uncommitted.
