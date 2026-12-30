@@ -2130,3 +2130,16 @@ below feeds that destination:
   provisional on floor derivation and safe-state environment
   specification. README and backlog updated to v0.6. Doc-only
   change; no code changed and no code tests were run.
+  Push verified: remote main
+  4e8f597f08a980aeb388b47e4c658307252e62b3, tree
+  5b8e57db9838f5b6b0397de2f65d23585cbf2487, message/date match
+  local commit 5ab5ab77; files confirmed on main at
+  `docs/open-body-service-standard.md` (111,232 bytes),
+  `docs/reference-body-service-walkthrough.md` (30,826 bytes), and
+  `docs/knee-bundle-bench-protocol.md` (25,244 bytes), blob SHA
+  matching the local commit. Checks: revised standard, walkthrough,
+  and protocol sections read back, Markdown links in changed files
+  resolved, `git diff --check` passed, added lines scanned for
+  private names and placeholder text, worked-example arithmetic
+  checked programmatically, disk 76 GB free, and the untracked
+  pre-existing draft in docs/ left untouched and uncommitted.
