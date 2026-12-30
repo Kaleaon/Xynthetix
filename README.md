@@ -209,14 +209,17 @@ Everything in this repository is open source and stays open source.
   licences read from their own files, activity status, what transfers
   to Xynthetix, and the closed platforms labelled as closed
 - [Open-body service standard](docs/open-body-service-standard.md) —
-  draft v0.4 for owner-repairable synthetic bodies as numbered,
+  draft v0.5 for owner-repairable synthetic bodies as numbered,
   testable requirements with anti-circularity floors by body class,
   anchored rated continuous force/speed that percentage ceilings must
   use as denominators, unpadded price/mass denominators for a named
   reference configuration, a steady-state test floor shape, expiring
   provisional status, B3 maker-supply duty paired with the short
-  degraded window, and escrow audit at deposit/revision/at least
-  every two years:
+  degraded window, degraded ceilings paired with minimum
+  safe-function floors and supported safe states, fault-episode
+  anti-splitting and simultaneous-fault accounting,
+  reference-configuration ageing with basket indexation, and escrow
+  audit at deposit/revision/at least every two years:
   removable panels, skin, and armour with named standard fasteners
   and service-frequency cycle life; published interfaces and
   manufacturing packages; real repair manuals with no parts-pairing
@@ -230,7 +233,9 @@ Everything in this repository is open source and stays open source.
   owner-held recovery keys; ten-year parts/support floor with named,
   funded, periodically audited escrow and court-free release,
   royalty-free repair manufacture, patent non-assert, third-party
-  spares, minimum spares-basket pricing with validity and exclusions,
+  spares, minimum spares-basket pricing with a plain buyer sentence
+  stating basket percentage of body-only price, validity/indexation,
+  and exclusions,
   consumable-life basis, wear inspection, and substitutes; S1–S3
   service classes with per-unit and aggregate S3 anti-gerrymandering
   mass/price fractions, routine-repair S3 crossing counts, and
@@ -243,9 +248,10 @@ Everything in this repository is open source and stays open source.
 - [Reference-body service walkthrough](docs/reference-body-service-walkthrough.md) —
   paper exercise for the service standard: one invented B3 reference
   body with labelled invented numbers, FC-1–FC-8 walked case by case,
-  spares-basket and aggregate S3 arithmetic checked, and a
-  twelve-item requirement-collision table feeding fixes back into
-  v0.4; not hardware or compliance evidence
+  spares-basket and aggregate S3 arithmetic checked, degraded
+  ceiling tested against invented safe-function floors, and a
+  thirteen-item requirement-collision table feeding fixes back into
+  v0.5; not hardware or compliance evidence
 - [Safety standards landscape for personal robots](docs/safety-standards-personal-robots.md) —
   ISO 13482 (2014 and the edition 2 now under publication), the ISO 10218
   family's contact-force numbers, test methods, UL 3300, and the EU

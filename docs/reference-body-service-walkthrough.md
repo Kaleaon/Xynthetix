@@ -6,7 +6,7 @@
 **invented and illustrative**. The reference body below is not a real
 product, has not been built or tested, and provides no hardware,
 safety, or compliance evidence. Its purpose is to exercise the
-[open-body service standard](open-body-service-standard.md) draft v0.4
+[open-body service standard](open-body-service-standard.md) draft v0.5
 against one concrete set of invented numbers, walk failure cases
 FC-1 through FC-8, and record where requirements collide, double-count,
 or create perverse incentives.
@@ -76,8 +76,12 @@ collision C3.
 | Shoulder rated speed | 1.8 rad/s | Under 40 N·m reference load, 35 °C ambient |
 | Grip rated continuous force | 180 N | Stated grip width, 35 °C ambient |
 | B3 degraded ceiling, knee | 147 N·m and 0.42 rad/s | 35% of anchored ratings, OBS-4.7 |
+| Invented minimum safe-function floor, knee standing hold | 165 N·m | OBS-4.10; invented posture/load conditions |
+| Invented minimum safe-function floor, knee stepping | 210 N·m | OBS-4.10; invented posture/load conditions |
+| Invented minimum safe-function floor, transition to seated/braced | 120 N·m and 0.15 rad/s | OBS-4.10; invented support conditions |
+| Invented minimum safe-function floor, seated/braced hold | 60 N·m | OBS-4.10; invented support conditions |
 | B3 degraded window | 3 calendar days, 5 power-ups | Per fault episode, OBS-4.7 |
-| Annual degraded cap | 21 days per fault per rolling 12 months | OBS-4.7; maker-caused extension days excluded |
+| Annual degraded cap | 21 days per fault-episode identity and per subsystem per rolling 12 months | OBS-4.7, OBS-4.11; maker-caused extension days excluded from wearer allowance |
 
 Steady-state test shape (invented application of OBS-0.9 draft floor):
 hold at rating at least 60 minutes after equilibrium, hottest monitored
@@ -86,6 +90,18 @@ torque/speed within ±2% of rating, ambient measured at the body. The
 invented equilibrium time is 45 minutes, so the full invented test
 lasts 105 minutes — longer than the invented 95-minute battery runtime.
 That collision is recorded as C5.
+
+Safe-function arithmetic (invented numbers): the B3 degraded knee
+ceiling is 147 N·m. The invented standing floor is 165 N·m and the
+invented stepping floor is 210 N·m, so the ceiling is below both:
+RB-1 must not stand or step in degraded mode even though retained
+hardware capability after one bundle rupture is an invented 315 N·m.
+The invented transition-to-seated/braced floor is 120 N·m at
+0.15 rad/s, inside the 147 N·m / 0.42 rad/s ceiling, and the invented
+seated/braced hold floor is 60 N·m. The invented design states no
+safety-manoeuvre allowance above the ceiling, so exceeding 147 N·m in
+degraded mode is prohibited. This is collision C13, resolved in shape
+by OBS-4.10; exact floor values remain open parameters.
 
 ## 2. S3 units and aggregate fractions (all numbers invented)
 
@@ -149,7 +165,17 @@ are excluded line by line in this invented table.
 | **Basket total (invented)** |  | **$10,525** |
 
 Arithmetic (invented numbers): the lines sum to $10,525, which is 21.9%
-of the $48,000 body-only price. The battery satisfies both the battery
+of the $48,000 body-only price.
+
+Plain buyer sentence for this invented body, stated without
+softening: **the minimum spares basket costs $10,525, which is 21.9%
+of the $48,000 body-only price — more than one fifth of the price of
+the body again — valid for an invented 12 months from sale and then
+indexed by the stated method, excluding labour, shipping, tax,
+tooling, and consumables beyond the listed parts.** Every number in
+that sentence is invented and illustrative.
+
+The battery satisfies both the battery
 line and the most-expensive-S3 line and is priced once, as OBS-6.7 now
 states explicitly; pricing it twice would give $15,325 and misstate
 the cost of keeping the body. See collision C1.
@@ -176,6 +202,42 @@ Example provisional register entries (invented):
 Each entry expires automatically under OBS-0.10. A delayed R2 does not
 extend the 2027 dates.
 
+### Ageing, episode identity, and simultaneous faults (all numbers invented)
+
+Reference-configuration ageing under OBS-0.11 (invented example):
+conformance fractions for RB-1/R1 are assessed at sale and at each
+revision against the $48,000 invented body-only price and 112.0 kg
+invented functional mass. The invented spares basket is valid for
+12 months, then indexed by an invented stated method of 3% per year:
+after one indexed year the basket disclosure price is
+$10,525 × 1.03 = $10,840.75 (invented arithmetic). If the maker
+instead raises the basket to an invented $12,000, the $1,159.25 above
+the indexed amount is a maker increase: it is disclosed, the basket
+fraction is restated against the current disclosure denominator, and
+it is assessed at the next revision. General inflation tracked by
+the stated index does not retroactively fail the body as sold, and
+the ageing $48,000 sale denominator must not be used to hide the
+maker increase.
+
+Fault-episode identity under OBS-4.11 (invented example): a knee
+extensor bundle rupture is episode identity “knee-extensor subsystem
++ rupture mode”. Reclassifying it as a thermal derate, splitting it
+into per-bundle sub-faults, or clearing and re-reporting it does not
+reset its 3-day, 5-power-up, or annual allowances. A later distinct
+knee thermal-sensor failure starts its own episode clock but accrues
+against the same knee subsystem annual cap of 21 invented draft days
+per rolling 12 months.
+
+Simultaneous faults under OBS-4.12 (invented example): if FC-1
+bundle rupture and FC-5 thermal derating overlap at the knee, the
+most restrictive ceiling governs — here the invented 147 N·m B3
+degraded ceiling, or lower if thermal derating requires it — calendar
+degraded time accrues once for the body while both episode identities
+and the knee subsystem cap accrue, power-ups count against both
+episodes, and the report names both faults with the single combined
+limit. Because 147 N·m is below the invented standing and stepping
+floors, the combined state is seated/braced under C13, not standing.
+
 ## 5. Failure-case walkthrough FC-1 to FC-8 (all numbers invented)
 
 ### FC-1 — Muscle bundle rupture mid-gesture (invented scenario)
@@ -186,20 +248,33 @@ extend the 2027 dates.
 - **Behaviour:** load sheds to the remaining bundles, knee motion is
   limited, and the controller caps knee torque at the B3 degraded
   ceiling of 147 N·m (invented rating arithmetic) until repair, rather
-  than letting neighbours absorb full load indefinitely.
+  than letting neighbours absorb full load indefinitely. Under C13 /
+  OBS-4.10 that ceiling is below the invented standing floor of
+  165 N·m and stepping floor of 210 N·m, so RB-1 must not stand or
+  step degraded; it transitions directly to seated/braced, whose
+  invented transition floor is 120 N·m inside the ceiling, and holds
+  there at the invented 60 N·m floor. Retained invented capability of
+  315 N·m does not authorise exceeding the ceiling, and this invented
+  design states no safety-manoeuvre allowance.
 - **Report:** plain-language local report naming the bundle, force lost,
-  retained motion, and repair, through visual, haptic, and text/data
-  channels under OBS-4.2.
+  retained motion, the seated/braced transition and why standing/stepping
+  is not permitted degraded, and repair, through visual, haptic, and
+  text/data channels under OBS-4.2.
 - **Repair:** single bundle cartridge replacement, S1, invented lead
-  time 2 days, listed hand tools, no S3 crossing.
+  time 2 days, listed hand tools, no S3 crossing, performed from the
+  supported safe state.
 - **Calibration/self-test:** tendon tension check, low-force self-test,
   then calibration before full force returns.
 - **Degraded accounting:** 2 invented days inside the B3 3-day window;
   confirmations logged at each power-up.
 - **Evidence required:** witnessed for B3 under §12. None exists; paper
   only.
-- **Verdict:** pass on paper, provisional in reality. Load shifting to
-  neighbouring bundles heats them, which collides with FC-5; see C7.
+- **Verdict:** pass on paper only as a supported-safe-state case,
+  provisional in reality; fail on paper if claimed as continued
+  standing/stepping degraded, because the invented 147 N·m ceiling is
+  below the invented 165 N·m standing and 210 N·m stepping floors
+  (C13). Load shifting to neighbouring bundles heats them, which
+  collides with FC-5; see C7.
 
 ### FC-2 — Power loss mid-stand or mid-step (invented scenario)
 
@@ -282,7 +357,9 @@ extend the 2027 dates.
 - **Calibration/self-test:** thermal-sensor plausibility, low-force
   test, thermal history retained.
 - **Degraded accounting:** B3 ceiling and window apply; invented sensor
-  lead time 1 day, inside the window.
+  lead time 1 day, inside the window. If this overlaps FC-1 at the same
+  knee, OBS-4.12 most-restrictive-ceiling and dual episode/subsystem
+  accounting apply and the combined state is seated/braced under C13.
 - **Evidence required:** witnessed for B3. None exists; paper only.
 - **Verdict:** provisional. Sensor granularity trades against connector
   count and harness cost; see C6. Load shifted from FC-1 can create
@@ -294,7 +371,11 @@ extend the 2027 dates.
   invented tension error 12%.
 - **Behaviour:** full force refused; affected subsystem capped at the
   B3 degraded ceiling, 147 N·m invented arithmetic, with re-warning at
-  each power-up and logged confirmations.
+  each power-up and logged confirmations. Under C13 / OBS-4.10 that
+  ceiling is below the invented standing and stepping floors, so
+  degraded operation and low-force testing happen seated/braced or
+  while transitioning directly there; RB-1 must not stand or step on
+  stale calibration.
 - **Report:** repaired part, stale calibration, limit, remaining
   degraded allowance, and exact recalibration step stated. The body is
   not reported as fully repaired.
@@ -306,11 +387,18 @@ extend the 2027 dates.
   reference kit is out of stock with a 9-day lead time, beyond the B3
   3-day window. Under OBS-4.7 the cap extends day-for-day at maker
   cost, extension days logged against the maker and not charged to the
-  wearer's annual allowance, safety ceiling unchanged.
+  wearer's annual allowance, safety ceiling unchanged. The extension
+  does not authorise standing/stepping below the safe-function floor:
+  the wearer remains seated/braced, uses a loaner, or receives funded
+  independent repair at maker cost. Episode identity is “knee-extensor
+  subsystem + stale-calibration mode” under OBS-4.11; reclassifying it
+  does not reset allowances.
 - **Evidence required:** witnessed for B3. None exists; paper only.
-- **Verdict:** fail without the maker-supply extension; pass on paper
-  with it. How long such an extension may run, and what loaner is
-  equivalent for a fitted body, remain open; see C4.
+- **Verdict:** fail without the maker-supply extension and fail if
+  standing/stepping degraded; pass on paper with the extension plus
+  seated/braced safe state under C13. How long such an extension may
+  run, and what loaner is equivalent for a fitted body, remain open;
+  see C4 and C13.
 
 ### FC-7 — Armour or skin panel damage (invented scenario)
 
@@ -357,22 +445,26 @@ extend the 2027 dates.
 | C1 | Battery is both the basket battery line and the most expensive S3 unit; naive basket pricing double-counts it ($15,325 invented vs $10,525) | Medium | Fixed in v0.4: OBS-6.7 lists overlapping parts once with every line satisfied named |
 | C2 | Aggregate S3 price fraction sits exactly at 25.0% at the $48,000 reference price and exceeds it at a $44,000 discounted actual price; padding list price or bundling services would game the denominator | High | Fixed in v0.4: OBS-0.8 unbundling, reference configuration, lower denominator governs buyer claims; exact ceiling margin remains a design risk |
 | C3 | Stability ballast improves FC-2 collapse but excluding it as non-functional would improve mass fractions and could move body class | High | Fixed in v0.4: OBS-0.8 counts ballast that affects function/stability/collapse/safety as functional and declared |
-| C4 | B3 degraded window is 3 days but invented parts lead time is 9 days; strict expiry strands the wearer, indefinite extension recreates permanent degraded mode | High | Partly fixed in v0.4: OBS-4.7 maker-cost extension logged against maker; maximum extension and loaner equivalence needs judgement (§14) |
+| C4 | B3 degraded window is 3 days but invented parts lead time is 9 days; strict expiry strands the wearer, indefinite extension recreates permanent degraded mode | High | Partly fixed in v0.4: OBS-4.7 maker-cost extension logged against maker; v0.5 adds that extension never authorises standing/stepping below the OBS-4.10 floor; maximum extension and loaner equivalence needs judgement (§14) |
 | C5 | OBS-0.9 steady-state test lasts an invented 105 minutes, longer than the 95-minute battery runtime; mains testing may hide battery voltage sag | Medium | Fixed in v0.4: OBS-0.9 supply state must represent sold operation or rating is labelled mains-only with lower battery rating governing ceilings; exact state-of-charge range open |
 | C6 | Per-bundle thermal sensing (FC-5) adds sensors, connectors, and harness that can fail under FC-4 and add cost/mass | Medium | Needs judgement: coupling arguments and sensor placement remain architecture-specific (§14); shared sensing already requires proof under OBS-4.8 |
-| C7 | FC-1 load shedding heats neighbouring bundles and can trigger FC-5; single-fault acceptance tests may pass while the combined sequence fails | High | Open parameter: combined-fault acceptance sequence should be added to §10/§12 practice; not settled in v0.4 |
+| C7 | FC-1 load shedding heats neighbouring bundles and can trigger FC-5; single-fault acceptance tests may pass while the combined sequence fails | High | Partly fixed in v0.5: OBS-4.12 simultaneous-fault accounting and most-restrictive ceiling; combined-fault acceptance sequence and test matrix remain open (§14) |
 | C8 | FC-8 distrust of contact data removes the reference contacts FC-3 needs for drift detection within three contacts | Medium | Fixed in v0.4: OBS-4.3 distrusted contacts are not qualifying references and the manual states fallbacks; detection bound while distrust persists remains open |
 | C9 | Pooled escrow helps low-volume makers but concentrates agent-failure risk across models | Medium | Partly fixed in v0.4: OBS-6.8 segregation per model; pooled funding/segregation audit practice remains open |
-| C10 | Spares-basket price validity is an invented 12 months against a 10-year support period; basket cost can drift after purchase | Medium | Open parameter: validity floor and indexation conventions in §14 |
+| C10 | Spares-basket price validity is an invented 12 months against a 10-year support period; basket cost can drift after purchase | Medium | Partly fixed in v0.5: OBS-0.11 indexation, denominator ageing, and maker-increase disclosure; validity floor and index choice remain open (§14) |
 | C11 | B3 witnessed FC-1/FC-2/FC-5/FC-6 evidence and per-batch fault injection are expensive and partly destructive | Medium | Needs judgement: batch/sample/witness administration in §14; evidence duty itself stands |
 | C12 | Provisional expiry by named revision alone can be delayed indefinitely by delaying the revision | High | Fixed in v0.4: OBS-0.10 expiry is the earlier of date or revision, with a date backstop required |
+| C13 | Degraded ceiling vs minimum safe function: invented FC-1/FC-6 knee ceiling 147 N·m is below invented standing floor 165 N·m and stepping floor 210 N·m, while retained capability is 315 N·m; obeying the ceiling while standing is unsafe, exceeding it breaks degraded limits | High | Fixed in shape in v0.5: OBS-4.10 pairs every ceiling with a safe-function floor, requires transition to a supported safe state on conflict, prohibits unstated safety-manoeuvre exceedance, and requires FC-1/FC-6 load-bearing tests at the ceiling; exact floor values remain open (§14). RB-1 verdict: seated/braced only degraded |
 
 ## 7. What this exercise does and does not show
 
 It shows, on invented numbers, that the standard's denominators,
-ceilings, basket, escrow, and failure cases can be computed and
-checked against each other, and it surfaced twelve collisions, seven
-of which v0.4 fixes or partly fixes in requirement text. It does not
+ceilings, safe-function floors, basket, escrow, and failure cases can
+be computed and checked against each other, and it surfaced thirteen
+collisions, most of which v0.4–v0.5 fix or partly fix in requirement
+text. The plain buyer result for this invented body remains: spares
+basket $10,525, 21.9% of the $48,000 body-only price, invented
+validity and exclusions as stated in §3. It does not
 show that any real body meets the standard, that the invented ratings
 are achievable, that collapse or thermal behaviour would match the
 invented values, or that the draft floors are correctly calibrated.

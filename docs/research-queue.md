@@ -248,12 +248,14 @@ below feeds that destination:
       numbered, testable requirements — anti-circularity floors,
       anchored rated force/speed, access, interfaces, manufacturing
       packages, manuals, legible fail-soft faults, capped degraded
-      mode with renewal teeth, offline diagnostics/recovery, parts
+      mode paired with safe-function floors, fault-episode
+      anti-splitting, simultaneous-fault accounting, offline
+      diagnostics/recovery, parts
       escrow/licence/wear, hazard controls, per-unit and aggregate
       anti-gerrymandered service classes, documentation package,
       conformance evidence, and eight normative failure cases with
       acceptance tests.
-      → `docs/open-body-service-standard.md` (2026-12-30, v0.4),
+      → `docs/open-body-service-standard.md` (2026-12-30, v0.5),
       with paper reference-body walkthrough
       `docs/reference-body-service-walkthrough.md`.
 
@@ -2017,3 +2019,46 @@ below feeds that destination:
   basket, degraded ceilings), disk 77 GB free, and the
   untracked pre-existing draft in docs/ left untouched and
   uncommitted.
+
+- **2026-12-30 (Wed, service standard v0.5 + C13)** — Revised
+  `docs/open-body-service-standard.md` from draft v0.4 to v0.5 and
+  updated `docs/reference-body-service-walkthrough.md` after review
+  verified the walkthrough arithmetic, found denominators mostly
+  closed, and identified missing collision C13: degraded ceiling
+  versus minimum safe function. V0.5 pairs every degraded ceiling
+  with a published minimum safe-function floor by body class,
+  joint/subsystem, posture, and load (OBS-4.10); if the ceiling is
+  below the standing/stepping floor, the body transitions to a
+  supported safe state (seated, braced, lowered, externally
+  supported, or summon-help) rather than standing/stepping below
+  the floor or exceeding the ceiling for ordinary operation, and
+  any safety-manoeuvre allowance must be explicit, bounded, logged,
+  and tested or it is prohibited. FC-1 and FC-6 acceptance tests
+  now include load-bearing posture at the degraded ceiling and
+  transition to/holding of the supported safe state. Fault-episode
+  identity is defined by part/subsystem plus failure mode with
+  anti-splitting rules and per-subsystem annual caps (OBS-4.11);
+  simultaneous faults take the most restrictive ceiling, accrue
+  calendar time once for the body while every episode/subsystem
+  cap accrues, report every fault with the combined limit, and
+  escalate to a supported safe state below the floor (OBS-4.12).
+  Reference-configuration ageing is governed by OBS-0.11:
+  conformance fractions assessed at sale and revision, buyer-claim
+  and disclosure denominators distinguished, spares basket indexed
+  by a stated method after validity, general inflation alone not
+  retroactive failure, and maker increases beyond index disclosed
+  and restated rather than hidden. OBS-6.7 now requires a plain
+  buyer sentence stating basket price, percentage of body-only
+  price, validity/indexation, and exclusions together without
+  softening. Walkthrough updates use invented labelled numbers:
+  RB-1 knee degraded ceiling 147 N·m against invented standing
+  floor 165 N·m, stepping floor 210 N·m, transition-to-seated/
+  braced floor 120 N·m, and seated/braced hold floor 60 N·m, so
+  RB-1 is seated/braced only in degraded mode and fails on paper
+  if claimed as standing/stepping degraded; basket buyer sentence
+  states $10,525 = 21.9% of the $48,000 body-only price, more than
+  one fifth again, with invented validity/exclusions; ageing,
+  episode-identity, and simultaneous-fault examples added; C13
+  added to the collision table (thirteen collisions), with C4, C7,
+  and C10 resolutions updated. README and backlog updated to v0.5.
+  Doc-only change; no code changed and no code tests were run.

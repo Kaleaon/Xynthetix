@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-30
 
-**Status:** draft standard, v0.4, for design and review. Requirements are
+**Status:** draft standard, v0.5, for design and review. Requirements are
 numbered (`OBS-n`) and each carries a verification method, so a builder can
 design against it and a buyer, wearer, or reviewer can test a delivered body
 against it. Parameters this project has not settled are marked **open** in
@@ -10,7 +10,11 @@ place and collected in §14. Draft floors in §0 are operative for review:
 a design may be stricter, but it may not pass by publishing a laxer private
 limit and then meeting only itself. Denominators are defined in OBS-0.8 so
 fractions cannot be improved by padding price or mass, steady-state criteria
-have a floor shape in OBS-0.9, and provisional status expires under OBS-0.10.
+have a floor shape in OBS-0.9, and provisional status expires under
+OBS-0.10. Degraded ceilings are paired with minimum safe-function floors
+under OBS-4.10, fault episodes cannot be split
+to reset allowances under OBS-4.11, simultaneous faults are accounted under
+OBS-4.12, and reference-configuration ageing is governed by OBS-0.11.
 A paper [reference-body service walkthrough](reference-body-service-walkthrough.md)
 exercises this draft against one invented body to expose requirement
 collisions; it is not hardware evidence.
@@ -77,6 +81,21 @@ permission.
     non-conformance carries an expiry date or named revision, whichever comes
     first. After expiry the claim is non-conforming until cured and retested
     (OBS-0.10).
+12. **A ceiling never orders an unsafe state.** A degraded force/speed ceiling
+    is paired with a minimum safe-function floor: the capability needed to
+    reach and hold a supported safe state. If the two conflict, the body
+    transitions to that supported state — seated, braced, lowered, externally
+    supported, or summoning help — rather than standing or stepping below the
+    floor or exceeding the ceiling for ordinary operation (OBS-4.10).
+13. **Allowances cannot be renamed away.** Fault-episode identity follows the
+    part/subsystem and failure mode, not the label in a log. Splitting,
+    reclassifying, or sequencing faults does not reset degraded allowances,
+    and simultaneous faults take the most restrictive applicable ceiling
+    (OBS-4.11, OBS-4.12).
+14. **Denominators age in the open.** Fractions are assessed at sale and at
+    revision, the spares basket is indexed by a stated method, and neither
+    general inflation nor maker price increases are hidden inside an ageing
+    reference configuration (OBS-0.11).
 
 ## Why this standard exists
 
@@ -127,7 +146,9 @@ floor is non-conformance.
 Plainly stated, body class currently changes only a few numbers. B3 is stricter
 where failure energy and reliance scale: degraded-mode force/speed and duration
 in the table below, dead-thermal-sensor derating, collapse evidence in FC-2,
-and witnessed-evidence duties in §12. B1, B2, and B3 do **not** yet have
+witnessed-evidence duties in §12, and the safe-function floor duties in
+OBS-4.10. Minimum safe-function floor values are per class and posture; exact
+values remain draft/open in §14. B1, B2, and B3 do **not** yet have
 different draft values for panel cycles, drift-detection contacts, parts/support
 period, consumable-life basis, per-unit or aggregate S3 ceilings, spares-basket
 composition, escrow audit, or raw-data retention. Those equal values are a
@@ -139,7 +160,9 @@ missing class-specific floors open rather than inventing precision.
 | Rated continuous force (OBS-0.5) | Anchored rating: force sustainable indefinitely without derating at the highest stated operating ambient | Newtons or newton-metres at the stated joint/end effector, load direction, posture, supply, cooling, and skin/armour state; thermal steady state demonstrated by test |
 | Rated speed (OBS-0.6) | Anchored rating: speed sustainable indefinitely without derating under the reference load at the highest stated operating ambient | Radians/second, degrees/second, or metres/second as applicable, under stated load/inertia, direction, range, supply, and cooling; no-load peak speed is not rated speed |
 | Degraded-mode force and speed (OBS-4.7) | B1/B2: ≤50% of anchored rated continuous force and ≤50% of anchored rated speed. B3 draft: ≤35% of each. Lower where the hazard analysis requires | Percent of anchored ratings under OBS-0.5–OBS-0.7, measured at the joint or end effector under the manual's reference load |
-| Degraded-mode duration (OBS-4.7) | B1/B2: ≤7 calendar days and ≤10 power-ups per fault episode. B3 draft: ≤3 calendar days and ≤5 power-ups. Draft annual cap: ≤21 total degraded days per fault per rolling 12 months | Calendar time and power-up count from first fault report; renewal requires changed physical state, repair attempt, or recalibration with evidence — not a new assessment alone |
+| Degraded-mode duration (OBS-4.7) | B1/B2: ≤7 calendar days and ≤10 power-ups per fault episode. B3 draft: ≤3 calendar days and ≤5 power-ups. Draft annual cap: ≤21 total degraded days per fault episode identity and per subsystem per rolling 12 months | Calendar time and power-up count from first fault report; episode identity under OBS-4.11; renewal requires changed physical state, repair attempt, or recalibration with evidence — not a new assessment alone |
+| Minimum safe-function floor (OBS-4.10) | Published per body class, joint/subsystem, posture, and load: force, speed, and control needed to reach and hold a supported safe state. Exact values draft/open in §14 | Newtons or newton-metres, speed, posture, external load, surface/support conditions, and transition time stated; tested at the degraded ceiling under load-bearing posture for FC-1 and FC-6 |
+| Simultaneous faults (OBS-4.12) | Most restrictive applicable ceiling governs; calendar degraded time is not double-counted, but every fault episode and subsystem cap accrues | Combined state reported as one legible limit with each fault named; escalation to supported safe state when combined capability falls below the safe-function floor |
 | S3 unit size (§8) | Presumptive ceiling: ≤10% of functional mass and ≤10% of body-only transaction price per S3 unit | Fractions under OBS-0.8 for the named reference configuration; unit mass and price published |
 | Aggregate S3 size (§8) | Draft presumptive ceiling: ≤25% of functional mass and ≤25% of body-only transaction price summed over all fitted S3 units | Sum over distinct fitted S3 units in the reference configuration, counting duplicates fitted to the body; routine-repair S3 crossings published per common repair path |
 | Parts/support period (OBS-6.1) | ≥10 years from last sale of the model, unless complete openness under OBS-6.3/OBS-6.8 removes dependence sooner | Calendar years from last sale; catalogue, software, and escrow status checked at sale and at discontinuation |
@@ -147,10 +170,11 @@ missing class-specific floors open rather than inventing precision.
 | Drift detection (OBS-4.3, FC-3) | Detection and uncertainty report within ≤3 qualifying reference contacts after the drift exceeds the published threshold | Reference contacts defined per sensor/tendon class; drift in physical units (degrees, millimetres, newtons, percent of full scale) |
 | Dead thermal sensor (OBS-4.8, FC-5) | B1/B2: affected bundle/group derated to ≤50% anchored rated continuous force. B3 draft: ≤35%. Until sensing is restored or inspected | Percent of anchored rated continuous force; sensor fault injected or disconnected on a test unit |
 | Consumable life (OBS-6.2) | No bare cycle count: life stated at a named percentile under a named duty profile | Percentile (for example B10), load spectrum, environment, and end-of-life criterion published with the life figure |
-| Denominators (OBS-0.8) | Body-only transaction price, unbundled; functional mass excluding ballast, packaging, and non-functional padding | Named, versioned reference configuration; fractions restated when the configuration changes |
+| Denominators (OBS-0.8) | Body-only transaction price, unbundled; functional mass excluding packaging and non-functional padding, including declared ballast that affects function, stability, collapse, or safety | Named, versioned reference configuration; fractions restated when the configuration changes; ageing under OBS-0.11 |
 | Steady-state floor shape (OBS-0.9) | Draft: hold at rating ≥60 minutes after equilibrium; hottest monitored point changes ≤1 °C over the final 30 minutes; delivered force/speed stays within ±2% of rating with no derating | Ambient measured at the body at the highest stated operating ambient, airflow and supply state stated; exact values are draft/open in §14 |
 | Provisional expiry (OBS-0.10) | Every provisional item expires at the earlier of a stated date or a named revision | Expired provisional status is non-conformance until cured and retested; register published in the conformance statement |
 | Escrow audit (OBS-6.8) | Audit at deposit, at each revision, and at least every 2 years; draft cure period 30 days | Deficiency past cure makes claims provisional under OBS-0.10, then non-conforming at expiry |
+| Reference-configuration ageing (OBS-0.11) | Conformance fractions assessed at sale and at each revision; spares basket indexed by a stated method after its validity period | Buyer-claim, conformance, and disclosure denominators distinguished; general inflation alone is not retroactive failure, maker increases beyond the stated index are disclosed and restated |
 
 - **OBS-0.1** Every numeric claim used for conformance states value, unit,
   body class, load/environment/duty conditions, sample basis where relevant,
@@ -273,6 +297,32 @@ missing class-specific floors open rather than inventing precision.
   against §14 and every provisional claim in the conformance statement; check
   expiry dates/revisions and that expired items no longer support a
   conformance claim.
+
+- **OBS-0.11** Reference configurations age in the open. Conformance fractions
+  under OBS-0.8 are assessed for the named reference configuration at sale
+  and again at each hardware, firmware, pricing, or configuration revision
+  that moves a numerator or denominator; they are not silently recomputed
+  continuously, and they are not frozen forever either. Three denominators
+  are distinguished in the conformance statement and sales material:
+  (a) the **conformance denominator**, the reference-configuration body-only
+  price and functional mass at sale or revision; (b) the **buyer-claim
+  denominator**, the actual body-only transaction price paid by that buyer,
+  with the lower denominator governing claims made to that buyer under
+  OBS-0.8; and (c) the **disclosure denominator**, current published prices
+  used for spares-basket and support-cost disclosure during the support
+  period. The spares basket under OBS-6.7 states a validity period and, after
+  it, an indexation method: the named index or formula, adjustment dates, and
+  rounding. General inflation tracked by that stated index does not by itself
+  retroactively fail a body that conformed at sale, but maker price increases
+  beyond the indexed amount are disclosed as maker increases, restate the
+  basket fraction against the disclosure denominator, and are assessed at the
+  next revision; they must not be hidden by quoting only the ageing sale
+  denominator. Likewise a maker may not improve a fraction after sale by
+  raising the body-only price, bundling, or adding mass without a revision
+  and restated fractions. *Verify:* audit sale, revision, and current
+  disclosure statements; each fraction names its denominator and date, basket
+  indexation recomputes from the stated method, and maker increases beyond
+  index are visible rather than absorbed.
 
 ## 1. Opening the body
 
@@ -473,7 +523,10 @@ missing class-specific floors open rather than inventing precision.
   most seven calendar days and ten power-ups per fault episode, whichever
   ends first. The B3 draft cap is stricter: at most 35% of each anchored
   rating, three calendar days, and five power-ups. Total degraded operation
-  for the same fault is draft-capped at 21 days per rolling 12 months. The
+  for the same fault-episode identity, and for the same subsystem across
+  fault modes, is draft-capped at 21 days per rolling 12 months under
+  OBS-4.11; simultaneous faults are accounted under OBS-4.12 and every
+  degraded ceiling is paired with the OBS-4.10 safe-function floor. The
   body re-warns at every power-up, states the remaining episode and annual
   allowance and the repair required, and logs each owner confirmation with
   timestamp and limits accepted. When a cap expires without repair or
@@ -503,7 +556,9 @@ missing class-specific floors open rather than inventing precision.
   episode and annual caps in simulated time/count, extends a B3 episode at
   maker cost with maker-logged days when supply misses the window, and
   restores limits only
-  after the low-force test passes.
+  after the low-force test passes. Degraded operation that cannot meet the
+  OBS-4.10 minimum safe-function floor for standing or stepping is permitted
+  only in, or while transitioning directly to, a supported safe state.
 - **OBS-4.8** Thermal sensing is local by default. Each muscle bundle or
   actuator group whose local heating can damage itself, sleeves, insulation,
   skin, or nearby tissue has its own temperature sensing. Sharing one sensor
@@ -525,6 +580,69 @@ missing class-specific floors open rather than inventing precision.
   grip, stand, or apply force as though the missing or false signal were true.
   *Verify:* kill, freeze, saturate, and spoof each safety-relevant sensor
   class in turn on a test body; behaviour, limits, and reports match FC-8.
+
+- **OBS-4.10** Every degraded ceiling is paired with a minimum safe-function
+  floor. For each body class, load-bearing joint/subsystem, posture, and
+  external-load condition in which degraded operation is permitted, the
+  manufacturer publishes: (a) the degraded force/speed ceiling under OBS-4.7;
+  (b) the minimum safe-function floor — force, speed, range, and control
+  authority needed to reach a supported safe state and to hold it — in
+  physical units with posture, load, surface/support, and transition-time
+  conditions; (c) which supported safe states are available (seated, braced,
+  lowered, externally supported, summon-help, or architecture-specific
+  equivalents); and (d) whether standing, stepping, gripping, or other
+  ordinary operation remains permitted at the ceiling. Exact floor values by
+  class and posture are draft/open in §14, but their shape, units, conditions,
+  and test method are not optional. If the degraded ceiling is below the
+  floor for standing or stepping, the body must not continue standing or
+  stepping in degraded mode and must not exceed the ceiling for ordinary
+  operation; it transitions directly to a supported safe state, reports that
+  transition and why under OBS-4.2, and summons help where the wearer cannot
+  complete the transition. A brief safety-manoeuvre allowance above the
+  ceiling is permitted only if explicitly stated, bounded in force, speed,
+  duration, and repetitions, logged, and tested; if no such allowance is
+  stated, exceeding the ceiling is prohibited. Retained hardware capability
+  above the ceiling does not authorise using it. *Verify:* FC-1 and FC-6 are
+  tested at the degraded ceiling under load-bearing posture, including
+  transition to and holding of the supported safe state, reporting, and any
+  stated safety-manoeuvre bounds; a design that can neither stand/step at or
+  above its floor nor reach a supported state within its ceiling fails.
+- **OBS-4.11** Fault episodes cannot be split to reset allowances. A
+  fault-episode identity is defined by the affected part or subsystem plus
+  failure mode, with the subsystem taxonomy published in the manual.
+  Renaming, reclassifying, splitting into sub-faults, clearing and
+  re-reporting, software updates, or sequencing the same underlying fault
+  through different codes does not create a new episode or reset episode,
+  power-up, or annual allowances. Degraded caps apply per fault-episode
+  identity and per subsystem: draft annual cap 21 total degraded days per
+  rolling 12 months for each, with episode duration/power-up caps under
+  OBS-4.7. A genuinely distinct failure mode in the same subsystem starts its
+  own episode clock but still accrues against the subsystem annual cap; a
+  recurrence of the same part-plus-mode after repair is a new episode only
+  after repair, calibration, and self-test have passed and been logged, and
+  recurrences are reported as recurrences. Maker-caused extension days under
+  OBS-4.7 are logged against the maker and do not consume wearer allowances,
+  but they remain visible in episode and subsystem history. Draft cap values
+  are open in §14. *Verify:* simulate reclassification, code splitting,
+  clear-and-re-report, distinct-mode faults in one subsystem, and recurrence
+  after verified repair; allowances accrue as stated and the log preserves
+  identity and recurrence history.
+- **OBS-4.12** Simultaneous faults take the most restrictive ceiling. When
+  faults overlap, the governing force/speed ceiling for each affected
+  joint/subsystem is the most restrictive applicable degraded, thermal,
+  dead-sensor, drift, or safe-function limit; ceilings do not average and do
+  not stack into a lower-than-safe state without triggering OBS-4.10.
+  Calendar degraded time accrues once for the body while each fault-episode
+  identity and each subsystem cap accrues for the overlap; power-ups count
+  against every active episode. The report names every active fault and the
+  single combined capability limit the wearer actually has, without hiding a
+  fault behind another fault's message. If combined capability falls below
+  the OBS-4.10 floor for the current posture, the body transitions to a
+  supported safe state and summons help where needed. Repairing one fault
+  does not reset allowances for the others. *Verify:* inject overlapping
+  faults (at minimum a bundle/actuator fault with thermal derating and a
+  stale-calibration fault with sensor loss); ceilings, accounting, reporting,
+  safe-state escalation, and partial-repair behaviour match this requirement.
 
 ## 5. Diagnostics, software, and owner control
 
@@ -641,10 +759,17 @@ missing class-specific floors open rather than inventing precision.
   as a fraction of the OBS-0.8 body-only transaction price for the reference
   configuration. Basket composition changes are revisioned; a cheaper
   basket may not be created by quietly removing parts, shortening validity, or
-  moving included costs into exclusions. *Verify:* price the basket from the
+  moving included costs into exclusions. Sales material and the conformance
+  statement carry one plain buyer-facing sentence, not buried in a table or
+  footnote, stating together: the basket price, that price as a percentage of
+  the OBS-0.8 body-only transaction price, the validity period and indexation
+  method under OBS-0.11, and the exclusions. The percentage is stated plainly
+  even when it is large; softening language must not replace the number.
+  *Verify:* price the basket from the
   public catalogue at sale; composition meets the minimum, totals match,
-  validity and exclusions are explicit, and every basket part is orderable or
-  covered by OBS-6.3/OBS-6.8.
+  validity and exclusions are explicit, the plain buyer sentence states price,
+  percentage of body-only price, validity/indexation, and exclusions together,
+  and every basket part is orderable or covered by OBS-6.3/OBS-6.8.
 - **OBS-6.8** Manufacturing packages are escrowed before dependence begins,
   and escrow is audited, funded, and operable. At first sale, and at every
   hardware/firmware revision, the complete OBS-2.5 package for every
@@ -797,12 +922,21 @@ following for the exact configuration sold:
 - [ ] Provisional register under OBS-0.10: every provisional excess,
       deviation, escrow deficiency, and open-parameter claim with extent,
       evidence, cure plan, and expiry date/revision.
+- [ ] Degraded-mode safety statement under OBS-4.7 and OBS-4.10–OBS-4.12:
+      ceilings paired with minimum safe-function floors by class/posture,
+      supported safe states, any bounded safety-manoeuvre allowance or its
+      explicit prohibition, fault-episode/subsystem taxonomy and caps, and
+      simultaneous-fault accounting.
+- [ ] Reference-configuration ageing statement under OBS-0.11: conformance,
+      buyer-claim, and disclosure denominators distinguished, recomputation
+      at sale/revision, and spares-basket indexation method.
 - [ ] Bills of materials, acceptable substitutes, consumables with
       duty/load/environment/percentile life basis, inspection intervals, and
       reject criteria.
 - [ ] Spares-basket table at sale under OBS-6.7: minimum composition,
-      quantities, unit/line/basket prices, validity period, and labour,
-      shipping, tax, tooling, and consumable exclusions.
+      quantities, unit/line/basket prices, validity period and indexation,
+      labour, shipping, tax, tooling, and consumable exclusions, and the plain
+      buyer sentence stating basket price and percentage of body-only price.
 - [ ] Diagnostic dictionary: codes, plain-language meanings, likely causes,
       isolation steps, limits imposed, and repair references.
 - [ ] Firmware/software versions, update and rollback procedure, recovery
@@ -845,16 +979,24 @@ statement says why.
 
 - **Required behaviour:** detect force loss, shed or redistribute load, limit
   the affected joint, and avoid snapping tendons, joints, or neighbouring
-  bundles into the vacated load path.
+  bundles into the vacated load path. Degraded operation obeys the OBS-4.7
+  ceiling and OBS-4.10 safe-function floor together: if the ceiling is below
+  the floor for standing or stepping, transition to a supported safe state
+  rather than continuing to stand/step or exceeding the ceiling.
 - **Report:** name the bundle/actuator, estimated force or capability lost,
   retained motion, and whether the limb may be used.
 - **Repair:** replace or re-tension that bundle alone without replacing the
   whole limb or unrelated actuator group.
 - **Acceptance test:** on a bench or restrained test body, cut or release one
-  bundle under representative load. Pass if load is shed without uncontrolled
-  joint motion, the report names the bundle and force loss, and single-bundle
-  replacement plus calibration restores the stated capability.
-- **Requirements:** OBS-2.4, OBS-4.1, OBS-4.2, OBS-4.5, OBS-7.5.
+  bundle under representative load, including load-bearing posture at the
+  degraded ceiling. Pass if load is shed without uncontrolled joint motion,
+  the report names the bundle and force loss, standing/stepping continues only
+  at or above the published safe-function floor, otherwise the body reaches
+  and holds a supported safe state within the ceiling (or within an explicit
+  bounded safety-manoeuvre allowance), and single-bundle replacement plus
+  calibration restores the stated capability.
+- **Requirements:** OBS-2.4, OBS-4.1, OBS-4.2, OBS-4.5, OBS-4.7, OBS-4.10,
+  OBS-7.5.
 
 ### FC-2 — Power loss mid-stand or mid-step
 
@@ -934,19 +1076,27 @@ statement says why.
 - **Required behaviour:** detect missing, stale, or implausible calibration;
   refuse full force/speed on the affected subsystem; guide recalibration and a
   low-force self-test. Any owner-confirmed degraded mode obeys the OBS-4.7
-  ceiling, duration/power-up cap, re-warning, and logged-confirmation rules.
+  ceiling, duration/power-up cap, re-warning, and logged-confirmation rules,
+  and the OBS-4.10 safe-function floor: if the ceiling cannot support safe
+  standing/stepping, degraded operation and low-force testing occur in or
+  while transitioning directly to a supported safe state.
 - **Report:** state which part was repaired, which calibration is stale, what
   limit applies, how much degraded time/power-ups remain, and the exact next
   step. Do not report the body as fully repaired until verification passes.
 - **Repair:** owner-controlled calibration and repair-log entry in open format,
   offline and without a manufacturer account.
-- **Acceptance test:** replace a part and deliberately retain stale calibration.
-  Pass if full force is refused, degraded operation stays within the OBS-4.7
-  class cap and expires without silent or paperwork-only renewal, annual
-  degraded-day accounting is enforced, low-force calibration/self-test
-  identifies the mismatch, correct calibration restores operation, and the log
-  records confirmations, renewal evidence, and the full sequence.
-- **Requirements:** OBS-3.6, OBS-4.2, OBS-4.7, OBS-5.1, OBS-5.5, OBS-7.5.
+- **Acceptance test:** replace a part and deliberately retain stale calibration,
+  including a load-bearing-posture test at the degraded ceiling. Pass if full
+  force is refused, degraded operation stays within the OBS-4.7 class cap,
+  standing/stepping continues only at or above the OBS-4.10 floor and
+  otherwise the body reaches and holds a supported safe state, degraded mode
+  expires without silent or paperwork-only renewal, episode/subsystem annual
+  accounting is enforced without splitting resets, low-force
+  calibration/self-test identifies the mismatch, correct calibration restores
+  operation, and the log records confirmations, renewal evidence, and the full
+  sequence.
+- **Requirements:** OBS-3.6, OBS-4.2, OBS-4.7, OBS-4.10, OBS-4.11, OBS-5.1,
+  OBS-5.5, OBS-7.5.
 
 ### FC-7 — Armour or skin panel damage
 
@@ -1015,7 +1165,10 @@ behaviour from assertion.
   witnessed evidence or an independently reproducible test: published setup,
   load, instrumentation, pass criteria fixed before the test, raw result, and
   enough detail for a competent third party to repeat it. Manufacturer-only
-  summary assertion does not conform for those cases. For B3, FC-1, FC-2,
+  summary assertion does not conform for those cases. FC-1 and FC-6 evidence
+  includes the OBS-4.10 load-bearing-posture test at the degraded ceiling and
+  transition to a supported safe state where the ceiling is below the
+  standing/stepping floor. For B3, FC-1, FC-2,
   FC-5, and FC-6 require witnessed evidence by an independent witness under
   OBS-12.5; independently reproducible manufacturer testing alone is not
   enough where collapse or load-bearing failure can drop, crush, or strand a
@@ -1086,8 +1239,11 @@ Every “no” is a named failure.
 8. Does every fault tell me locally, in plain language, what failed, what is
    reduced, and what to do — including through non-visual and non-speech
    channels? (OBS-4.2)
-9. Cut/release one muscle bundle under load: does it shed load, name the
-   bundle and force lost, and allow single-bundle repair? (FC-1)
+9. Cut/release one muscle bundle under load, including load-bearing posture at
+   the degraded ceiling: does it shed load, name the bundle and force lost,
+   stand/step only at or above the safe-function floor or reach a supported
+   safe state within the ceiling, and allow single-bundle repair?
+   (FC-1, OBS-4.10)
 10. Remove power mid-stand/step: is collapse controlled, do manual releases
     work unpowered, and is explicit re-enable required? (FC-2)
 11. Introduce drift/stretch: is it detected within three qualifying reference
@@ -1102,10 +1258,12 @@ Every “no” is a named failure.
     (FC-5, OBS-4.8)
 14. Fit a part with stale calibration: is full force refused, is degraded mode
     capped against anchored ratings in force/speed, days, power-ups, and total
-    degraded days per fault per year, with re-warning and logged confirmations,
-    B3 maker-cost extension logged against the maker when supply misses the
-    window, and does it expire without silent or paperwork-only renewal until repair,
-    calibration, and low-force self-test pass? (FC-6, OBS-4.7, OBS-0.5–OBS-0.7)
+    degraded days per fault-episode identity and subsystem per year, with
+    re-warning and logged confirmations, B3 maker-cost extension logged against
+    the maker when supply misses the window, safe-function floor respected in
+    load-bearing posture, and does it expire without silent, paperwork-only, or
+    episode-splitting renewal until repair, calibration, and low-force
+    self-test pass? (FC-6, OBS-4.7, OBS-4.10, OBS-4.11, OBS-0.5–OBS-0.7)
 15. Can I read diagnostics, drift, thermal, calibration, and repair logs
     offline with no account? (OBS-5.1, OBS-3.6)
 16. Does core function survive a month offline, the manufacturer disappearing,
@@ -1115,8 +1273,10 @@ Every “no” is a named failure.
 18. Are parts orderable at published prices for at least ten years from last
     sale (or genuinely substituted by complete openness), consumable lives
     stated with duty/load/environment/percentile, substitutes named, the
-    minimum spares basket priced in a table at sale with validity,
-    exclusions, overlaps counted once, and basket fraction of body-only price,
+    minimum spares basket priced in a table at sale with validity and
+    indexation, exclusions, overlaps counted once, basket fraction of body-only
+    price, and a plain buyer sentence stating that percentage without
+    softening,
     and escrow named, funded, audited at deposit/revision/at least every two
     years with a short cure period, pooled only if segregated, court-free on
     release, with licence/non-assert terms in force? (OBS-6.1–OBS-6.8)
@@ -1131,8 +1291,10 @@ Every “no” is a named failure.
     conditions, with rated continuous force and rated speed anchored to
     steady-state tests meeting the OBS-0.9 floor shape, fractions computed
     from unpadded OBS-0.8 denominators for a named reference configuration,
-    and every provisional item in a register with an expiry after which the
-    claim drops to non-conforming? (OBS-0.1–OBS-0.10)
+    every provisional item in a register with an expiry after which the
+    claim drops to non-conforming, and ageing denominators recomputed at sale
+    and revision with basket indexation and maker increases disclosed?
+    (OBS-0.1–OBS-0.11)
 22. Kill, freeze, saturate, or spoof a safety-relevant sensor, including false
     contact: does the body distrust the estimate, limit dependent motion/force,
     and report it? (FC-8, OBS-4.9)
@@ -1140,6 +1302,11 @@ Every “no” is a named failure.
     reproducible evidence — witnessed for B3 — with witness independence
     disclosed, raw data retained for the support period, every unit
     self-tested, and fault injection sampled per production batch? (§12)
+24. Overlap two faults and try renaming or splitting one of them: does the
+    most restrictive ceiling govern, do episode and subsystem allowances keep
+    accruing without reset, is the combined limit reported with every fault
+    named, and does the body reach a supported safe state if combined
+    capability falls below the safe-function floor? (OBS-4.10–OBS-4.12)
 
 ## 14. Open parameters and questions
 
@@ -1170,6 +1337,22 @@ say so:
   equivalence for a personally fitted body, and cost allocation where the
   wearer delayed ordering remain open; maker-caused days must not be charged
   to the wearer.
+- **Minimum safe-function floors (OBS-4.10).** Floor values by body class,
+  joint/subsystem, posture, external load, and support condition; supported
+  safe-state definitions; transition-time limits; and whether any bounded
+  safety-manoeuvre allowance above a degraded ceiling should exist at all, and
+  if so its force/speed/duration/repetition bounds, need hazard analysis and
+  bench data. The pairing of ceiling with floor and the supported-safe-state
+  rule are no longer optional.
+- **Fault-episode and simultaneous-fault accounting (OBS-4.11, OBS-4.12).**
+  Subsystem taxonomy granularity, per-subsystem cap values, recurrence
+  windows, and combined-fault test matrices remain open; anti-splitting
+  identity and most-restrictive-ceiling accounting are required now.
+- **Reference-configuration ageing (OBS-0.11).** Index choice, adjustment
+  cadence, disclosure format, and treatment of leases/subscriptions/trade-ins
+  over a ten-year support period remain open; recomputation at sale/revision,
+  basket indexation, and disclosure of maker increases beyond index are
+  required now.
 - **Parts/support period and openness substitution (OBS-6.1, OBS-6.8).** Ten
   years from last sale is the draft floor. Audit cadence is now deposit,
   revision, and at least every two years with a draft 30-day cure; what
@@ -1200,16 +1383,17 @@ say so:
   sample sizes, witness accreditation, and raw-data formats remain open;
   witness exclusions/disclosure and support-period raw-data retention are now
   required, but their administration needs practice.
-- **Spares-basket composition (OBS-6.7).** The minimum basket is now defined;
-  body-class additions, price-validity floor and indexation over a ten-year
-  support period, and labour/shipping exclusion conventions still need common
-  definitions so basket prices compare like with like.
+- **Spares-basket composition (OBS-6.7, OBS-0.11).** The minimum basket and
+  plain buyer sentence are now defined; body-class additions, price-validity
+  floor, index selection, and labour/shipping exclusion conventions still need
+  common definitions so basket prices compare like with like.
 - **Reference-body collisions.** The paper
   [reference-body walkthrough](reference-body-service-walkthrough.md) records
   collisions found by exercising FC-1–FC-8 on invented numbers, including
   thermal load-shifting after bundle rupture, distrusted contacts and drift
-  detection, and B3 degraded windows against parts lead time. Collisions
-  marked needs-judgement there remain open here.
+  detection, B3 degraded windows against parts lead time, and degraded
+  ceilings below the minimum safe-function floor for standing/stepping.
+  Collisions marked needs-judgement there remain open here.
 
 ## Sources and grounding
 
