@@ -2062,3 +2062,16 @@ below feeds that destination:
   added to the collision table (thirteen collisions), with C4, C7,
   and C10 resolutions updated. README and backlog updated to v0.5.
   Doc-only change; no code changed and no code tests were run.
+  Push verified: remote main
+  575cfcc5d32ec0eede1b82e260ad3761c7728ae9, tree
+  fdb4c62abb45099124562a0fb2438b3ef9f89a29, message/date match
+  local commit 964f9f51; files confirmed on main at
+  `docs/open-body-service-standard.md` (98,254 bytes) and
+  `docs/reference-body-service-walkthrough.md` (29,176 bytes),
+  blob SHAs matching the local commit. Checks: revised standard
+  and walkthrough sections read back, Markdown links in changed
+  files resolved, `git diff --check` passed, added lines scanned
+  for private names and placeholder text, walkthrough arithmetic
+  checked (degraded ceiling against safe-function floors, basket
+  percentage and indexation), disk 76 GB free, and the untracked
+  pre-existing draft in docs/ left untouched and uncommitted.
