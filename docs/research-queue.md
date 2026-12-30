@@ -245,12 +245,14 @@ below feeds that destination:
       → `docs/cybersecurity-protection-against-corruption.md`
       (2026-12-26).
 - [x] Open-body service standard: owner/independent repair as
-      numbered, testable requirements — access, interfaces,
-      manufacturing packages, manuals, legible fail-soft faults,
-      offline diagnostics/recovery, parts/wear, hazard controls,
-      service classes, documentation package, and seven normative
-      failure cases with acceptance tests.
-      → `docs/open-body-service-standard.md` (2026-12-30).
+      numbered, testable requirements — anti-circularity floors,
+      access, interfaces, manufacturing packages, manuals, legible
+      fail-soft faults, capped degraded mode, offline
+      diagnostics/recovery, parts escrow/licence/wear, hazard
+      controls, anti-gerrymandered service classes, documentation
+      package, conformance evidence, and eight normative failure
+      cases with acceptance tests.
+      → `docs/open-body-service-standard.md` (2026-12-30, v0.2).
 
 ## Log
 
@@ -1866,3 +1868,40 @@ below feeds that destination:
   b05d932eb5695a9d7e081678428b01ec3c9858bb, message/date match
   local commit 5516d77; file confirmed on main at
   `docs/open-body-service-standard.md` (39,639 bytes).
+
+- **2026-12-30 (Wed, service standard v0.2)** — Revised
+  `docs/open-body-service-standard.md` from draft v0.1 to v0.2 after
+  review against the seven normative failure cases. The review found
+  the cases faithful but identified circular pass criteria as the
+  main weakness: a manufacturer could publish lax limits and pass
+  only itself. V0.2 adds §0 anti-circularity floors by body class
+  (B1 partial, B2 human-scale mobile, B3 large/load-bearing) with
+  units and test conditions; caps degraded mode under OBS-4.7
+  (≤50% rated continuous force/speed, ≤7 days and ≤10 power-ups,
+  re-warning at each power-up, logged confirmations, no silent
+  renewal); anti-gerrymanders S3 hazard-controlled unit swaps with
+  hazard-justified boundaries and published mass/price fractions
+  against a 10% presumptive ceiling; makes per-bundle/group thermal
+  sensing the default with a coupling-argument exception and
+  dead-sensor unknown-and-derated behaviour; gives parts/licence
+  terms teeth (ten-year parts/support floor from last sale,
+  manufacturing-package escrow released on discontinuation,
+  insolvency, support expiry, supply failure, or abandonment,
+  irrevocable royalty-free repair manufacture, patent non-assert,
+  third-party spares allowed, openness substitution only where it
+  genuinely removes dependence); shapes drift requirements
+  (physical units, derating curve not cliff, detection within three
+  qualifying reference contacts, lifetime history); requires
+  consumable life to state duty profile, load, environment,
+  counting method, end-of-life criterion, and percentile; and adds
+  §12 conformance evidence (witnessed or independently reproducible
+  evidence for FC-1/FC-2/FC-5/FC-6, every-unit self-test/fault-path
+  checks, per-batch fault-injection sampling). Smaller fixes:
+  access-panel cycle life tied to expected service frequency;
+  certificate/licence/subscription expiry cannot defeat offline
+  operation or repair; fault legibility includes non-visual and
+  non-speech channels; FC-8 added for total sensor loss or false
+  contact; spares-basket price published at sale. README summary
+  and backlog item updated to v0.2/eight cases. Doc-only change; no
+  code changed and no code tests were run. Push status: see
+  verification entry below.

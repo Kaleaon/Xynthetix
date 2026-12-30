@@ -209,19 +209,27 @@ Everything in this repository is open source and stays open source.
   licences read from their own files, activity status, what transfers
   to Xynthetix, and the closed platforms labelled as closed
 - [Open-body service standard](docs/open-body-service-standard.md) —
-  draft v0.1 for owner-repairable synthetic bodies as numbered,
-  testable requirements: removable panels, skin, and armour with
-  named standard fasteners; published interfaces and manufacturing
-  packages; real repair manuals with no parts-pairing locks;
-  fail-soft behaviour with plain-language fault reports, logged
-  drift, and seven normative failure cases (bundle rupture, power
-  loss, drift/stretch, connector/cable/fastener failure, thermal
-  runaway, stale calibration, armour damage); offline diagnostics
-  and owner-held recovery keys; stated parts availability, wear
-  inspection, and substitutes; S1–S3 service classes with depot-only
-  service rejected; and lockout/tagout safety without
-  technician-only trapdoors, plus a documentation-package and
-  conformance checklist and unsettled parameters marked open
+  draft v0.2 for owner-repairable synthetic bodies as numbered,
+  testable requirements with anti-circularity floors by body class:
+  removable panels, skin, and armour with named standard fasteners
+  and service-frequency cycle life; published interfaces and
+  manufacturing packages; real repair manuals with no parts-pairing
+  locks; fail-soft behaviour with plain-language, non-visual, and
+  non-speech fault reports, physical-unit drift logging with a
+  derating curve, capped degraded mode, and eight normative failure
+  cases (bundle rupture, power loss, drift/stretch,
+  connector/cable/fastener failure, thermal runaway and dead thermal
+  sensors, stale calibration, armour damage, total sensor loss or
+  false contact); offline diagnostics that expiry cannot defeat and
+  owner-held recovery keys; ten-year parts/support floor with escrow,
+  royalty-free repair manufacture, patent non-assert, third-party
+  spares, spares-basket pricing, consumable-life basis, wear
+  inspection, and substitutes; S1–S3 service classes with S3
+  anti-gerrymandering mass/price fractions and depot-only service
+  rejected; lockout/tagout safety without technician-only trapdoors;
+  witnessed/reproducible conformance evidence for the highest-risk
+  failure cases; and a documentation-package and conformance
+  checklist with unsettled parameters marked open
 - [Safety standards landscape for personal robots](docs/safety-standards-personal-robots.md) —
   ISO 13482 (2014 and the edition 2 now under publication), the ISO 10218
   family's contact-force numbers, test methods, UL 3300, and the EU
