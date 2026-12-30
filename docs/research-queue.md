@@ -1855,7 +1855,14 @@ below feeds that destination:
   sources on first home-humanoid deliveries and listed pricing;
   the requirements themselves are normative project requirements,
   and unsettled parameters remain marked open. README linked and
-  backlog item checked. Doc-only change; verification checks and
-  push status are recorded in the verification commit below.
-  Disk: 77 GB free, above the 55 GB floor; the untracked
-  pre-existing draft in docs/ was left untouched and uncommitted.
+  backlog item checked. Doc-only change; no code changed and no
+  code tests were run. Checks: finished document read back,
+  Markdown links in the changed files resolved, `git diff --check`
+  passed, and the standard was scanned for private names and
+  placeholder text. Disk: 77 GB free, above the 55 GB floor; the
+  untracked pre-existing draft in docs/ was left untouched and
+  uncommitted. Push verified: remote main
+  fe142915fb5a1bff479ab048ec4c8e0fb7a1312b, tree
+  b05d932eb5695a9d7e081678428b01ec3c9858bb, message/date match
+  local commit 5516d77; file confirmed on main at
+  `docs/open-body-service-standard.md` (39,639 bytes).
