@@ -244,6 +244,13 @@ below feeds that destination:
       robot exploit record, SRSL assignment, design rules.
       → `docs/cybersecurity-protection-against-corruption.md`
       (2026-12-26).
+- [x] Open-body service standard: owner/independent repair as
+      numbered, testable requirements — access, interfaces,
+      manufacturing packages, manuals, legible fail-soft faults,
+      offline diagnostics/recovery, parts/wear, hazard controls,
+      service classes, documentation package, and seven normative
+      failure cases with acceptance tests.
+      → `docs/open-body-service-standard.md` (2026-12-30).
 
 ## Log
 
@@ -1821,3 +1828,34 @@ below feeds that destination:
   a2b6a8e76f9fde6f813bf87baa1e44472954ccf7, message/date match
   local commit 541f3be; file confirmed on main via contents API
   (docs/braid-termination-end-finishing.md, 18,851 bytes).
+
+- **2026-12-30 (Wed, service standard)** — Added and then revised
+  `docs/open-body-service-standard.md` as draft v0.1: owner- and
+  independent-repairer serviceability for synthetic bodies, stated
+  as numbered requirements with verification methods. Coverage:
+  removable panels/skin/armour and access paths; named standard
+  fasteners, torque/preload, threadlocker/adhesive rules, and
+  stripped-fastener extraction; published interfaces, modular
+  boundaries, manufacturing packages, BOMs, materials, tolerances,
+  substitutes, and fabrication files; repair manuals with routing,
+  pinouts, calibration, and reassembly checks; plain-language fault
+  legibility at the time of failure, fail-soft load shedding,
+  drift/uncertainty logging, and controlled power-loss behaviour;
+  offline diagnostics, firmware rollback/recovery, and owner-held
+  keys; parts availability, consumables, inspection intervals, and
+  reject criteria; battery/high-voltage/pressure/thermal/stored-
+  energy controls without technician-only trapdoors; S1–S3 service
+  classes with depot-only S4 rejected for serviceable parts; a
+  documentation-package checklist; and a failure-case template with
+  seven normative cases and acceptance tests — muscle-bundle
+  rupture under load, power loss mid-stand/step, sensor drift or
+  tendon stretch, connector/cable/fastener failure, actuator
+  thermal runaway, stale post-repair calibration, and armour/skin
+  damage. External factual context is limited to three opened
+  sources on first home-humanoid deliveries and listed pricing;
+  the requirements themselves are normative project requirements,
+  and unsettled parameters remain marked open. README linked and
+  backlog item checked. Doc-only change; verification checks and
+  push status are recorded in the verification commit below.
+  Disk: 77 GB free, above the 55 GB floor; the untracked
+  pre-existing draft in docs/ was left untouched and uncommitted.

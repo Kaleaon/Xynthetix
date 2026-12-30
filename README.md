@@ -209,16 +209,19 @@ Everything in this repository is open source and stays open source.
   licences read from their own files, activity status, what transfers
   to Xynthetix, and the closed platforms labelled as closed
 - [Open-body service standard](docs/open-body-service-standard.md) —
-  owner-repairable synthetic bodies as numbered, testable
-  requirements (OBS-1–OBS-7): owner-removable panels and skins with
-  named standard fasteners, published part interfaces, real repair
-  manuals with no parts-pairing locks, fail-soft behaviour with
-  plain-language fault reports and logged drift, offline diagnostics
-  with no cloud account, stated parts availability and honest
-  consumables, and lockout/tagout safety without technician-only
-  trapdoors; written 2026-12-30 against the sealed-skin/warranty
-  model of the first shipped home humanoids, with a buyer-runnable
-  conformance checklist and its unsettled parameters marked open
+  draft v0.1 for owner-repairable synthetic bodies as numbered,
+  testable requirements: removable panels, skin, and armour with
+  named standard fasteners; published interfaces and manufacturing
+  packages; real repair manuals with no parts-pairing locks;
+  fail-soft behaviour with plain-language fault reports, logged
+  drift, and seven normative failure cases (bundle rupture, power
+  loss, drift/stretch, connector/cable/fastener failure, thermal
+  runaway, stale calibration, armour damage); offline diagnostics
+  and owner-held recovery keys; stated parts availability, wear
+  inspection, and substitutes; S1–S3 service classes with depot-only
+  service rejected; and lockout/tagout safety without
+  technician-only trapdoors, plus a documentation-package and
+  conformance checklist and unsettled parameters marked open
 - [Safety standards landscape for personal robots](docs/safety-standards-personal-robots.md) —
   ISO 13482 (2014 and the edition 2 now under publication), the ISO 10218
   family's contact-force numbers, test methods, UL 3300, and the EU
