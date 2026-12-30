@@ -269,6 +269,12 @@ Everything in this repository is open source and stays open source.
   braid, the efficiency and geometry-locking costs, why axial yarns
   are vetoed in a contracting McKibben sleeve, machine implications,
   and the spec fields v1 should carry
+- [Braid termination and end finishing](docs/braid-termination-end-finishing.md) —
+  finishing vs termination kept apart: whipping/seizing/lock-stitching and
+  heat-shrink carry no load, splices retain ~90% where knots retain
+  30–50%, clamp pressure and potted-socket shear worked at the 4,348 N
+  knee reference, UHMWPE's poor resin bond, capstan wraps for adjustable
+  ends, five bench pull-out tests, and the `.braid` v1 termination fields
 - arXiv sweep, November 2026 — recent-literature updates tied back to
   the docs above: [materials](docs/arxiv-materials-update-2026-11.md),
   [actuators](docs/arxiv-actuators-update-2026-11.md),

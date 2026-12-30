@@ -152,9 +152,10 @@ below feeds that destination:
       V1–V10 validator, CLI, golden example schedule.
       → `braid/schedule.py`, `machines/diy-8gear-ring.json`,
       `examples/round-yarn-tube-sleeve.schedule.json` (2026-12-23).
-- [ ] Braid termination & end finishing: how sleeve/tendon ends are
+- [x] Braid termination & end finishing: how sleeve/tendon ends are
       cut, whipped, spliced, or potted without unravelling — measured
       pull-out data and what the `.braid` spec should carry.
+      → `docs/braid-termination-end-finishing.md` (2026-12-30).
 
 ### Skin, power & thermal
 - [x] Skin systems survey: silicone casting, 3D-printed elastomers,
@@ -1780,3 +1781,40 @@ below feeds that destination:
   1ea86115ec75c548010c12dcee587de2977b93e6, message/date match
   local commit a944fab; file confirmed on main via contents API
   (docs/head-and-face.md, 71,001 bytes).
+
+- **2026-12-30 (Wed)** — Added
+  `docs/braid-termination-end-finishing.md`: the braid-termination
+  backlog item, closing the braiding backlog. Finishing (whipping,
+  seizing, lock-stitching, heat-seal, tape, heat-shrink — no axial
+  load) kept apart from termination (splice, clamp/crimp/swage over a
+  plug, potted socket, capstan wrap — measured by efficiency).
+  Tendons: splice first (Samson Class II 90–100%, Marlow ~90%),
+  knots derate to ~50% PET/nylon, ~40% HMPE/LCP, ~30% aramid; bury
+  length at 21× diameter per fid can exceed a finger tendon's whole
+  run, and lock stitching is mandatory against slack creep. Sleeves:
+  Festo crimps a reinforced sheath with integrated adapters and
+  defines nominal length between connections; hose clamps cut
+  bladders at the sealing edge (RoboSoft 2024 self-sealing end-cap
+  held 620 kPa over 8 h leak-free — a seal result, not pull-out);
+  swaging distributes clamp pressure for fatigue life. Worked at the
+  4,348 N knee reference: a 40 mm sleeve clamped over 25 mm needs
+  13.8 MPa mean radial pressure at μ=0.1 (4.6 MPa at μ=0.3), falling
+  to 3.5/1.2 MPa at 100 mm — lengthen before tightening, react
+  against a rigid plug. Potting: wire-rope resin sockets rate 100%
+  efficiency, but that figure does not transfer to UHMWPE, whose
+  inert surface bonds poorly to epoxy (plasma raised interfacial
+  shear 143–181% in 2025 microbond tests); required mean shear is
+  modest (0.35–1.38 MPa for a 40 mm sleeve at 25–100 mm) if resin
+  reaches every yarn, so fanning/cleaning procedure decides. Capstan
+  wrap as the adjustable termination: ~2 turns at μ=0.3, ~6 at
+  μ=0.1, ~12 at μ=0.05 to hold 4,348 N on a 100 N tail clamp. Five
+  bench tests specified (clamp pull-out, potted pull-out, home
+  splice efficiency, finish flex durability, clamp-edge bladder
+  damage) and `.braid` v1 termination fields proposed (type, finish,
+  termination vs active length, efficiency with basis, proof load).
+  16 sources cited; manufacturer pages and the RoboSoft paper opened
+  and read, rest search-extract/abstract. No code changed; tests run
+  anyway: `python3 -m unittest discover -s tests` — 162 tests, OK.
+  README linked. Disk: 77 GB free, above the 55 GB floor; text-only
+  run; the untracked pre-existing draft in docs/ was left untouched
+  and uncommitted. Push status: see verification commit below.
