@@ -209,10 +209,14 @@ Everything in this repository is open source and stays open source.
   licences read from their own files, activity status, what transfers
   to Xynthetix, and the closed platforms labelled as closed
 - [Open-body service standard](docs/open-body-service-standard.md) —
-  draft v0.3 for owner-repairable synthetic bodies as numbered,
-  testable requirements with anti-circularity floors by body class and
+  draft v0.4 for owner-repairable synthetic bodies as numbered,
+  testable requirements with anti-circularity floors by body class,
   anchored rated continuous force/speed that percentage ceilings must
-  use as denominators:
+  use as denominators, unpadded price/mass denominators for a named
+  reference configuration, a steady-state test floor shape, expiring
+  provisional status, B3 maker-supply duty paired with the short
+  degraded window, and escrow audit at deposit/revision/at least
+  every two years:
   removable panels, skin, and armour with named standard fasteners
   and service-frequency cycle life; published interfaces and
   manufacturing packages; real repair manuals with no parts-pairing
@@ -236,6 +240,12 @@ Everything in this repository is open source and stays open source.
   independence and support-period raw-data retention; and a
   documentation-package and conformance checklist with unsettled
   parameters marked open
+- [Reference-body service walkthrough](docs/reference-body-service-walkthrough.md) —
+  paper exercise for the service standard: one invented B3 reference
+  body with labelled invented numbers, FC-1–FC-8 walked case by case,
+  spares-basket and aggregate S3 arithmetic checked, and a
+  twelve-item requirement-collision table feeding fixes back into
+  v0.4; not hardware or compliance evidence
 - [Safety standards landscape for personal robots](docs/safety-standards-personal-robots.md) —
   ISO 13482 (2014 and the edition 2 now under publication), the ISO 10218
   family's contact-force numbers, test methods, UL 3300, and the EU

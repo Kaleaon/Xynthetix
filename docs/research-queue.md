@@ -253,7 +253,9 @@ below feeds that destination:
       anti-gerrymandered service classes, documentation package,
       conformance evidence, and eight normative failure cases with
       acceptance tests.
-      → `docs/open-body-service-standard.md` (2026-12-30, v0.3).
+      → `docs/open-body-service-standard.md` (2026-12-30, v0.4),
+      with paper reference-body walkthrough
+      `docs/reference-body-service-walkthrough.md`.
 
 ## Log
 
@@ -1960,3 +1962,45 @@ below feeds that destination:
   private names and placeholder text, disk 77 GB free, and the
   untracked pre-existing draft in docs/ left untouched and
   uncommitted.
+
+- **2026-12-30 (Wed, service standard v0.4 + reference body)** —
+  Revised `docs/open-body-service-standard.md` from draft v0.3 to
+  v0.4 after review diffing v0.3 and identifying remaining
+  denominator gaming, and added
+  `docs/reference-body-service-walkthrough.md`, a paper exercise
+  with invented, labelled numbers instead of another prose-only
+  pass. V0.4 defines fraction denominators (OBS-0.8): body-only
+  transaction price unbundled from services/accessories/
+  subscriptions, functional mass excluding packaging and
+  non-functional padding while counting declared stability
+  ballast, all fractions against a named versioned reference
+  configuration with the lower denominator governing buyer
+  claims. Steady state gains a floor shape (OBS-0.9): draft
+  60-minute hold after equilibrium, hottest point changing
+  ≤1 °C over the final 30 minutes, delivered force/speed within
+  ±2%, ambient measured at the body, and supply state
+  representing sold operation. Provisional status expires
+  (OBS-0.10): every provisional excess/deviation/escrow
+  deficiency is registered with extent, evidence, cure plan,
+  and expiry at the earlier of a date or named revision, after
+  which claims drop to non-conforming. The B3 degraded cap is
+  paired with a maker parts duty (OBS-4.7): supply failure
+  inside the window extends the cap day-for-day at maker cost,
+  logged against the maker and not charged to the wearer's
+  annual allowance, safety ceiling unchanged. Escrow audit
+  cadence is deposit, each revision, and at least every two
+  years, draft 30-day cure then provisional expiry, pooled
+  escrow only with per-model segregation (OBS-6.8). The
+  walkthrough defines invented B3 reference body RB-1/R1
+  (112.0 kg functional mass, $48,000 body-only price, aggregate
+  S3 21.0% by mass and exactly 25.0% by price, spares basket
+  $10,525 = 21.9% of body-only price), walks FC-1–FC-8 with
+  behaviour/report/repair/calibration/degraded accounting/
+  evidence/verdict, and records twelve requirement collisions;
+  clear fixes (basket double-counting, denominator padding,
+  ballast, supply-state testing, distrusted drift references,
+  provisional-revision delay) were fed back into v0.4, while
+  combined FC-1→FC-5 thermal sequencing, B3 extension limits,
+  basket validity/indexation, and witness/batch administration
+  remain open. README and backlog updated to v0.4. Doc-only
+  change; no code changed and no code tests were run.
