@@ -255,7 +255,7 @@ below feeds that destination:
       anti-gerrymandered service classes, documentation package,
       conformance evidence, and eight normative failure cases with
       acceptance tests.
-      → `docs/open-body-service-standard.md` (2026-12-30, v0.6),
+      → `docs/open-body-service-standard.md` (2026-12-30, v0.7),
       with paper reference-body walkthrough
       `docs/reference-body-service-walkthrough.md` and knee-bundle
       bench protocol `docs/knee-bundle-bench-protocol.md`.
@@ -2143,3 +2143,45 @@ below feeds that destination:
   private names and placeholder text, worked-example arithmetic
   checked programmatically, disk 76 GB free, and the untracked
   pre-existing draft in docs/ left untouched and uncommitted.
+
+- **2026-12-30 (Wed, service standard v0.7 + bench protocol
+  amendments)** — Revised `docs/open-body-service-standard.md` from
+  draft v0.6 to v0.7, revised `docs/knee-bundle-bench-protocol.md` to
+  protocol v0.7 implementing standard v0.7, and updated
+  `docs/reference-body-service-walkthrough.md` after review judged the
+  three description-substitutes closed in shape, the protocol able to
+  produce real numbers, and five protocol gaps remaining before
+  hardware. V0.7 closes them: OBS-12.7 sets bench sample floors by
+  claim type (draft five production-representative units for
+  rating/floor claims, three for curve/shape claims, spanning lots
+  where production exists, serial/lot recorded, selection and
+  exclusions fixed before testing, worst unit governing) with n=1
+  supporting provisional claims only, never full conformance for a
+  population claim; the protocol adds a dynamic gait duty-cycle
+  profile beside the static hold (torque/speed/angle versus time,
+  cadence, stance/swing, rest, load, surface, ambient, supply),
+  tied to OBS-6.2 consumable duty, with gait heating/drift reported
+  against anchored ratings; OBS-12.9 requires a mandatory
+  pre-registered trend-fit method with minimum samples/interval,
+  instrument accuracy/resolution/repeatability distinguished,
+  uncertainty propagated through the fit, dropout/outlier rules
+  fixed before testing, and draft combined uncertainty at most one
+  third of the tolerance judged or the trend claim is provisional;
+  OBS-12.10 plus protocol step 4.11 add an ageing/cycle leg
+  (thermal cycles, mechanical/gait cycles, calendar ageing where
+  feasible, consumable wear state, pre/post thermal and drift
+  measurements) with claims scoped to the age/cycle state tested
+  and aged-hardware claims provisional without it; OBS-12.8
+  requires timestamped pre-registration of criteria, sample
+  selection, exclusions, fit methods, and pass/provisional/fail
+  rules before first data, with cryptographic hash and escrow or
+  equivalent tamper-evident deposit, amendments versioned and
+  justified with dual-criteria reporting where verdicts could
+  change. Worked example gains invented labelled sample-basis,
+  gait RMS, trend-fit uncertainty, and ageing arithmetic; no
+  measured data fabricated. Conformance checklist item 23 expanded;
+  §14 gains sample-floor, pre-registration, trend-fit, gait-profile,
+  and ageing-leg open parameters. README and backlog updated to
+  v0.7. Doc-only change; no code changed and no code tests were run.
+  Next step is hardware: first real knee numbers under the amended
+  protocol.

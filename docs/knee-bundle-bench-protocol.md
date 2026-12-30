@@ -2,11 +2,11 @@
 
 **Date:** 2026-12-30
 
-**Status:** draft bench protocol for design and review. This document
-defines how thermal and drift numbers for one knee actuator /
-muscle-bundle subsystem are to be measured, recorded, and calculated
-against the [open-body service standard](open-body-service-standard.md)
-draft v0.6. It contains **no measured bench data**. The worked example
+**Status:** draft bench protocol v0.7 for design and review, implementing
+the [open-body service standard](open-body-service-standard.md) draft v0.7.
+This document defines how thermal, gait duty-cycle, ageing/cycle, and drift
+numbers for one knee actuator / muscle-bundle subsystem are to be measured,
+recorded, and calculated against that standard. It contains **no measured bench data**. The worked example
 in §9 uses invented numbers only, labelled invented wherever they
 appear, to show the arithmetic end to end. Invented example numbers are
 not measurements, not hardware validation, and not compliance evidence.
@@ -44,10 +44,14 @@ tests run in the sold state or the difference is measured and stated.
   references, detection bound, uncertainty reporting, derating with
   uncertainty, owner recalibration without a proprietary jig,
   distrusted-contact handling, lifetime-history logging.
+- Dynamic gait duty cycle at the knee: torque/speed/angle versus time,
+  heating and drift under gait, tied to the OBS-6.2 consumable duty
+  profile; and an ageing/cycle leg with pre/post thermal and drift
+  measurements, so claims state the age/cycle state they cover.
 
-**Out of scope:** whole-body collapse, gait, skin/armour durability,
-battery ageing, and clinical pressure limits. Those need their own
-protocols; this one feeds them knee numbers.
+**Out of scope:** whole-body collapse and gait safety, skin/armour
+durability, battery ageing, and clinical pressure limits. Those need
+their own protocols; this one feeds them knee numbers.
 
 | Standard requirement | What this protocol measures |
 |---|---|
@@ -64,7 +68,12 @@ protocols; this one feeds them knee numbers.
 | FC-3 drift/stretch | Known offsets and length changes introduced and detected |
 | FC-5 thermal runaway | Local heating detection, derating before damage threshold, sensor loss |
 | FC-6 stale calibration | Refusal of full force, degraded ceiling, recalibration and low-force self-test |
+| OBS-6.2 consumable duty | Gait duty-cycle profile the knee consumable lives are stated against |
 | §12 conformance evidence | Raw data, criteria fixed before testing, worst-unit reporting, retention |
+| OBS-12.7 sample basis | Units per claim type, production-representative selection, n=1 provisional only |
+| OBS-12.8 pre-registration | Timestamped hash/deposit of criteria before first data; amendment rules |
+| OBS-12.9 trend evidence | Mandatory fit method, minimum samples, instrument uncertainty versus tolerance |
+| OBS-12.10 ageing state | Cycle/age state of tested hardware; aged claims need the ageing leg |
 
 Related project notes, referenced rather than duplicated:
 [tendon drive](tendon-drive.md),
@@ -99,6 +108,39 @@ Record before any test run, in the data sheet (§7):
 - Sample basis: how many units, how selected, and which unit is
   expected hottest / most loaded / hardest to cool. Averages do not
   hide the worst unit (OBS-0.4); the worst unit is reported by name.
+- Age/cycle state of each unit: thermal cycles, mechanical cycles,
+  calendar age, consumable wear state, and prior test history.
+
+**Sample floor and selection (OBS-12.7).** Claim type decides the floor,
+fixed before testing. Draft floors for this protocol: anchored rating and
+safe-function floor input claims, at least five production-representative
+units; derating-curve, drift-bound, and other curve/shape claims, at least
+three units; fault-injection behaviour claims, at least three units or the
+OBS-12.3 batch sample, whichever is larger. Where production exists,
+samples span more than one lot or date code; serial, lot, and date code of
+every unit are recorded. Selection is production-representative — random
+or stated worst-case selection from production stock, never hand-picked
+golden units presented as population evidence; a prototype-only sample is
+labelled prototype evidence. Exclusion rules are fixed in the
+pre-registration; excluded units, aborted runs, and failures remain in the
+record with reasons and count against the claim where the pre-registration
+says they do. A single unit (n=1) supports provisional claims only,
+explicitly labelled with sample basis and expiry; it never supports full
+conformance for a population claim. Exact floors by claim type are draft
+values, open in §14 of the standard; the n=1 provisional consequence is
+not optional.
+
+**Pre-registration (OBS-12.8).** Before first data, deposit in
+tamper-evident form — timestamped, with a cryptographic hash of the
+registered text and an escrow or equivalent deposit a reviewer can check
+the hash against — the declared ratings, criteria, sample selection and
+exclusions, sequences, fit methods, dropout/outlier rules, and
+pass/provisional/fail rules for the run. Record the hash, deposit
+reference, and timestamp in every data sheet. Amendments after first data
+are versioned, timestamped, and justified; where an amendment could affect
+a verdict, report results under both old and new criteria. Criteria first
+written after seeing the data they judge are exploratory notes, not
+conformance criteria, and claims resting on them are provisional at best.
 
 Changing a declared rating, limit, or pass criterion after a failed run
 creates a new revision and requires retest; the failed run remains in
@@ -115,7 +157,7 @@ calibration dates in the data sheet.
 | Joint torque | Calibrated torque transducer or load cell + moment arm, accuracy ≤0.5% of reading, resolution ≤0.1% of rated torque | Independent of the subsystem's own force estimate |
 | Joint angle | Independent encoder or inclinometer, accuracy ≤0.1° | Reference for drift checks |
 | Tendon length / displacement | Linear encoder, draw-wire, or measured marks, resolution ≤0.1 mm | For stretch/creep |
-| Bundle temperature | Calibrated thermocouple/RTD per bundle under test, accuracy ≤±0.5 °C, plus the subsystem's own sensors logged raw | Bench sensors judge the product sensors |
+| Bundle temperature | Calibrated thermocouple/RTD per bundle under test, accuracy ≤±0.5 °C, repeatability stated separately, plus the subsystem's own sensors logged raw | Bench sensors judge the product sensors; trend claims use repeatability/noise, absolute claims use accuracy |
 | Ambient temperature | Calibrated sensor at the bundle, accuracy ≤±0.5 °C, shielded from radiant heating | Ambient at the body, not room thermostat (OBS-0.9) |
 | Supply voltage/current | Accuracy ≤0.5% of reading, logged | Battery state of charge recorded where applicable |
 | Time | Common timestamp base across all channels, skew stated | Drift and trend calculations depend on it |
@@ -149,6 +191,21 @@ odour, visible damage, temperature beyond the stated bench maximum,
 uncontrolled joint motion, fixture slip, supply fault, or any reading
 the operator cannot explain. An aborted run is data; it stays in the
 record with its reason.
+
+**Sampling and trend instrumentation (OBS-12.9).** Every channel used
+for a trend claim records at a pre-registered sampling interval giving at
+least the pre-registered minimum sample count over the judged window —
+draft floor: at least 30 samples in any trend window, at an interval short
+enough to show the dynamics being judged (gait-cycle channels sample fast
+enough to resolve stance/swing shape, not only cycle averages). For each
+channel state accuracy, resolution, and repeatability separately. The
+uncertainty budget for a trend distinguishes systematic terms that cancel
+in a difference or slope from noise, drift, and quantisation terms that do
+not; combined instrument-plus-fit uncertainty on the judged trend must be
+at most one third of the tolerance being judged (draft ratio, §14 of the
+standard), or the trend claim is provisional at best. Dropout and outlier
+rejection rules are pre-registered; rejected samples stay in the raw
+record, flagged, with counts reported.
 
 ## 4. Thermal sequence
 
@@ -201,6 +258,31 @@ Criteria are fixed before the sequence starts.
    and any permanent offset in torque, length, or sensor reading.
    Repeat the rated hold on the worst unit; report run-to-run spread,
    not only the best run.
+10. **Gait duty-cycle profile.** Beside the static holds, run the dynamic
+    gait profile the OBS-6.2 consumable lives are stated against: knee
+    torque, speed, and joint angle versus time over the gait cycle, with
+    cadence, stance/swing split, cycle count, rest intervals, carried
+    load, surface/support simulation, ambient at the bundle, supply
+    state, and skin/armour state stated. Record bundle temperatures,
+    product sensor values, derating events, and drift estimates through
+    the profile, including heating during sustained gait and recovery
+    during rest. Report cycle RMS and peak torque/speed as percentages of
+    the anchored ratings from steps 2–3, temperature rise per stated
+    cycle count, and any derating or uncertainty growth. A static hold
+    does not establish gait heating, gait drift, or gait consumable life;
+    where the gait profile differs from the life-rating duty profile, the
+    difference is stated and life claims resting on it are provisional.
+11. **Ageing/cycle leg (OBS-12.10).** Subject sample units to the stated
+    ageing state the claim covers — draft shape: thermal cycles across
+    the stated operating envelope, mechanical/gait cycles to a stated
+    fraction of consumable life, and calendar ageing where feasible —
+    recording cycle counts, severities, and consumable wear state. Repeat
+    the rated hold (step 2), derating spot points (step 4), and drift
+    checks (§5 steps 2–3) before and after ageing on the same units;
+    report change in capability, derating, drift, and uncertainty, worst
+    unit governing. Exact cycle counts and severities are draft/open
+    (§10); until this leg is run, claims are scoped to the age/cycle state
+    actually tested and aged-hardware claims are provisional.
 
 ## 5. Drift sequence
 
@@ -291,9 +373,17 @@ Sample basis and worst-unit identification:
 Fixture, load path, joint angles, skin/armour and cooling state:
 Ambient measurement point and airflow:
 Supply type, voltage/current, battery state-of-charge range:
-Instrumentation: identity, accuracy, resolution, calibration date,
+Instrumentation: identity, accuracy, resolution, repeatability,
+  calibration date, sampling interval and sample count per trend window,
   per channel (torque, angle, length, temperature, ambient, supply):
-Sequence steps run (thermal 4.1-4.9 / drift 5.1-5.8):
+Trend method: fit method, window, dropout/outlier rules, uncertainty
+  budget versus tolerance judged:
+Pre-registration: hash, deposit reference, timestamp, amendments:
+Sample basis: claim type, units, serial/lot/date codes, selection method,
+  exclusions and failures, worst unit:
+Age/cycle state per unit: thermal cycles, mechanical/gait cycles,
+  calendar age, consumable wear state:
+Sequence steps run (thermal 4.1-4.11 / drift 5.1-5.8):
 Fault injections: type, target, timestamp, expected behaviour:
 Raw data files: names, channels, units, sample rates, timestamp base:
 Results per step: measured values, units, uncertainties,
@@ -311,6 +401,22 @@ Conclusion per requirement ID, with provisional items and expiry:
   mean and extremes as a percentage of rating, and any derating event.
   A continuing upward trend beyond measurement uncertainty fails the
   OBS-0.9 shape even if the window change is small.
+- **Mandatory trend fit (OBS-12.9).** Steady-state and drift trends are
+  judged by the pre-registered fit — draft default ordinary least squares
+  of the judged quantity against time over the stated window, or a
+  justified alternative fixed before testing — reporting slope, fitted
+  change over the window, residual spread, sample count, rejected-sample
+  count, and slope/change uncertainty propagated from instrument
+  repeatability, resolution, reference, and fit terms. Endpoint difference
+  alone is not a trend judgement. If combined instrument-plus-fit
+  uncertainty on the judged trend exceeds one third of the tolerance
+  (draft ratio), the claim is provisional at best regardless of the point
+  estimate.
+- **Sample and ageing scope (OBS-12.7, OBS-12.10).** Every calculated
+  claim states its sample basis and age/cycle scope beside the number.
+  Population claims below their sample floor, n=1 claims, prototype-only
+  samples, and aged-hardware claims without the ageing leg are labelled
+  provisional with expiry; the arithmetic does not upgrade them.
 - **Derating percentages.** Every percentage uses the anchored rating
   measured in §4 steps 2–3 as denominator (OBS-0.7). Report ceiling
   torque/speed in physical units and as a percentage; a percentage of
@@ -396,6 +502,45 @@ sensor 0.20°, reference 0.10°, repeatability 0.15°. Root-sum-square:
 √(0.20² + 0.10² + 0.15²) = √0.0725 ≈ 0.27°. A real run states its
 terms, independence justification, and coverage the same way.
 
+**Invented sample-basis consequence.** The invented worst-unit check
+above uses an invented three units. Under the draft OBS-12.7 floor of
+five production-representative units for rating claims, an invented
+three-unit result — however clean — supports a provisional rating claim
+only, labelled with its sample basis and expiry. The invented arithmetic
+is unchanged; the claim strength is what the sample floor governs.
+
+**Invented gait duty cycle.** Invented gait cycle of 1.0 s: invented
+stance phase 0.6 s at an invented 300 N·m knee torque, invented swing
+phase 0.4 s at an invented 60 N·m. Invented cycle RMS torque is
+√(0.6 × 300² + 0.4 × 60²) = √55,440 ≈ 235 N·m, about 56% of the
+invented 420 N·m anchored rating, while the invented peak is 300 N·m,
+about 71% of rating. A real run records the full invented-shape profile —
+torque, speed, and angle versus time, cadence, rest intervals, ambient,
+supply — with measured values, and reports heating and drift through a
+stated cycle count against the duty profile the consumable lives claim.
+
+**Invented trend-fit uncertainty.** Invented final trend window of
+30 minutes sampled every invented 30 seconds gives an invented
+61 samples. With an invented temperature repeatability of 0.05 °C
+(1σ, invented), the invented least-squares slope standard error is about
+0.00073 °C/min, so the invented fitted-change uncertainty over the
+30-minute window is about 0.022 °C — well inside one third of the draft
+1 °C window tolerance. Contrast the invented absolute accuracy of
+±0.5 °C: judged as an endpoint difference it would threaten the same
+tolerance, which is why OBS-12.9 separates cancelling systematic terms
+from trend noise and requires the fit. All values in this paragraph are
+invented; a real run propagates its own instrument terms the same way.
+
+**Invented ageing leg.** Invented post-ageing steady-state capability
+405 N·m after an invented ageing leg, against the invented 420 N·m
+rating, is 405 / 420 ≈ 96.4% of rating: on invented numbers the aged
+claim fails the rating even though the invented new-hardware units
+passed, and the honest outcomes are a lower aged rating, a scoped
+new-hardware claim, or a design change — not silence about age. Cycle
+counts and severities in a real leg are stated and pre-registered;
+invented counts here would prove nothing and are therefore not asserted
+as a recommendation.
+
 **Invented safe-function bench inputs.** Invented degraded ceiling
 147 N·m and 0.42 rad/s (35% of the invented ratings). Against invented
 floor values carried from the paper walkthrough — standing hold
@@ -440,8 +585,23 @@ Real bench numbers must answer these, in roughly this order:
    ceiling is justified, and its force/speed/duration/repetition caps
    under OBS-4.15.
 9. **Sample and batch practice.** Unit-to-unit spread, batch definition,
-   fault-injection sample sizes, and witness administration for §12
-   evidence at production scale.
+   fault-injection sample sizes, witness administration for §12 evidence
+   at production scale, and whether the draft OBS-12.7 sample floors
+   (five units rating/floor, three units curve/shape) are the right
+   floors by claim type and body class.
+10. **Gait duty-cycle definition.** Reference gait profiles by body class
+    and use — cadence, stance/swing torque shape, carried load, surface,
+    rest pattern — shared with OBS-6.2 consumable duty definitions so
+    gait heating, drift, and life compare across designs.
+11. **Trend-fit practice.** Fit methods, minimum samples/intervals, and
+    uncertainty-to-tolerance ratios that make steady-state and drift
+    trends comparable without instrument noise deciding verdicts.
+12. **Ageing/cycle severities.** Thermal/mechanical cycle counts,
+    calendar-ageing acceleration validity, and wear-state definitions
+    that represent service ageing without destroying the evidence.
+13. **Pre-registration administration.** Deposit/escrow practice, hash
+    and timestamp conventions, and amendment reporting that reviewers can
+    check cheaply at production scale.
 
 Until measured answers exist, the honest status of each affected
 parameter is provisional with an OBS-0.10 expiry — not conformance by

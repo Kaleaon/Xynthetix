@@ -6,7 +6,7 @@
 **invented and illustrative**. The reference body below is not a real
 product, has not been built or tested, and provides no hardware,
 safety, or compliance evidence. Its purpose is to exercise the
-[open-body service standard](open-body-service-standard.md) draft v0.6
+[open-body service standard](open-body-service-standard.md) draft v0.7
 against one concrete set of invented numbers, walk failure cases
 FC-1 through FC-8, and record where requirements collide, double-count,
 or create perverse incentives.
@@ -474,7 +474,7 @@ floors, the combined state is seated/braced under C13, not standing.
 It shows, on invented numbers, that the standard's denominators,
 ceilings, safe-function floors, basket, escrow, and failure cases can
 be computed and checked against each other, and it surfaced thirteen
-collisions, most of which v0.4–v0.6 fix or partly fix in requirement
+collisions, most of which v0.4–v0.7 fix or partly fix in requirement
 text. The plain buyer result for this invented body remains: spares
 basket $10,525, 21.9% of the $48,000 body-only price, invented
 validity and exclusions as stated in §3. It does not
@@ -488,8 +488,12 @@ by subsystem as bench data exists, keep the collision table alive, and
 promote collisions marked open or needs-judgement into §14 decisions
 rather than prose. The first subsystem method is now written down: the
 [knee-bundle bench protocol](knee-bundle-bench-protocol.md) covers knee
-thermal behaviour and drift with a data sheet, calculations, and an
+thermal behaviour, gait duty cycle, ageing/cycle state, and drift with
+sample and pre-registration rules, a data sheet, calculations, and an
 invented worked example. Structural holes are addressed in requirement
-text; what remains is calibration — measured numbers, floor derivations
-checked against bench inputs, and safe-state endurance under real
-environment cases.
+text; what remains is calibration — measured numbers from
+production-representative samples under pre-registered criteria, floor
+derivations checked against bench inputs, and safe-state endurance under
+real environment cases. This paper body, with no units, no sample, and no
+ageing state, would support provisional claims only under OBS-12.7 and
+OBS-12.10 even if its invented numbers were measured on one unit.

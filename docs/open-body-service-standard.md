@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-30
 
-**Status:** draft standard, v0.6, for design and review. Requirements are
+**Status:** draft standard, v0.7, for design and review. Requirements are
 numbered (`OBS-n`) and each carries a verification method, so a builder can
 design against it and a buyer, wearer, or reviewer can test a delivered body
 against it. Parameters this project has not settled are marked **open** in
@@ -19,6 +19,10 @@ Safe-function floors carry a published derivation model under OBS-4.13,
 supported safe states are specified and tested without assuming a helpful
 environment under OBS-4.14, and any safety-manoeuvre allowance is capped
 per episode and per year and reported to the wearer under OBS-4.15.
+Bench evidence carries a sample floor and selection rule, timestamped
+pre-registration, a mandatory trend-fit method judged against instrument
+uncertainty, and an ageing-state scope under OBS-12.7–OBS-12.10; a single
+tested unit supports provisional claims only.
 A paper [reference-body service walkthrough](reference-body-service-walkthrough.md)
 exercises this draft against one invented body to expose requirement
 collisions; it is not hardware evidence. A
@@ -200,6 +204,9 @@ missing class-specific floors open rather than inventing precision.
 | Provisional expiry (OBS-0.10) | Every provisional item expires at the earlier of a stated date or a named revision | Expired provisional status is non-conformance until cured and retested; register published in the conformance statement |
 | Escrow audit (OBS-6.8) | Audit at deposit, at each revision, and at least every 2 years; draft cure period 30 days | Deficiency past cure makes claims provisional under OBS-0.10, then non-conforming at expiry |
 | Reference-configuration ageing (OBS-0.11) | Conformance fractions assessed at sale and at each revision; spares basket indexed by a stated method after its validity period | Buyer-claim, conformance, and disclosure denominators distinguished; general inflation alone is not retroactive failure, maker increases beyond the stated index are disclosed and restated |
+| Bench sample basis (OBS-12.7) | Draft: population rating/floor claims ≥5 production-representative units; curve/shape claims ≥3 units; n=1 supports provisional claims only, never full conformance for a population claim | Serial/lot/date-code recorded, selection and exclusion rules fixed before testing, every unit reported and worst unit governing; exact floors by claim type draft/open in §14 |
+| Trend evidence (OBS-12.9) | Mandatory pre-registered trend fit; draft: instrument-plus-fit uncertainty on the judged trend ≤⅓ of the tolerance being judged | Minimum sample count/interval, fit method, dropout/outlier rules, and uncertainty propagation stated before testing; uncertainty that can swallow the tolerance makes the claim provisional at best |
+| Ageing state of evidence (OBS-12.10) | Every bench claim states the age/cycle state it covers; new-hardware evidence alone makes aged-hardware claims provisional | Thermal/mechanical cycle counts, calendar age, consumable wear state, and pre/post measurements recorded where aged performance is claimed |
 
 - **OBS-0.1** Every numeric claim used for conformance states value, unit,
   body class, load/environment/duty conditions, sample basis where relevant,
@@ -822,6 +829,12 @@ missing class-specific floors open rather than inventing precision.
   environment, counting method (time, cycles, load, or exposure), end-of-life
   criterion, and percentile/statistical basis such as B10 life. A bare cycle
   count with no duty, load, environment, or percentile is not a life rating.
+  For locomotion actuators, tendons, and joint consumables the duty profile
+  includes a dynamic gait profile — torque, speed, and joint angle versus
+  time over the gait cycle, cadence, stance/swing split, rest intervals,
+  carried load, surface, and ambient — not only a static hold; a static
+  rating does not by itself establish gait life, gait heating, or drift
+  under gait.
   *Verify:* no wear part is discoverable only by failing; each life figure can
   be compared with another design's figure under the stated conditions.
 - **OBS-6.3** Repair manufacture is a right that survives the manufacturer.
@@ -1067,6 +1080,10 @@ following for the exact configuration sold:
       the [knee-bundle bench protocol](knee-bundle-bench-protocol.md) — state
       instrumentation, sequences, calculations, and raw-data fields; invented
       worked examples in them are labelled invented and are not measured data.
+      Bench evidence records include the OBS-12.7 sample basis and selection,
+      OBS-12.8 pre-registration hash/deposit and amendments, OBS-12.9 trend-fit
+      method and instrument-uncertainty budget, gait duty-cycle profile where
+      locomotion life or heating is claimed, and OBS-12.10 ageing/cycle state.
 - [ ] A conformance statement listing every requirement not met and every
       provisional open parameter, rather than claiming blanket compliance.
 
@@ -1344,6 +1361,60 @@ behaviour from assertion.
   support promise is longer. Summaries may be published, but they do not
   replace the raw record. *Verify:* retrieve the raw record for an old model
   revision and trace a current conformance claim back to it.
+- **OBS-12.7** Bench claims carry a sample floor and a selection rule, by
+  claim type. A population claim — a rating, floor, derating curve, drift
+  bound, or life figure asserted for units generally — states its minimum
+  sample size before testing and meets it with production-representative
+  units: draft floor five units for rating/floor claims and three units for
+  curve/shape claims, spanning more than one lot or date code where
+  production exists, exact floors by claim type open in §14. Selection method,
+  serial/lot/date-code of every unit, and exclusion rules are fixed before
+  testing under OBS-12.8; excluded units and failed runs remain in the record
+  with reasons; every tested unit is reported and the worst unit governs
+  under OBS-0.4. A single unit (n=1) may support provisional claims only,
+  explicitly labelled with sample basis and OBS-0.10 expiry; it never
+  supports full conformance for a population claim, however good the result.
+  Golden-prototype evidence is labelled as such and does not substitute for
+  production-representative samples. *Verify:* audit the evidence record
+  against the claim type; count units, lots, exclusions, and failures; an
+  n=1 population claim without provisional labelling fails.
+- **OBS-12.8** Bench criteria are pre-registered, not reconstructed after
+  the data. Before first data for a conformance bench run, the criteria,
+  sample selection and exclusions, sequences, fit methods, and
+  pass/provisional/fail rules are deposited in tamper-evident form:
+  timestamped, with a cryptographic hash of the registered text and an
+  escrow or equivalent deposit a reviewer can check the hash against.
+  Amendments after first data are versioned, timestamped, and justified in
+  the record; where an amendment could affect a verdict, results are
+  reported under both the old and new criteria. A criterion first written
+  after seeing the result it judges is not a conformance criterion.
+  *Verify:* recompute the hash, check the deposit timestamp precedes the raw
+  data timestamps, and read amendments against the verdicts they touch.
+- **OBS-12.9** Trend claims use a mandatory fit method judged against
+  instrument uncertainty. Steady-state, derating, and drift trends state
+  before testing: the fit method, minimum sample count and sampling
+  interval over the judged window, instrument accuracy, resolution, and
+  repeatability for each channel, how uncertainty propagates through the
+  fit to the judged quantity, and dropout/outlier rejection rules. Draft
+  shape: combined instrument-plus-fit uncertainty on the judged trend is at
+  most one third of the tolerance being judged; exact ratios and sample
+  floors are open in §14. Where instrument uncertainty can swallow the
+  tolerance, the trend claim is provisional at best, and a favourable point
+  estimate does not convert it to a pass. Absolute accuracy and trend
+  repeatability are distinguished: a systematic offset that cancels in a
+  trend may not be double-counted, and noise that does not cancel may not be
+  ignored. *Verify:* recompute the fit and its uncertainty from the raw
+  series; check the uncertainty budget against the tolerance judged.
+- **OBS-12.10** Evidence states the ageing state it covers. Every bench
+  claim names the age and cycle state of the tested hardware — thermal
+  cycles, mechanical cycles, calendar age, and consumable wear state — and
+  the claim extends only to states the evidence covers. Aged-hardware
+  performance claimed from new-hardware evidence alone is provisional under
+  OBS-0.10 until an ageing/cycle leg with pre/post thermal and drift
+  measurements is run, or the claim is explicitly scoped to new hardware in
+  sales material and the conformance statement. *Verify:* compare claimed
+  service life and aged performance against the cycle/age state in the
+  evidence record; unscoped extrapolation fails.
 
 ## 13. Conformance checklist
 
@@ -1438,7 +1509,13 @@ Every “no” is a named failure.
 23. Are FC-1, FC-2, FC-5, and FC-6 backed by witnessed or independently
     reproducible evidence — witnessed for B3 — with witness independence
     disclosed, raw data retained for the support period, every unit
-    self-tested, and fault injection sampled per production batch? (§12)
+    self-tested, fault injection sampled per production batch, bench claims
+    meeting their sample floor with production-representative selection (n=1
+    labelled provisional only), criteria pre-registered with a timestamped
+    hash/deposit before first data, trend fits whose instrument uncertainty
+    cannot swallow the tolerance judged, gait duty-cycle evidence beside any
+    static rating used for locomotion life or heating, and ageing/cycle
+    state stated for every claim? (§12, OBS-12.7–OBS-12.10)
 24. Overlap two faults and try renaming or splitting one of them: does the
     most restrictive ceiling govern, do episode and subsystem allowances keep
     accruing without reset, is the combined limit reported with every fault
@@ -1539,7 +1616,14 @@ say so:
 - **Conformance evidence sampling (§12).** Batch definition, fault-injection
   sample sizes, witness accreditation, and raw-data formats remain open;
   witness exclusions/disclosure and support-period raw-data retention are now
-  required, but their administration needs practice.
+  required, but their administration needs practice. Bench sample floors by
+  claim type (OBS-12.7), pre-registration deposit practice (OBS-12.8),
+  trend-fit methods, minimum samples, and uncertainty-to-tolerance ratios
+  (OBS-12.9), gait duty-cycle profile definitions tied to OBS-6.2 consumable
+  duty, and ageing/cycle leg counts and severities (OBS-12.10) need bench
+  practice; the shapes — n=1 provisional only, criteria hashed and deposited
+  before first data, uncertainty that can swallow a tolerance demoting the
+  claim, and ageing state scoping every claim — are required now.
 - **Spares-basket composition (OBS-6.7, OBS-0.11).** The minimum basket and
   plain buyer sentence are now defined; body-class additions, price-validity
   floor, index selection, and labour/shipping exclusion conventions still need
@@ -1555,11 +1639,13 @@ say so:
   the parameters above; their values are calibration questions. The
   [knee-bundle bench protocol](knee-bundle-bench-protocol.md) prioritises the
   first subsystem measurements — knee thermal derating, sensor coupling and
-  dead-sensor behaviour, neighbour heating after load shedding, and
-  tendon/sensor drift with uncertainty — and lists the open questions real
-  bench numbers must answer. Until those numbers exist, worked examples are
-  invented and conformance for the affected parameters is provisional under
-  OBS-0.10.
+  dead-sensor behaviour, neighbour heating after load shedding, gait
+  duty-cycle heating and drift, ageing/cycle effects, and tendon/sensor
+  drift with uncertainty — and lists the open questions real bench numbers
+  must answer. Until those numbers exist, worked examples are invented and
+  conformance for the affected parameters is provisional under OBS-0.10. The
+  next evidence step is hardware: first real knee numbers under the protocol,
+  pre-registered and sample-based, replacing invented example values.
 
 ## Sources and grounding
 
@@ -1586,6 +1672,7 @@ Project grounding, referenced rather than duplicated:
 - [Head and face](head-and-face.md)
 - [Reference-body service walkthrough](reference-body-service-walkthrough.md) —
   paper exercise with invented numbers, not hardware evidence
-- [Knee-bundle bench protocol](knee-bundle-bench-protocol.md) — thermal and
-  drift measurement protocol, data sheet, and calculations for one subsystem;
-  worked example invented, not measured data
+- [Knee-bundle bench protocol](knee-bundle-bench-protocol.md) — thermal,
+  gait duty-cycle, ageing/cycle, and drift measurement protocol with sample,
+  pre-registration, and trend-fit rules, data sheet, and calculations for one
+  subsystem; worked example invented, not measured data
