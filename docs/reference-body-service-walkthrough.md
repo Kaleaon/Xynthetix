@@ -6,7 +6,7 @@
 **invented and illustrative**. The reference body below is not a real
 product, has not been built or tested, and provides no hardware,
 safety, or compliance evidence. Its purpose is to exercise the
-[open-body service standard](open-body-service-standard.md) draft v0.5
+[open-body service standard](open-body-service-standard.md) draft v0.6
 against one concrete set of invented numbers, walk failure cases
 FC-1 through FC-8, and record where requirements collide, double-count,
 or create perverse incentives.
@@ -101,7 +101,20 @@ The invented transition-to-seated/braced floor is 120 N·m at
 seated/braced hold floor is 60 N·m. The invented design states no
 safety-manoeuvre allowance above the ceiling, so exceeding 147 N·m in
 degraded mode is prohibited. This is collision C13, resolved in shape
-by OBS-4.10; exact floor values remain open parameters.
+by OBS-4.10; exact floor values remain open parameters. Under v0.6 the
+invented floor values above also fail OBS-4.13 as stated, because this
+paper exercise publishes no derivation model — posture geometry, mass
+distribution, carried load, surface/support assumptions, moment arms,
+margins, and sensitivity — from which a reviewer could recompute them;
+and the invented seated/braced state is unspecified for the OBS-4.14
+no-chair, uneven-surface, and wearer-unable-to-assist cases, hold
+duration, pressure/thermal limits, summon-help endurance, and
+end-of-endurance behaviour. RB-1 therefore remains seated/braced only
+in degraded mode, and additionally provisional on floor derivation and
+safe-state environment specification. The
+[knee-bundle bench protocol](knee-bundle-bench-protocol.md) defines how
+the knee inputs to a real derivation are measured; its worked example
+reuses invented numbers and is not evidence.
 
 ## 2. S3 units and aggregate fractions (all numbers invented)
 
@@ -454,14 +467,14 @@ floors, the combined state is seated/braced under C13, not standing.
 | C10 | Spares-basket price validity is an invented 12 months against a 10-year support period; basket cost can drift after purchase | Medium | Partly fixed in v0.5: OBS-0.11 indexation, denominator ageing, and maker-increase disclosure; validity floor and index choice remain open (§14) |
 | C11 | B3 witnessed FC-1/FC-2/FC-5/FC-6 evidence and per-batch fault injection are expensive and partly destructive | Medium | Needs judgement: batch/sample/witness administration in §14; evidence duty itself stands |
 | C12 | Provisional expiry by named revision alone can be delayed indefinitely by delaying the revision | High | Fixed in v0.4: OBS-0.10 expiry is the earlier of date or revision, with a date backstop required |
-| C13 | Degraded ceiling vs minimum safe function: invented FC-1/FC-6 knee ceiling 147 N·m is below invented standing floor 165 N·m and stepping floor 210 N·m, while retained capability is 315 N·m; obeying the ceiling while standing is unsafe, exceeding it breaks degraded limits | High | Fixed in shape in v0.5: OBS-4.10 pairs every ceiling with a safe-function floor, requires transition to a supported safe state on conflict, prohibits unstated safety-manoeuvre exceedance, and requires FC-1/FC-6 load-bearing tests at the ceiling; exact floor values remain open (§14). RB-1 verdict: seated/braced only degraded |
+| C13 | Degraded ceiling vs minimum safe function: invented FC-1/FC-6 knee ceiling 147 N·m is below invented standing floor 165 N·m and stepping floor 210 N·m, while retained capability is 315 N·m; obeying the ceiling while standing is unsafe, exceeding it breaks degraded limits | High | Fixed in shape in v0.5: OBS-4.10 pairs every ceiling with a safe-function floor, requires transition to a supported safe state on conflict, prohibits unstated safety-manoeuvre exceedance, and requires FC-1/FC-6 load-bearing tests at the ceiling; exact floor values remain open (§14). V0.6 closes the description-substitutes around it: OBS-4.13 requires the floor derivation model, OBS-4.14 requires no-chair/uneven-surface/wearer-unable-to-assist safe-state specification and endurance, OBS-4.15 caps safety-manoeuvre repetitions per episode/year with wearer reporting. RB-1 verdict: seated/braced only degraded, provisional on floor derivation and safe-state environment specification |
 
 ## 7. What this exercise does and does not show
 
 It shows, on invented numbers, that the standard's denominators,
 ceilings, safe-function floors, basket, escrow, and failure cases can
 be computed and checked against each other, and it surfaced thirteen
-collisions, most of which v0.4–v0.5 fix or partly fix in requirement
+collisions, most of which v0.4–v0.6 fix or partly fix in requirement
 text. The plain buyer result for this invented body remains: spares
 basket $10,525, 21.9% of the $48,000 body-only price, invented
 validity and exclusions as stated in §3. It does not
@@ -473,4 +486,10 @@ Those need bench hardware, hazard analysis, and witnessed tests.
 Next useful step: replace invented values with measured ones subsystem
 by subsystem as bench data exists, keep the collision table alive, and
 promote collisions marked open or needs-judgement into §14 decisions
-rather than prose.
+rather than prose. The first subsystem method is now written down: the
+[knee-bundle bench protocol](knee-bundle-bench-protocol.md) covers knee
+thermal behaviour and drift with a data sheet, calculations, and an
+invented worked example. Structural holes are addressed in requirement
+text; what remains is calibration — measured numbers, floor derivations
+checked against bench inputs, and safe-state endurance under real
+environment cases.

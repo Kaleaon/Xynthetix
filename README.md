@@ -209,14 +209,18 @@ Everything in this repository is open source and stays open source.
   licences read from their own files, activity status, what transfers
   to Xynthetix, and the closed platforms labelled as closed
 - [Open-body service standard](docs/open-body-service-standard.md) —
-  draft v0.5 for owner-repairable synthetic bodies as numbered,
+  draft v0.6 for owner-repairable synthetic bodies as numbered,
   testable requirements with anti-circularity floors by body class,
   anchored rated continuous force/speed that percentage ceilings must
   use as denominators, unpadded price/mass denominators for a named
   reference configuration, a steady-state test floor shape, expiring
   provisional status, B3 maker-supply duty paired with the short
   degraded window, degraded ceilings paired with minimum
-  safe-function floors and supported safe states, fault-episode
+  safe-function floors published with their derivation models,
+  supported safe states specified and tested without assuming a
+  chair, level floor, or assisting wearer, safety-manoeuvre
+  allowances capped per episode and per year and reported to the
+  wearer, fault-episode
   anti-splitting and simultaneous-fault accounting,
   reference-configuration ageing with basket indexation, and escrow
   audit at deposit/revision/at least every two years:
@@ -251,7 +255,18 @@ Everything in this repository is open source and stays open source.
   spares-basket and aggregate S3 arithmetic checked, degraded
   ceiling tested against invented safe-function floors, and a
   thirteen-item requirement-collision table feeding fixes back into
-  v0.5; not hardware or compliance evidence
+  v0.6; not hardware or compliance evidence
+- [Knee-bundle bench protocol](docs/knee-bundle-bench-protocol.md) —
+  draft method for measuring one subsystem's thermal behaviour and
+  drift against the service standard: test-article definition,
+  instrumentation and fixture requirements, thermal sequence
+  (steady-state hold, derating curve, per-bundle/shared sensing,
+  dead-sensor injection, neighbour heating after load shedding),
+  drift sequence (reference contacts, known offsets, uncertainty,
+  owner recalibration, distrusted contacts), data-sheet template,
+  calculations with worst-unit reporting, an invented-numbers-only
+  worked example, and prioritised open calibration questions; no
+  measured data yet
 - [Safety standards landscape for personal robots](docs/safety-standards-personal-robots.md) —
   ISO 13482 (2014 and the edition 2 now under publication), the ISO 10218
   family's contact-force numbers, test methods, UL 3300, and the EU

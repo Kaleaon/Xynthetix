@@ -255,9 +255,10 @@ below feeds that destination:
       anti-gerrymandered service classes, documentation package,
       conformance evidence, and eight normative failure cases with
       acceptance tests.
-      → `docs/open-body-service-standard.md` (2026-12-30, v0.5),
+      → `docs/open-body-service-standard.md` (2026-12-30, v0.6),
       with paper reference-body walkthrough
-      `docs/reference-body-service-walkthrough.md`.
+      `docs/reference-body-service-walkthrough.md` and knee-bundle
+      bench protocol `docs/knee-bundle-bench-protocol.md`.
 
 ## Log
 
@@ -2075,3 +2076,57 @@ below feeds that destination:
   checked (degraded ceiling against safe-function floors, basket
   percentage and indexation), disk 76 GB free, and the untracked
   pre-existing draft in docs/ left untouched and uncommitted.
+
+- **2026-12-30 (Wed, service standard v0.6 + knee bench protocol)** —
+  Revised `docs/open-body-service-standard.md` from draft v0.5 to
+  v0.6, updated `docs/reference-body-service-walkthrough.md`, and
+  added `docs/knee-bundle-bench-protocol.md` after review judged
+  C13 closed in shape with values open, OBS-4.11/OBS-4.12 clean,
+  structural holes done, and calibration questions remaining —
+  prose having done what prose can, the next step is bench numbers
+  for one subsystem. V0.6 closes three description-substitutes:
+  OBS-4.13 requires every safe-function floor value to ship with
+  its derivation model (posture geometry, body mass/distribution,
+  carried load, surface/support assumptions, joint angles, moment
+  arms, friction, uncertainty margins, sensitivity to largest
+  inputs) in enough detail for independent recomputation, a floor
+  without derivation failing as another denominator; OBS-4.14
+  requires supported safe states specified and tested for
+  no-chair, uneven-surface, and wearer-unable-to-assist cases,
+  with hold duration, contact-pressure and thermal limits in
+  shape with units and measurement points, summon-help
+  power/communications endurance, and stated end-of-endurance
+  behaviour; OBS-4.15 caps any safety-manoeuvre allowance in
+  repetitions per fault episode and per rolling 12 months in
+  addition to force/speed/duration bounds, requires plain-language
+  wearer reporting of every use (a log entry alone is not a
+  report), escalation with repetition, and degraded-accounting
+  treatment. Conformance checklist grows to 25 items; §14 gains
+  floor-derivation, safe-state endurance, safety-manoeuvre, and
+  bench-calibration open parameters. The new knee-bundle bench
+  protocol defines thermal-plus-drift measurement for one knee
+  actuator/muscle-bundle subsystem: test-article definition,
+  instrumentation accuracy/resolution/calibration, fixture and
+  load path, ambient at the bundle, stored-energy/heat/load
+  safety controls and abort criteria; thermal sequence (rated
+  hold to steady state, derating curve, per-bundle detection,
+  shared-sensor coupling, dead/implausible sensor injection,
+  neighbour heating after FC-1 load shedding into FC-5, cooldown
+  and repeatability); drift sequence (qualifying reference
+  contacts, known offsets/length changes, drift under
+  load/temperature/time, derating with uncertainty, owner
+  recalibration without a proprietary jig, distrusted-contact
+  handling, lifetime-history fields); safe-function floor bench
+  inputs; data-sheet template with raw-data fields, units,
+  timestamps, ambient, supply state, sensor identities,
+  calibration state, fault injections, and retention; calculation
+  rules (steady-state trend, derating percentages against anchored
+  ratings, drift in physical units, uncertainty propagation,
+  worst-unit reporting, pass/provisional/fail without circular
+  limits); a worked example with invented labelled numbers only,
+  explicitly not measured data; and prioritised open calibration
+  questions. Walkthrough verdicts updated: RB-1 remains
+  seated/braced only in degraded mode and is additionally
+  provisional on floor derivation and safe-state environment
+  specification. README and backlog updated to v0.6. Doc-only
+  change; no code changed and no code tests were run.

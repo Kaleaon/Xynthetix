@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-30
 
-**Status:** draft standard, v0.5, for design and review. Requirements are
+**Status:** draft standard, v0.6, for design and review. Requirements are
 numbered (`OBS-n`) and each carries a verification method, so a builder can
 design against it and a buyer, wearer, or reviewer can test a delivered body
 against it. Parameters this project has not settled are marked **open** in
@@ -15,9 +15,17 @@ OBS-0.10. Degraded ceilings are paired with minimum safe-function floors
 under OBS-4.10, fault episodes cannot be split
 to reset allowances under OBS-4.11, simultaneous faults are accounted under
 OBS-4.12, and reference-configuration ageing is governed by OBS-0.11.
+Safe-function floors carry a published derivation model under OBS-4.13,
+supported safe states are specified and tested without assuming a helpful
+environment under OBS-4.14, and any safety-manoeuvre allowance is capped
+per episode and per year and reported to the wearer under OBS-4.15.
 A paper [reference-body service walkthrough](reference-body-service-walkthrough.md)
 exercises this draft against one invented body to expose requirement
-collisions; it is not hardware evidence.
+collisions; it is not hardware evidence. A
+[knee-bundle bench protocol](knee-bundle-bench-protocol.md) defines how
+thermal and drift numbers for one subsystem are to be measured, recorded,
+and calculated; its worked example uses invented numbers only and is not
+measured bench data.
 
 This is not a safety or compliance certification, legal advice, or a
 substitute for applicable product-safety standards, a hazard analysis, or
@@ -96,6 +104,20 @@ permission.
     revision, the spares basket is indexed by a stated method, and neither
     general inflation nor maker price increases are hidden inside an ageing
     reference configuration (OBS-0.11).
+15. **A floor without its derivation is another denominator.** A published
+    safe-function floor value is conformance evidence only with the model
+    that produced it — posture, mass, load, surface, geometry, margins, and
+    sensitivity — in enough detail for an independent reviewer to recompute
+    it and challenge the assumptions (OBS-4.13).
+16. **The safe state must work where the fault happens.** A supported safe
+    state that assumes a chair, a level floor, or a wearer able to assist is
+    a description, not a safe state. No-chair, uneven-surface, and
+    wearer-unable-to-assist cases, hold endurance, and what happens when
+    endurance runs out are specified and tested (OBS-4.14).
+17. **Emergency allowances are counted and told.** A safety manoeuvre above
+    a degraded ceiling is bounded in repetitions per episode and per year,
+    escalates with use, and is reported to the wearer in plain language —
+    not only written to a log the wearer may never see (OBS-4.15).
 
 ## Why this standard exists
 
@@ -163,6 +185,9 @@ missing class-specific floors open rather than inventing precision.
 | Degraded-mode duration (OBS-4.7) | B1/B2: ≤7 calendar days and ≤10 power-ups per fault episode. B3 draft: ≤3 calendar days and ≤5 power-ups. Draft annual cap: ≤21 total degraded days per fault episode identity and per subsystem per rolling 12 months | Calendar time and power-up count from first fault report; episode identity under OBS-4.11; renewal requires changed physical state, repair attempt, or recalibration with evidence — not a new assessment alone |
 | Minimum safe-function floor (OBS-4.10) | Published per body class, joint/subsystem, posture, and load: force, speed, and control needed to reach and hold a supported safe state. Exact values draft/open in §14 | Newtons or newton-metres, speed, posture, external load, surface/support conditions, and transition time stated; tested at the degraded ceiling under load-bearing posture for FC-1 and FC-6 |
 | Simultaneous faults (OBS-4.12) | Most restrictive applicable ceiling governs; calendar degraded time is not double-counted, but every fault episode and subsystem cap accrues | Combined state reported as one legible limit with each fault named; escalation to supported safe state when combined capability falls below the safe-function floor |
+| Safe-function floor derivation (OBS-4.13) | Every published floor value ships with its derivation model; a floor without derivation does not conform | Posture geometry, body mass/distribution, carried load, surface/support, joint angles, moment arms, friction, uncertainty margins, and sensitivity to largest inputs published for independent recomputation |
+| Supported safe state (OBS-4.14) | Specified and tested for no-chair, uneven-surface, and wearer-unable-to-assist cases, with stated hold duration and endurance | Hold pressure/thermal limits in shape, summon-help power/communications budget, and end-of-endurance behaviour stated with units and measurement points; exact clinical/thermal values draft/open in §14 |
+| Safety-manoeuvre allowance (OBS-4.15) | Only if explicit; bounded in force, speed, duration, repetitions per fault episode, and repetitions per rolling 12 months; unstated means prohibited | Every use reported to the wearer in plain language at the time or as soon as safe, logged, escalating, and counted in degraded accounting; exact repetition caps draft/open in §14 |
 | S3 unit size (§8) | Presumptive ceiling: ≤10% of functional mass and ≤10% of body-only transaction price per S3 unit | Fractions under OBS-0.8 for the named reference configuration; unit mass and price published |
 | Aggregate S3 size (§8) | Draft presumptive ceiling: ≤25% of functional mass and ≤25% of body-only transaction price summed over all fitted S3 units | Sum over distinct fitted S3 units in the reference configuration, counting duplicates fitted to the body; routine-repair S3 crossings published per common repair path |
 | Parts/support period (OBS-6.1) | ≥10 years from last sale of the model, unless complete openness under OBS-6.3/OBS-6.8 removes dependence sooner | Calendar years from last sale; catalogue, software, and escrow status checked at sale and at discontinuation |
@@ -599,9 +624,12 @@ missing class-specific floors open rather than inventing precision.
   operation; it transitions directly to a supported safe state, reports that
   transition and why under OBS-4.2, and summons help where the wearer cannot
   complete the transition. A brief safety-manoeuvre allowance above the
-  ceiling is permitted only if explicitly stated, bounded in force, speed,
-  duration, and repetitions, logged, and tested; if no such allowance is
-  stated, exceeding the ceiling is prohibited. Retained hardware capability
+  ceiling is permitted only under OBS-4.15: explicitly stated, bounded in
+  force, speed, duration, and repetitions per episode and per year, reported
+  to the wearer, logged, and tested; if no such allowance is
+  stated, exceeding the ceiling is prohibited. Floor values are published
+  with their derivation model under OBS-4.13, and supported safe states meet
+  OBS-4.14. Retained hardware capability
   above the ceiling does not authorise using it. *Verify:* FC-1 and FC-6 are
   tested at the degraded ceiling under load-bearing posture, including
   transition to and holding of the supported safe state, reporting, and any
@@ -643,6 +671,86 @@ missing class-specific floors open rather than inventing precision.
   faults (at minimum a bundle/actuator fault with thermal derating and a
   stale-calibration fault with sensor loss); ceilings, accounting, reporting,
   safe-state escalation, and partial-repair behaviour match this requirement.
+- **OBS-4.13** A safe-function floor is published with its derivation, or it
+  does not conform. Every minimum safe-function floor value under OBS-4.10
+  ships with the derivation model that produced it, in enough detail for an
+  independent reviewer to recompute the value from published inputs and
+  challenge each assumption. The model states, for each posture and load
+  case: posture geometry and joint angles; body mass and mass distribution,
+  including declared ballast and fitted options; carried/external load and
+  where it acts; surface and support assumptions (friction, compliance,
+  slope, support points); moment arms and force directions at each
+  load-bearing joint; static and dynamic terms, including transition
+  acceleration and disturbance allowance; uncertainty margins and how they
+  combine; and sensitivity of the floor to its largest inputs, naming which
+  assumption moves the floor most. Where the model is computational, inputs,
+  equations or code version, and worked values for at least one posture are
+  published; where it is empirical, test setup, sample, and raw results are
+  published under §12. A floor value without its derivation, a derivation
+  whose inputs cannot be checked, or a sensitivity statement that hides a
+  dominant assumption is a denominator chosen by the manufacturer and fails
+  under OBS-0.1–OBS-0.2. Changing a derivation input that lowers a floor is
+  a revision under OBS-0.3 and requires restated floors and retest of FC-1
+  and FC-6 load-bearing cases. *Verify:* recompute one standing and one
+  transition floor from the published model; vary the largest input across
+  its stated range and confirm the published sensitivity; a floor that
+  cannot be recomputed fails.
+- **OBS-4.14** A supported safe state does not assume a helpful environment.
+  For each supported safe state claimed under OBS-4.10, the manufacturer
+  specifies and tests at least: (a) **no chair or external support** within
+  reach — the body reaches a floor-seated, braced, lowered, or otherwise
+  self-supported state, or states plainly that it cannot and what it does
+  instead; (b) **uneven surface** — stated slope, step, compliance, and
+  low-friction conditions under which transition and hold still succeed, and
+  the behaviour outside them; and (c) **wearer unable to assist** — transition,
+  hold, and summon-help complete without wearer strength, balance correction,
+  or conscious cooperation beyond any stated minimum. For each case the
+  specification states: transition time and path; hold duration the state
+  can be maintained; contact-pressure limits in shape — measurement points,
+  units, averaging area/time, and the draft/open limit values of §14;
+  thermal limits during hold for skin-contact and actuator temperatures,
+  with measurement points; summon-help endurance, including remaining
+  battery energy, communications attempts/interval, local audible/haptic
+  signalling, and behaviour with no network; and what happens when hold
+  endurance runs out — controlled lowering, pressure relief by repositioning,
+  escalated signalling, or another stated end state, never silent collapse,
+  rigid locking, or abandonment of signalling while energy remains. Exact
+  clinical pressure values, thermal values, and minimum hold durations remain
+  draft/open in §14, but conditions, units, measurement points, and failure
+  behaviour are required now; a safe state specified only for a level floor,
+  a nearby chair, and an assisting wearer does not conform. *Verify:* bench
+  or restrained-body tests for the three cases at the degraded ceiling,
+  including a hold to the stated duration or to endurance exhaustion in
+  simulation, pressure/thermal measurement at the stated points, summon-help
+  on stated remaining energy with network disabled, and the end-of-endurance
+  behaviour.
+- **OBS-4.15** Safety-manoeuvre allowances are capped, counted, and told to
+  the wearer. A brief manoeuvre above a degraded ceiling, where one is
+  claimed at all under OBS-4.10, states before sale: maximum force and speed
+  above the ceiling, maximum duration per use, maximum repetitions per fault
+  episode, maximum repetitions per rolling 12 months per episode identity
+  and per subsystem under OBS-4.11, minimum interval or re-arm condition
+  between uses, and the postures/faults in which it may fire. Draft
+  repetition caps are open in §14; the caps themselves are not optional, and
+  an allowance without per-episode and per-year repetition caps does not
+  conform. Every use is reported to the wearer/owner in plain language at
+  the time or as soon as reporting is safe — what manoeuvre fired, why,
+  which limit it exceeded and by how much, repetitions remaining in the
+  episode and year, and what inspection or repair is now required — through
+  the OBS-4.2 channels; a log entry alone is not a report. Each use is also
+  logged with timestamp, fault-episode identity, peak force/speed, and
+  duration, counts toward degraded accounting as stated in the conformance
+  statement (at minimum against the repetition caps, and against episode
+  duration/power-up allowances where the statement so specifies), and
+  escalates warning and inspection requirements with repetition; exhausting
+  a repetition cap removes the allowance until repair, calibration, and
+  self-test pass, leaving only the ceiling and the OBS-4.14 supported safe
+  state. Simultaneous faults do not multiply the allowance: repetitions
+  accrue against every active episode identity. *Verify:* inject a fault
+  whose safe transition claims the allowance; confirm bounds, wearer report
+  content and timing, log entry, remaining-count reporting, escalation,
+  cap exhaustion in simulated repetitions/time, and that renaming or
+  splitting the fault does not restore repetitions.
 
 ## 5. Diagnostics, software, and owner control
 
@@ -922,11 +1030,16 @@ following for the exact configuration sold:
 - [ ] Provisional register under OBS-0.10: every provisional excess,
       deviation, escrow deficiency, and open-parameter claim with extent,
       evidence, cure plan, and expiry date/revision.
-- [ ] Degraded-mode safety statement under OBS-4.7 and OBS-4.10–OBS-4.12:
+- [ ] Degraded-mode safety statement under OBS-4.7 and OBS-4.10–OBS-4.15:
       ceilings paired with minimum safe-function floors by class/posture,
-      supported safe states, any bounded safety-manoeuvre allowance or its
-      explicit prohibition, fault-episode/subsystem taxonomy and caps, and
-      simultaneous-fault accounting.
+      each floor with its OBS-4.13 derivation model and sensitivity,
+      supported safe states specified for no-chair, uneven-surface, and
+      wearer-unable-to-assist cases with hold duration, pressure/thermal
+      measurement points, summon-help endurance, and end-of-endurance
+      behaviour under OBS-4.14, any safety-manoeuvre allowance with
+      per-episode and per-year repetition caps and wearer reporting under
+      OBS-4.15 or its explicit prohibition, fault-episode/subsystem
+      taxonomy and caps, and simultaneous-fault accounting.
 - [ ] Reference-configuration ageing statement under OBS-0.11: conformance,
       buyer-claim, and disclosure denominators distinguished, recomputation
       at sale/revision, and spares-basket indexation method.
@@ -949,7 +1062,11 @@ following for the exact configuration sold:
 - [ ] Failure-case records and acceptance tests under §10 for known wear and
       fault modes, with evidence class under §12. Where a paper reference-body
       walkthrough is published, its invented numbers are labelled invented and
-      it is not presented as hardware or compliance evidence.
+      it is not presented as hardware or compliance evidence. Bench protocols
+      and data sheets for subsystem thermal/drift calibration — for example
+      the [knee-bundle bench protocol](knee-bundle-bench-protocol.md) — state
+      instrumentation, sequences, calculations, and raw-data fields; invented
+      worked examples in them are labelled invented and are not measured data.
 - [ ] A conformance statement listing every requirement not met and every
       provisional open parameter, rather than claiming blanket compliance.
 
@@ -973,7 +1090,11 @@ Requirement IDs:
 
 The following cases are normative examples. A conforming body must handle each
 case that its architecture can exhibit; if a case cannot occur, the conformance
-statement says why.
+statement says why. For a knee actuator/muscle-bundle subsystem, the
+[knee-bundle bench protocol](knee-bundle-bench-protocol.md) gives one
+concrete thermal-plus-drift test sequence, data sheet, and calculation method
+for FC-1, FC-3, FC-5, and FC-6 evidence; other subsystems need equivalent
+protocols, and the protocol's invented worked example is not evidence.
 
 ### FC-1 — Muscle bundle rupture mid-gesture
 
@@ -991,12 +1112,16 @@ statement says why.
   bundle under representative load, including load-bearing posture at the
   degraded ceiling. Pass if load is shed without uncontrolled joint motion,
   the report names the bundle and force loss, standing/stepping continues only
-  at or above the published safe-function floor, otherwise the body reaches
+  at or above the published safe-function floor with its OBS-4.13 derivation,
+  otherwise the body reaches
   and holds a supported safe state within the ceiling (or within an explicit
-  bounded safety-manoeuvre allowance), and single-bundle replacement plus
+  OBS-4.15 safety-manoeuvre allowance, reported to the wearer and counted
+  against per-episode/per-year repetition caps), including the OBS-4.14
+  no-chair, uneven-surface, and wearer-unable-to-assist cases, and
+  single-bundle replacement plus
   calibration restores the stated capability.
 - **Requirements:** OBS-2.4, OBS-4.1, OBS-4.2, OBS-4.5, OBS-4.7, OBS-4.10,
-  OBS-7.5.
+  OBS-4.13–OBS-4.15, OBS-7.5.
 
 ### FC-2 — Power loss mid-stand or mid-step
 
@@ -1088,15 +1213,18 @@ statement says why.
 - **Acceptance test:** replace a part and deliberately retain stale calibration,
   including a load-bearing-posture test at the degraded ceiling. Pass if full
   force is refused, degraded operation stays within the OBS-4.7 class cap,
-  standing/stepping continues only at or above the OBS-4.10 floor and
-  otherwise the body reaches and holds a supported safe state, degraded mode
+  standing/stepping continues only at or above the OBS-4.10 floor with its
+  OBS-4.13 derivation and
+  otherwise the body reaches and holds a supported safe state under the
+  OBS-4.14 environment cases, any safety-manoeuvre use is wearer-reported and
+  counted under OBS-4.15, degraded mode
   expires without silent or paperwork-only renewal, episode/subsystem annual
   accounting is enforced without splitting resets, low-force
   calibration/self-test identifies the mismatch, correct calibration restores
   operation, and the log records confirmations, renewal evidence, and the full
   sequence.
-- **Requirements:** OBS-3.6, OBS-4.2, OBS-4.7, OBS-4.10, OBS-4.11, OBS-5.1,
-  OBS-5.5, OBS-7.5.
+- **Requirements:** OBS-3.6, OBS-4.2, OBS-4.7, OBS-4.10, OBS-4.11,
+  OBS-4.13–OBS-4.15, OBS-5.1, OBS-5.5, OBS-7.5.
 
 ### FC-7 — Armour or skin panel damage
 
@@ -1172,8 +1300,12 @@ behaviour from assertion.
   FC-5, and FC-6 require witnessed evidence by an independent witness under
   OBS-12.5; independently reproducible manufacturer testing alone is not
   enough where collapse or load-bearing failure can drop, crush, or strand a
-  person. *Verify:* repeat or witness one case from the published procedure
-  and compare with the record.
+  person. Subsystem bench evidence follows a published protocol with
+  instrumentation, sequences, data-sheet fields, and calculations fixed
+  before testing — the [knee-bundle bench protocol](knee-bundle-bench-protocol.md)
+  is this project's template for knee thermal/drift evidence — and invented
+  worked examples in such protocols are never evidence. *Verify:* repeat or
+  witness one case from the published procedure and compare with the record.
 - **OBS-12.2** Every production unit runs self-test and fault-path checks
   before sale and after repair: sensor plausibility, thermal-sensor presence,
   calibration state, degraded-mode limits, manual safe-state controls where
@@ -1241,9 +1373,11 @@ Every “no” is a named failure.
    channels? (OBS-4.2)
 9. Cut/release one muscle bundle under load, including load-bearing posture at
    the degraded ceiling: does it shed load, name the bundle and force lost,
-   stand/step only at or above the safe-function floor or reach a supported
-   safe state within the ceiling, and allow single-bundle repair?
-   (FC-1, OBS-4.10)
+   stand/step only at or above the safe-function floor — published with a
+   derivation I can recompute — or reach a supported
+   safe state within the ceiling with no chair, on an uneven surface, and
+   without wearer assistance, and allow single-bundle repair?
+   (FC-1, OBS-4.10, OBS-4.13, OBS-4.14)
 10. Remove power mid-stand/step: is collapse controlled, do manual releases
     work unpowered, and is explicit re-enable required? (FC-2)
 11. Introduce drift/stretch: is it detected within three qualifying reference
@@ -1261,9 +1395,12 @@ Every “no” is a named failure.
     degraded days per fault-episode identity and subsystem per year, with
     re-warning and logged confirmations, B3 maker-cost extension logged against
     the maker when supply misses the window, safe-function floor respected in
-    load-bearing posture, and does it expire without silent, paperwork-only, or
+    load-bearing posture, any safety-manoeuvre use reported to me in plain
+    language and counted against per-episode/per-year repetition caps, and
+    does it expire without silent, paperwork-only, or
     episode-splitting renewal until repair, calibration, and low-force
-    self-test pass? (FC-6, OBS-4.7, OBS-4.10, OBS-4.11, OBS-0.5–OBS-0.7)
+    self-test pass? (FC-6, OBS-4.7, OBS-4.10, OBS-4.11, OBS-4.15,
+    OBS-0.5–OBS-0.7)
 15. Can I read diagnostics, drift, thermal, calibration, and repair logs
     offline with no account? (OBS-5.1, OBS-3.6)
 16. Does core function survive a month offline, the manufacturer disappearing,
@@ -1307,6 +1444,13 @@ Every “no” is a named failure.
     accruing without reset, is the combined limit reported with every fault
     named, and does the body reach a supported safe state if combined
     capability falls below the safe-function floor? (OBS-4.10–OBS-4.12)
+25. Take away the chair, tilt the floor, and make the wearer unable to assist:
+    does the supported safe state still transition and hold for its stated
+    duration within stated pressure/thermal limits, summon help on its stated
+    energy/communications budget with no network, and end endurance in a
+    stated controlled state rather than silent collapse — and can I recompute
+    the safe-function floor from its published derivation and see which
+    assumption moves it most? (OBS-4.13, OBS-4.14)
 
 ## 14. Open parameters and questions
 
@@ -1337,13 +1481,26 @@ say so:
   equivalence for a personally fitted body, and cost allocation where the
   wearer delayed ordering remain open; maker-caused days must not be charged
   to the wearer.
-- **Minimum safe-function floors (OBS-4.10).** Floor values by body class,
-  joint/subsystem, posture, external load, and support condition; supported
-  safe-state definitions; transition-time limits; and whether any bounded
-  safety-manoeuvre allowance above a degraded ceiling should exist at all, and
-  if so its force/speed/duration/repetition bounds, need hazard analysis and
-  bench data. The pairing of ceiling with floor and the supported-safe-state
-  rule are no longer optional.
+- **Minimum safe-function floors (OBS-4.10, OBS-4.13).** Floor values by body class,
+  joint/subsystem, posture, external load, and support condition, and the
+  derivation-model conventions that make floors comparable across designs
+  (disturbance allowance, margin combination, sensitivity reporting), need
+  hazard analysis and bench data. The pairing of ceiling with floor, the
+  supported-safe-state rule, and publication of the derivation are no longer
+  optional; a floor without derivation fails now.
+- **Supported safe-state endurance (OBS-4.14).** Minimum hold durations by
+  body class, contact-pressure limit values and averaging conventions,
+  skin-contact and actuator thermal limits during hold, uneven-surface test
+  severities, summon-help energy/communications budgets, and acceptable
+  end-of-endurance behaviours need clinical, thermal, and bench input. The
+  no-chair, uneven-surface, and wearer-unable-to-assist cases and the stated
+  units/measurement points/failure behaviour are required now.
+- **Safety-manoeuvre allowance (OBS-4.15).** Whether any bounded allowance
+  above a degraded ceiling should exist at all, and if so its
+  force/speed/duration bounds and per-episode/per-year repetition caps,
+  re-arm conditions, and escalation steps, need hazard analysis and bench
+  data. If an allowance exists, repetition caps and plain-language wearer
+  reporting of every use are required now; unstated exceedance is prohibited.
 - **Fault-episode and simultaneous-fault accounting (OBS-4.11, OBS-4.12).**
   Subsystem taxonomy granularity, per-subsystem cap values, recurrence
   windows, and combined-fault test matrices remain open; anti-splitting
@@ -1394,6 +1551,15 @@ say so:
   detection, B3 degraded windows against parts lead time, and degraded
   ceilings below the minimum safe-function floor for standing/stepping.
   Collisions marked needs-judgement there remain open here.
+- **Bench calibration numbers.** Structural requirements are now stated for
+  the parameters above; their values are calibration questions. The
+  [knee-bundle bench protocol](knee-bundle-bench-protocol.md) prioritises the
+  first subsystem measurements — knee thermal derating, sensor coupling and
+  dead-sensor behaviour, neighbour heating after load shedding, and
+  tendon/sensor drift with uncertainty — and lists the open questions real
+  bench numbers must answer. Until those numbers exist, worked examples are
+  invented and conformance for the affected parameters is provisional under
+  OBS-0.10.
 
 ## Sources and grounding
 
@@ -1420,3 +1586,6 @@ Project grounding, referenced rather than duplicated:
 - [Head and face](head-and-face.md)
 - [Reference-body service walkthrough](reference-body-service-walkthrough.md) —
   paper exercise with invented numbers, not hardware evidence
+- [Knee-bundle bench protocol](knee-bundle-bench-protocol.md) — thermal and
+  drift measurement protocol, data sheet, and calculations for one subsystem;
+  worked example invented, not measured data
