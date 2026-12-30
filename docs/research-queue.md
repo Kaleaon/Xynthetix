@@ -1949,5 +1949,14 @@ below feeds that destination:
   tooling/consumable exclusions in a table. Witness independence
   exclusions/disclosure and raw-data retention for the support period
   are required. README and backlog updated to v0.3. Doc-only change;
-  no code changed and no code tests were run. Push status: see
-  verification entry below.
+  no code changed and no code tests were run.
+  Push verified: remote main
+  176486debcd058611ca3f39f07b9424c1f098ea6, tree
+  5365f35fa379c19cb411d217239a5c37a3e5e117, message/date match
+  local commit 8256f03; file confirmed on main at
+  `docs/open-body-service-standard.md` (72,825 bytes). Checks:
+  revised document read back, Markdown links in changed files
+  resolved, `git diff --check` passed, added lines scanned for
+  private names and placeholder text, disk 77 GB free, and the
+  untracked pre-existing draft in docs/ left untouched and
+  uncommitted.
