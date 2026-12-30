@@ -255,7 +255,7 @@ below feeds that destination:
       anti-gerrymandered service classes, documentation package,
       conformance evidence, and eight normative failure cases with
       acceptance tests.
-      → `docs/open-body-service-standard.md` (2026-12-30, v0.7),
+      → `docs/open-body-service-standard.md` (2026-12-30, v0.8),
       with paper reference-body walkthrough
       `docs/reference-body-service-walkthrough.md` and knee-bundle
       bench protocol `docs/knee-bundle-bench-protocol.md`.
@@ -2197,3 +2197,42 @@ below feeds that destination:
   for private names and placeholder text, worked-example arithmetic
   checked programmatically, disk 76 GB free, and the untracked
   pre-existing draft in docs/ left untouched and uncommitted.
+
+- **2026-12-30 (Wed, service standard v0.8 + bench operational
+  locks)** — Revised `docs/open-body-service-standard.md` from
+  draft v0.7 to v0.8, revised `docs/knee-bundle-bench-protocol.md` to
+  protocol v0.8 implementing standard v0.8, and updated
+  `docs/reference-body-service-walkthrough.md` after review judged the
+  standard and protocol ready for hardware, with an operational warning
+  to encode before any real run. V0.8 adds OBS-12.11 shakedown: one
+  exploratory unit runs the full sequence to prove fixture,
+  instrumentation, timestamping, data pipeline, and abort behaviour
+  before any claim-bearing sample is touched; shakedown data are
+  excluded from conformance/rating/population claims, never count
+  toward sample floors, and are kept in the record with anomalies
+  reported on a new template (anomaly, sequence step, raw-data
+  reference, fixture/instrumentation/pipeline/abort implication,
+  disposition, protocol amendment, whether claim testing may proceed);
+  claim testing starts only after anomalies are dispositioned, in the
+  order shakedown, disposition, pre-registration, claim sample (draft
+  five for rating/floor claims). OBS-12.12 freezes firmware, limit
+  table, calibration constants, and safety thresholds across the
+  claim-bearing sample, versions and hashes recorded per unit and run;
+  a mid-sample change invalidates pooling and restarts
+  pre-registration unless a pre-registered equivalence rule applies
+  and is evidenced. OBS-12.13 sequences destructive or life-consuming
+  steps — bundle release/cut, ageing/cycle leg, thermal abuse — last
+  or on sacrificial units designated by serial in the
+  pre-registration, with no silent replacement. Protocol gains the
+  run-order locks, deliberate-abort shakedown proof, data-sheet run
+  class/freeze/sacrificial fields, and calculation accounting for
+  shakedown exclusion and freeze pooling. Stated prediction recorded
+  without attribution: the first §14 open parameter expected to move
+  from real knee numbers is neighbour-heating rate after load
+  shedding, framed as a prediction to test, not a result.
+  Conformance checklist gains item 26; §14 gains shakedown,
+  equivalence, and sacrificial-provisioning open practice. README and
+  backlog updated to v0.8. Doc-only change; no code changed and no
+  code tests were run. Next step is hardware in the locked order:
+  shakedown unit, anomaly disposition, pre-registration, then the
+  claim-bearing sample.

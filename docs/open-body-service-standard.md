@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-30
 
-**Status:** draft standard, v0.7, for design and review. Requirements are
+**Status:** draft standard, v0.8, for design and review. Requirements are
 numbered (`OBS-n`) and each carries a verification method, so a builder can
 design against it and a buyer, wearer, or reviewer can test a delivered body
 against it. Parameters this project has not settled are marked **open** in
@@ -22,7 +22,11 @@ per episode and per year and reported to the wearer under OBS-4.15.
 Bench evidence carries a sample floor and selection rule, timestamped
 pre-registration, a mandatory trend-fit method judged against instrument
 uncertainty, and an ageing-state scope under OBS-12.7–OBS-12.10; a single
-tested unit supports provisional claims only.
+tested unit supports provisional claims only. Claim-bearing bench work is
+operationally locked under OBS-12.11–OBS-12.13: an exploratory shakedown
+unit proves the bench before the claim sample is touched, firmware and
+limit tables are frozen across that sample, and destructive or
+life-consuming steps run last or on designated sacrificial units.
 A paper [reference-body service walkthrough](reference-body-service-walkthrough.md)
 exercises this draft against one invented body to expose requirement
 collisions; it is not hardware evidence. A
@@ -207,6 +211,9 @@ missing class-specific floors open rather than inventing precision.
 | Bench sample basis (OBS-12.7) | Draft: population rating/floor claims ≥5 production-representative units; curve/shape claims ≥3 units; n=1 supports provisional claims only, never full conformance for a population claim | Serial/lot/date-code recorded, selection and exclusion rules fixed before testing, every unit reported and worst unit governing; exact floors by claim type draft/open in §14 |
 | Trend evidence (OBS-12.9) | Mandatory pre-registered trend fit; draft: instrument-plus-fit uncertainty on the judged trend ≤⅓ of the tolerance being judged | Minimum sample count/interval, fit method, dropout/outlier rules, and uncertainty propagation stated before testing; uncertainty that can swallow the tolerance makes the claim provisional at best |
 | Ageing state of evidence (OBS-12.10) | Every bench claim states the age/cycle state it covers; new-hardware evidence alone makes aged-hardware claims provisional | Thermal/mechanical cycle counts, calendar age, consumable wear state, and pre/post measurements recorded where aged performance is claimed |
+| Bench shakedown (OBS-12.11) | One exploratory unit runs the full sequence before any claim-bearing sample is touched; shakedown data are excluded from claims and kept in the record | Fixture, instrumentation, timestamping, data pipeline, and abort behaviour proved; anomalies dispositioned before pre-registration of the claim sample |
+| Configuration freeze (OBS-12.12) | Firmware, limit table, calibration constants, and safety thresholds frozen across the claim-bearing sample | Version and hash of each recorded per unit and run; mid-sample change invalidates pooling and restarts pre-registration unless a pre-registered equivalence rule applies and is evidenced |
+| Destructive sequencing (OBS-12.13) | Destructive or life-consuming steps last, or on designated sacrificial units named in the pre-registration | Sacrificial units recorded by serial; no silent replacement; non-destructive measurements completed first on claim units |
 
 - **OBS-0.1** Every numeric claim used for conformance states value, unit,
   body class, load/environment/duty conditions, sample basis where relevant,
@@ -1083,7 +1090,11 @@ following for the exact configuration sold:
       Bench evidence records include the OBS-12.7 sample basis and selection,
       OBS-12.8 pre-registration hash/deposit and amendments, OBS-12.9 trend-fit
       method and instrument-uncertainty budget, gait duty-cycle profile where
-      locomotion life or heating is claimed, and OBS-12.10 ageing/cycle state.
+      locomotion life or heating is claimed, OBS-12.10 ageing/cycle state,
+      OBS-12.11 shakedown anomaly report and dispositions, OBS-12.12
+      firmware/limit-table/calibration/safety-threshold versions and hashes
+      per unit and run, and OBS-12.13 sacrificial-unit designations and
+      destructive-step sequencing.
 - [ ] A conformance statement listing every requirement not met and every
       provisional open parameter, rather than claiming blanket compliance.
 
@@ -1415,6 +1426,55 @@ behaviour from assertion.
   sales material and the conformance statement. *Verify:* compare claimed
   service life and aged performance against the cycle/age state in the
   evidence record; unscoped extrapolation fails.
+- **OBS-12.11** Shakedown precedes claim-bearing bench work. Before any
+  unit in a claim-bearing sample is touched, one exploratory unit runs the
+  full test sequence to prove the fixture, instrumentation, timestamping,
+  data pipeline, and abort behaviour end to end. Shakedown data are
+  exploratory: excluded from conformance, rating, and population claims,
+  never counted toward an OBS-12.7 sample floor, and kept in the evidence
+  record with every anomaly reported — anomaly, sequence step, raw-data
+  reference, fixture/instrumentation/pipeline/abort implication,
+  disposition, and any protocol amendment. Claim-bearing testing starts
+  only after shakedown anomalies are dispositioned; the sequence is
+  shakedown, disposition, pre-registration under OBS-12.8, then the
+  claim-bearing sample. Protocol changes arising from shakedown are
+  incorporated into that pre-registration with the shakedown report
+  referenced, or, if made after pre-registration, follow the OBS-12.8
+  amendment rules with dual-criteria reporting where verdicts could change.
+  A bench whose fixture, clocks, pipeline, or abort path has never run the
+  full sequence does not produce claim-bearing data; it produces
+  shakedown data, whatever it is labelled. *Verify:* the shakedown record
+  and anomaly dispositions predate the pre-registration deposit, which
+  predates claim-sample raw data; no shakedown unit or run appears in any
+  claim sample.
+- **OBS-12.12** The tested configuration is frozen across the claim-bearing
+  sample. Firmware, limit table, calibration constants, and safety
+  thresholds are recorded by version and cryptographic hash for every unit
+  and every run, and do not change across the sample. Any mid-sample
+  change to firmware, limits, calibration constants, or safety thresholds
+  invalidates pooling across the change: results before and after are
+  different configurations, pre-registration restarts for the new
+  configuration, and the sample floor must be met again for claims about
+  it — unless an equivalence rule stated in the pre-registration before
+  first claim data applies and its evidence is recorded. Silent updates,
+  including automatic firmware or limit-table updates during a sample,
+  are non-conformance for every claim pooled across them. *Verify:*
+  compare version/hash records across all units and runs in the sample;
+  any change without a restarted pre-registration or an evidenced
+  pre-registered equivalence rule fails pooling.
+- **OBS-12.13** Destructive and life-consuming steps are sequenced last or
+  assigned to designated sacrificial units. Bundle release/cut, ageing and
+  cycle legs, thermal abuse, and any step expected to damage or materially
+  age a unit run only after that unit's non-destructive measurements are
+  complete, or on sacrificial units designated by serial in the
+  pre-registration. Sacrificial units are not silently replaced: a
+  replacement is a sample change under OBS-12.7/OBS-12.8, recorded with
+  reason, and destroyed or aged units remain in the record with their
+  pre-destruction data. Claim units destroyed early by mis-sequencing do
+  not quietly leave the sample; the loss is reported and the claim is
+  provisional until the sample floor is met again. *Verify:* sequence
+  records show destructive steps last per unit or on designated serials;
+  sample accounting reconciles every unit from selection to disposition.
 
 ## 13. Conformance checklist
 
@@ -1528,6 +1588,13 @@ Every “no” is a named failure.
     stated controlled state rather than silent collapse — and can I recompute
     the safe-function floor from its published derivation and see which
     assumption moves it most? (OBS-4.13, OBS-4.14)
+26. Was the bench shaken down on one exploratory unit — full sequence,
+    anomalies reported and dispositioned, data excluded from claims —
+    before pre-registration and the claim-bearing sample, with firmware,
+    limit table, calibration constants, and safety thresholds frozen and
+    hashed across that sample, and destructive or life-consuming steps
+    last or on designated sacrificial units with no silent replacement?
+    (OBS-12.11–OBS-12.13)
 
 ## 14. Open parameters and questions
 
@@ -1620,10 +1687,15 @@ say so:
   claim type (OBS-12.7), pre-registration deposit practice (OBS-12.8),
   trend-fit methods, minimum samples, and uncertainty-to-tolerance ratios
   (OBS-12.9), gait duty-cycle profile definitions tied to OBS-6.2 consumable
-  duty, and ageing/cycle leg counts and severities (OBS-12.10) need bench
-  practice; the shapes — n=1 provisional only, criteria hashed and deposited
-  before first data, uncertainty that can swallow a tolerance demoting the
-  claim, and ageing state scoping every claim — are required now.
+  duty, ageing/cycle leg counts and severities (OBS-12.10), shakedown
+  anomaly disposition practice (OBS-12.11), configuration-equivalence rules
+  for firmware/limit changes (OBS-12.12), and sacrificial-unit provisioning
+  by claim type (OBS-12.13) need bench practice; the shapes — n=1
+  provisional only, criteria hashed and deposited before first claim data,
+  uncertainty that can swallow a tolerance demoting the claim, ageing state
+  scoping every claim, shakedown before the claim sample, a frozen tested
+  configuration, and destructive steps last or sacrificial — are required
+  now.
 - **Spares-basket composition (OBS-6.7, OBS-0.11).** The minimum basket and
   plain buyer sentence are now defined; body-class additions, price-validity
   floor, index selection, and labour/shipping exclusion conventions still need
@@ -1645,7 +1717,12 @@ say so:
   must answer. Until those numbers exist, worked examples are invented and
   conformance for the affected parameters is provisional under OBS-0.10. The
   next evidence step is hardware: first real knee numbers under the protocol,
-  pre-registered and sample-based, replacing invented example values.
+  shaken down on an exploratory unit, then pre-registered and sample-based
+  under a frozen configuration, replacing invented example values. Stated
+  prediction, to be tested rather than assumed: the first open parameter
+  expected to move from real knee numbers is neighbour-heating rate after
+  load shedding. Shakedown anomalies are evidence about the bench and are
+  reported as such; they are not claim data.
 
 ## Sources and grounding
 
@@ -1673,6 +1750,8 @@ Project grounding, referenced rather than duplicated:
 - [Reference-body service walkthrough](reference-body-service-walkthrough.md) —
   paper exercise with invented numbers, not hardware evidence
 - [Knee-bundle bench protocol](knee-bundle-bench-protocol.md) — thermal,
-  gait duty-cycle, ageing/cycle, and drift measurement protocol with sample,
-  pre-registration, and trend-fit rules, data sheet, and calculations for one
-  subsystem; worked example invented, not measured data
+  gait duty-cycle, ageing/cycle, and drift measurement protocol with
+  shakedown, sample, pre-registration, configuration-freeze,
+  destructive-sequencing, and trend-fit rules, data sheet, shakedown anomaly
+  template, and calculations for one subsystem; worked example invented,
+  not measured data

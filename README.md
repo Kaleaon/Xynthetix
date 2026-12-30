@@ -209,7 +209,7 @@ Everything in this repository is open source and stays open source.
   licences read from their own files, activity status, what transfers
   to Xynthetix, and the closed platforms labelled as closed
 - [Open-body service standard](docs/open-body-service-standard.md) —
-  draft v0.7 for owner-repairable synthetic bodies as numbered,
+  draft v0.8 for owner-repairable synthetic bodies as numbered,
   testable requirements with anti-circularity floors by body class,
   anchored rated continuous force/speed that percentage ceilings must
   use as denominators, unpadded price/mass denominators for a named
@@ -249,8 +249,11 @@ Everything in this repository is open source and stays open source.
   independence, support-period raw-data retention, bench sample
   floors with n=1 provisional only, timestamped pre-registration of
   criteria, trend-fit uncertainty judged against tolerance, gait
-  duty-cycle evidence beside static ratings, and ageing-state scope
-  on every claim; and a
+  duty-cycle evidence beside static ratings, ageing-state scope
+  on every claim, exploratory shakedown before the claim sample with
+  anomalies dispositioned and data excluded from claims, firmware and
+  limit-table freeze across that sample, and destructive steps last or
+  on designated sacrificial units; and a
   documentation-package and conformance checklist with unsettled
   parameters marked open
 - [Reference-body service walkthrough](docs/reference-body-service-walkthrough.md) —
@@ -259,12 +262,15 @@ Everything in this repository is open source and stays open source.
   spares-basket and aggregate S3 arithmetic checked, degraded
   ceiling tested against invented safe-function floors, and a
   thirteen-item requirement-collision table feeding fixes back into
-  v0.7; not hardware or compliance evidence
+  v0.8; not hardware or compliance evidence
 - [Knee-bundle bench protocol](docs/knee-bundle-bench-protocol.md) —
-  draft v0.7 method for measuring one subsystem's thermal behaviour,
+  draft v0.8 method for measuring one subsystem's thermal behaviour,
   gait duty cycle, ageing/cycle state, and drift against the service
-  standard: test-article definition with sample floor/selection and
-  timestamped pre-registration, instrumentation and fixture
+  standard: operational sequence of exploratory shakedown unit with
+  anomaly report, disposition, timestamped pre-registration, then the
+  claim-bearing sample under a frozen firmware/limit configuration with
+  destructive steps last or sacrificial; test-article definition with
+  sample floor/selection, instrumentation and fixture
   requirements with trend-fit uncertainty rules, thermal sequence
   (steady-state hold, derating curve, per-bundle/shared sensing,
   dead-sensor injection, neighbour heating after load shedding, gait

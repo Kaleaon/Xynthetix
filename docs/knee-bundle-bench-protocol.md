@@ -2,14 +2,21 @@
 
 **Date:** 2026-12-30
 
-**Status:** draft bench protocol v0.7 for design and review, implementing
-the [open-body service standard](open-body-service-standard.md) draft v0.7.
+**Status:** draft bench protocol v0.8 for design and review, implementing
+the [open-body service standard](open-body-service-standard.md) draft v0.8.
 This document defines how thermal, gait duty-cycle, ageing/cycle, and drift
 numbers for one knee actuator / muscle-bundle subsystem are to be measured,
 recorded, and calculated against that standard. It contains **no measured bench data**. The worked example
 in §9 uses invented numbers only, labelled invented wherever they
 appear, to show the arithmetic end to end. Invented example numbers are
 not measurements, not hardware validation, and not compliance evidence.
+
+The protocol is judged ready for hardware in shape; its operational
+sequence is locked so the first real run cannot quietly become claim data:
+one exploratory shakedown unit runs the full sequence and its anomalies are
+dispositioned, then criteria are pre-registered, then the claim-bearing
+sample runs under a frozen firmware/limit configuration with destructive
+steps last or on designated sacrificial units (OBS-12.11–OBS-12.13).
 
 Structural serviceability requirements are stated in the standard.
 Their numeric values — thermal limits, derating points, drift
@@ -74,6 +81,9 @@ their own protocols; this one feeds them knee numbers.
 | OBS-12.8 pre-registration | Timestamped hash/deposit of criteria before first data; amendment rules |
 | OBS-12.9 trend evidence | Mandatory fit method, minimum samples, instrument uncertainty versus tolerance |
 | OBS-12.10 ageing state | Cycle/age state of tested hardware; aged claims need the ageing leg |
+| OBS-12.11 shakedown | One exploratory unit, full sequence, anomalies dispositioned before pre-registration; shakedown data excluded from claims |
+| OBS-12.12 configuration freeze | Firmware/limit-table/calibration/safety-threshold versions and hashes frozen across the claim sample |
+| OBS-12.13 destructive sequencing | Bundle release, ageing, thermal abuse last or on designated sacrificial units; no silent replacement |
 
 Related project notes, referenced rather than duplicated:
 [tendon drive](tendon-drive.md),
@@ -91,7 +101,8 @@ Record before any test run, in the data sheet (§7):
 
 - Subsystem identifier, hardware revision, bundle count and arrangement,
   tendon material/routing, driver revision, firmware/controller version
-  and limit-table version.
+  and hash, limit-table version and hash, calibration-constants version
+  and hash, and safety-threshold set version and hash.
 - Which bundles are in which thermal group, which temperature sensor
   serves which bundle/group, and sensor placement (photograph or drawing
   reference).
@@ -142,6 +153,46 @@ a verdict, report results under both old and new criteria. Criteria first
 written after seeing the data they judge are exploratory notes, not
 conformance criteria, and claims resting on them are provisional at best.
 
+**Run order: shakedown, disposition, pre-register, sample
+(OBS-12.11).** Before any claim-bearing unit is touched, one exploratory
+shakedown unit runs the full sequence — thermal (§4), drift (§5), gait,
+ageing-shape steps as applicable, fault injections, aborts — to prove the
+fixture, instrumentation, timestamping, data pipeline, and abort behaviour
+end to end. The shakedown unit is not part of any claim sample and its data
+are exploratory: excluded from conformance, rating, and population claims,
+never counted toward a sample floor, and kept in the record. Every
+shakedown anomaly is reported on the §7 template and dispositioned —
+fixed, accepted with stated claim consequence, or blocking — before
+claim-bearing testing starts. Only then are criteria pre-registered under
+OBS-12.8, incorporating shakedown-driven protocol changes with the
+shakedown report referenced; changes after pre-registration follow the
+amendment rules above. Then the claim-bearing sample runs: draft five
+production-representative units for rating/floor claims under OBS-12.7.
+Data from a bench that has not completed shakedown are shakedown data,
+whatever they are labelled.
+
+**Configuration freeze (OBS-12.12).** Firmware, limit table, calibration
+constants, and safety thresholds are frozen across the claim-bearing
+sample. Version and cryptographic hash of each are recorded for every unit
+and every run in the data sheet, and automatic updates are disabled or
+pinned for the sample duration. Any mid-sample change invalidates pooling
+across the change: pre-registration restarts for the new configuration and
+its sample floor must be met again, unless an equivalence rule stated in
+the pre-registration before first claim data applies and its evidence is
+recorded. Results from different configurations are reported as different
+configurations, never averaged into one claim.
+
+**Destructive sequencing (OBS-12.13).** Steps expected to damage or
+materially age a unit — FC-1 bundle release/cut (step 4.8 where release is
+destructive), the ageing/cycle leg (step 4.11), thermal abuse beyond
+inspection thresholds, and any life-consuming fault injection — run last
+on each claim unit, after its non-destructive measurements, or on
+sacrificial units designated by serial in the pre-registration.
+Sacrificial units are additional to, or explicitly accounted within, the
+sample basis stated before testing; they are not silently replaced, and a
+claim unit lost early to mis-sequencing is reported with the claim
+provisional until the sample floor is met again.
+
 Changing a declared rating, limit, or pass criterion after a failed run
 creates a new revision and requires retest; the failed run remains in
 the record.
@@ -190,7 +241,10 @@ the load path.
 odour, visible damage, temperature beyond the stated bench maximum,
 uncontrolled joint motion, fixture slip, supply fault, or any reading
 the operator cannot explain. An aborted run is data; it stays in the
-record with its reason.
+record with its reason. Abort behaviour itself is proved during shakedown
+(OBS-12.11) — including at least one deliberate abort — before claim units
+are exposed to the sequence; an abort path first exercised on a claim unit
+is a shakedown finding, not claim data.
 
 **Sampling and trend instrumentation (OBS-12.9).** Every channel used
 for a trend claim records at a pre-registered sampling interval giving at
@@ -210,7 +264,12 @@ record, flagged, with counts reported.
 ## 4. Thermal sequence
 
 Run in order; each step records raw time series, not only summaries.
-Criteria are fixed before the sequence starts.
+Criteria are fixed before the sequence starts. On claim units,
+non-destructive steps precede destructive or life-consuming steps under
+OBS-12.13: where step 8 bundle release is destructive it runs after steps
+1–7 and 9–10 measurements for that unit or on a designated sacrificial
+unit, and step 11 ageing runs last or sacrificially, with pre/post
+measurements preserved either way.
 
 1. **Baseline.** Cold soak to ambient within a stated tolerance.
    Record sensor readings against bench references; any offset is
@@ -359,8 +418,13 @@ the parts/support period from last sale for conformance evidence.
 ```text
 Protocol / revision:
 Standard revision and requirement IDs:
+Run class: shakedown (exploratory, excluded from claims) / claim-bearing:
 Date, operator, witness (if any) and independence disclosure:
-Test article ID, hardware revision, firmware/limit-table version:
+Test article ID, hardware revision:
+Firmware version + hash, limit-table version + hash,
+  calibration-constants version + hash, safety-threshold version + hash:
+Configuration freeze check: hashes match pre-registration (yes/no, detail):
+Sacrificial designation: none / designated sacrificial (serial, steps):
 Bundle/group map and sensor placement reference:
 Declared ratings and criteria fixed before testing:
   rated continuous torque / speed + reference load:
@@ -378,6 +442,7 @@ Instrumentation: identity, accuracy, resolution, repeatability,
   per channel (torque, angle, length, temperature, ambient, supply):
 Trend method: fit method, window, dropout/outlier rules, uncertainty
   budget versus tolerance judged:
+Shakedown report reference and anomaly dispositions (claim runs):
 Pre-registration: hash, deposit reference, timestamp, amendments:
 Sample basis: claim type, units, serial/lot/date codes, selection method,
   exclusions and failures, worst unit:
@@ -392,6 +457,34 @@ Aborts, anomalies, unexplained readings:
 Calculations: steady-state trend, derating %, drift, uncertainty,
   worst-unit values (show arithmetic or code version):
 Conclusion per requirement ID, with provisional items and expiry:
+```
+
+### Shakedown anomaly report template (OBS-12.11)
+
+One report per shakedown, retained with the raw shakedown data. Shakedown
+anomalies are evidence about the bench; reporting them is required, and
+none of the numbers in a shakedown report are claim data.
+
+```text
+Shakedown unit ID / serial (exploratory, excluded from claims):
+Protocol / standard revision, firmware + limit-table versions and hashes:
+Sequence steps completed (thermal / drift / gait / ageing-shape /
+  fault injections / deliberate abort):
+Fixture, instrumentation, timestamp base, data pipeline identities:
+
+Anomalies (one block per anomaly):
+  Anomaly:
+  Sequence step and timestamp:
+  Raw-data reference (files, channels, time range):
+  Implication: fixture / instrumentation / timestamping / pipeline /
+    abort behaviour / test article / criteria:
+  Disposition: fixed (how, evidence) / accepted (claim consequence) /
+    blocking (what must change):
+  Protocol amendment arising, if any, and where recorded:
+
+Claim-bearing testing may proceed: yes / no
+  Conditions and open anomalies carried into pre-registration:
+Operator, date, witness (if any):
 ```
 
 ## 8. Calculations and pass rules
@@ -441,6 +534,16 @@ Conclusion per requirement ID, with provisional items and expiry:
 - **No circular limits.** A limit published by the manufacturer after
   seeing bench results, or looser than a standard floor, does not
   convert a fail into a pass (OBS-0.2, OBS-0.3).
+- **Shakedown, freeze, and sacrificial accounting (OBS-12.11–OBS-12.13).**
+  Shakedown runs are calculated and reported as exploratory only and never
+  enter claim arithmetic, sample counts, or worst-unit selection for a
+  claim. Claim calculations pool only runs whose firmware, limit-table,
+  calibration-constant, and safety-threshold hashes match the frozen
+  configuration, or an evidenced pre-registered equivalence rule;
+  mismatched runs are reported separately. Destructive-step results state
+  whether the unit was a claim unit measured non-destructively first or a
+  designated sacrificial unit, and sample accounting reconciles every
+  selected unit to its disposition.
 
 ## 9. Worked example — invented numbers only
 
@@ -553,7 +656,12 @@ prove nothing about a real body.
 
 ## 10. Open calibration questions, prioritised
 
-Real bench numbers must answer these, in roughly this order:
+Real bench numbers must answer these, in roughly this order. Stated
+prediction, to be tested rather than assumed: the first open parameter
+expected to move is neighbour-heating rate after load shedding (question
+2), because it is measured early in the combined sequence and directly
+sets combined ceilings. Shakedown anomalies come before all of these:
+they are reported under OBS-12.11 whether or not they are flattering.
 
 1. **Thermal steady state and derating.** What hold duration, trend
    window/tolerance, and ambient tolerance make knee ratings comparable
@@ -602,6 +710,10 @@ Real bench numbers must answer these, in roughly this order:
 13. **Pre-registration administration.** Deposit/escrow practice, hash
     and timestamp conventions, and amendment reporting that reviewers can
     check cheaply at production scale.
+14. **Operational-lock practice.** Shakedown anomaly rates and disposition
+    time, configuration-equivalence evidence for firmware/limit changes,
+    and sacrificial-unit provisioning by claim type, so OBS-12.11–OBS-12.13
+    cost is predictable without weakening the locks.
 
 Until measured answers exist, the honest status of each affected
 parameter is provisional with an OBS-0.10 expiry — not conformance by
