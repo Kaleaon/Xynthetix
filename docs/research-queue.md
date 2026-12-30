@@ -2004,3 +2004,16 @@ below feeds that destination:
   basket validity/indexation, and witness/batch administration
   remain open. README and backlog updated to v0.4. Doc-only
   change; no code changed and no code tests were run.
+  Push verified: remote main
+  ebe2e2fcd130258fff35cd6bfebe49313e90738f, tree
+  f41e73e42cb75c0f3787878f3d41d463c2876ad0, message/date match
+  local commit 680aa75; files confirmed on main at
+  `docs/open-body-service-standard.md` (84,225 bytes) and
+  `docs/reference-body-service-walkthrough.md` (22,680 bytes).
+  Checks: revised standard and walkthrough read back, Markdown
+  links in changed files resolved, `git diff --check` passed,
+  added lines scanned for private names and placeholder text,
+  walkthrough arithmetic checked (mass, S3 fractions, spares
+  basket, degraded ceilings), disk 77 GB free, and the
+  untracked pre-existing draft in docs/ left untouched and
+  uncommitted.
