@@ -1905,3 +1905,13 @@ below feeds that destination:
   and backlog item updated to v0.2/eight cases. Doc-only change; no
   code changed and no code tests were run. Push status: see
   verification entry below.
+  Push verified: remote main
+  2ffd4d787f312ed5b87cd73c7b35ad5faab92356, tree
+  6e80e54537a0945078005bf45a5b317af2a837be, message/date match
+  local commit 5249f9a; file confirmed on main at
+  `docs/open-body-service-standard.md` (60,216 bytes). Checks:
+  revised document read back, Markdown links in changed files
+  resolved, `git diff --check` passed, added lines scanned for
+  private names and placeholder text, disk 77 GB free, and the
+  untracked pre-existing draft in docs/ left untouched and
+  uncommitted.
