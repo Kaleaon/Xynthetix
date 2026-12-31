@@ -188,6 +188,14 @@ Everything in this repository is open source and stays open source.
   note's boiling-point figure), flux margin vs Kengoro/Hochberg/
   hydrogel demos, the humidity bound, and drainable/no-aerosol
   water hygiene
+- [Phase-change thermal buffer](docs/phase-change-thermal-buffer.md) —
+  PCM sized as a thermal capacitor, not a radiator: ~2.6 kg installed
+  of 35 °C-class material absorbs the 100 W hot-room shortfall for
+  one hour and no more, recharge into a colder sink is the real
+  specification, pure paraffin's 0.2 W/(m·K) forces thin packets or
+  graphite composites, microencapsulated skin textile buffers about
+  a minute at body scale and counts as touch-feel only, and
+  kilograms of wax inside a soft body are a fuel load to engineer
 - [Skin systems survey](docs/skin-systems-survey.md) — cast silicone
   vs 3D-printed elastomers, fur/hair attachment, and thickness vs
   tactile transparency, with a worked skin mass budget and the

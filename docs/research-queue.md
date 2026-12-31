@@ -190,6 +190,11 @@ below feeds that destination:
       hidden-panel vs damp-skin placement, gating, humidity bound,
       water hygiene — closes the power-thermal budget §5 question.
       → `docs/evaporative-skin-hot-room.md` (2026-12-24).
+- [x] Phase-change thermal buffer: PCM torso bank vs hotspot pads
+      vs microencapsulated skin textile, installed-enthalpy
+      derating, conductivity wall, recharge specification, fuel
+      load — fills the no-PCM gap flagged in the materials update.
+      → `docs/phase-change-thermal-buffer.md` (2026-12-31).
 
 ### Sensing & control
 - [x] Conductive yarn options for tactile sensing: resistance per
@@ -2248,3 +2253,32 @@ below feeds that destination:
   for private names and placeholder text, disk 76 GB free, and the
   untracked pre-existing draft in docs/ left untouched, unread, and
   uncommitted.
+
+- **2026-12-31 (Thu)** — Added
+  `docs/phase-change-thermal-buffer.md`. The skin/power/thermal
+  backlog was fully checked off, so this took the next gap in the
+  workstream: the materials update's flag that the power-thermal
+  budget contains no phase-change material anywhere. Headline
+  findings: PCM is a thermal capacitor, not a radiator — at an
+  installed planning figure of 140 kJ/kg (240 kJ/kg pure HC grade
+  derated for packaging, expansion void, and incomplete melting),
+  absorbing the 100 W hot-room shortfall for one hour costs
+  ~2.6 kg of torso buffer, and carrying the 27 °C-room shortfall
+  all day would cost ~17.9 kg, so PCM covers hot intervals, not
+  hot days. Recharge is the binding specification: a 28 °C bank
+  can never refreeze in a 30 °C room, so the melt point must be
+  chosen for the recharge environment (35 °C class plus docked
+  cold plate). Pure paraffin at 0.2 W/(m·K) cannot ingest 100 W
+  through a 6.4 mm packet (~47 W at a 3 K gradient over 0.5 m²),
+  forcing thin pouches or graphite composites — which trade
+  latent heat down to ~113 kJ/kg for 6.0 W/(m·K). Salt hydrates
+  offer ~1.8× the volumetric density but carry incongruent-
+  melting, supercooling, and cycling degradation. Microencapsulated
+  PCM fabric (6.3 J/g at 8 wt% loading) buffers ~36 seconds of
+  100 W excess at whole-body scale: touch-feel only, budgeted at
+  zero cooling watts. Kilograms of paraffin in a soft body are a
+  fuel load; expandable-graphite coating data (LOI 18.7% → 31.8%,
+  peak heat release cut ~65%) bounds the mitigation. 9 sources
+  cited, all opened/read. Doc-only change; no code changed, no
+  tests to run. README linked. Push status: see verification
+  entry below.
