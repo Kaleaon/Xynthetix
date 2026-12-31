@@ -2282,3 +2282,8 @@ below feeds that destination:
   cited, all opened/read. Doc-only change; no code changed, no
   tests to run. README linked. Push status: see verification
   entry below.
+  Push verified: remote main
+  9dee797c07f1741711d02f772bb267ce62b47bc3, message/date match
+  local commit baefc65. Checks: `git diff --check` passed, disk
+  72 GB free, and the untracked pre-existing draft in docs/ left
+  untouched and uncommitted.
