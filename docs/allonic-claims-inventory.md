@@ -504,3 +504,128 @@ one completed pilot — and performance claims that are, as of
 2026-11-23. Update policy: add new claims as dated addenda; do not
 silently edit earlier entries — Allonic's claims changing over time
 is itself data.*
+
+---
+
+## Verification addendum — 2027-01-01
+
+Source-by-source re-verification of the v1.0 inventory above, fetched
+fresh on 2027-01-01. Audit by Tallis; no claim below is a correction
+to v1.0 unless stated.
+
+**Headline:** no inventoried claim has been withdrawn, contradicted,
+or superseded by its source. Allonic has published no new
+first-party claims, announcements, funding, pilots, products,
+prices, specs, or measurements since 2026-11-23 that this pass
+could find. The v1.0 summary still stands: a plausible process,
+demonstrated hands, one completed pilot, and performance claims
+entirely unaccompanied by published measurement.
+
+### Per-claim status
+
+- **A1–A10 (machine/platform): unchanged.** Pulse 2.0 interview
+  (2026-09-01), Robotics 24/7 and ASSEMBLY (February 2026),
+  EU-Startups, Robotics & Automation News, RobotToday, Startup
+  Hungary, Tech.eu, and Industrial Atlas all re-fetched in full;
+  quoted wording present verbatim. The Formnext Awards page now
+  leads with winners, but the Allonic Start-up Award finalist entry
+  remains intact with the A6/A8 wording. No software name, format,
+  timed build, absolute gen-2 figures, machine price, or service
+  terms have appeared.
+- **B1–B6 (materials/tissue): unchanged.** Homepage re-fetched
+  2027-01-01: "Hands that don't break. The smallest component is
+  the bone", "No tiny hinges, bearings, or fragile mechanisms",
+  and "Don't bother with repairs, just swap as needed. At a
+  fraction of the cost" all verbatim. B6 negative finding stands:
+  no fibre material identification, braid specification, tensile,
+  stiffness, fatigue, cycle-life, load, grip, or environmental
+  data published.
+- **C1–C4 (robots/bodies): unchanged.** Prototype page re-fetched:
+  "16 actuators. 32 actuated degrees of freedom" verbatim, still
+  no weight, grip force, payload, range of motion, or
+  repeatability. DEPLOY registry still research-stage, last
+  reviewed 2026-10-10, no verified deployment or price. No named
+  customer, swap time, interface standard, or cost published.
+- **D1, D4, D5, D8: unchanged.** "Backed by OpenAI" remains
+  headline framing over individual angels; "ASML of robotics"
+  remains the investor's framing; Westworld remains commentary;
+  founding year still disagrees across directories (2021 vs 2025),
+  with Allonic's own site stating none.
+- **D6 (directory spec table): unchanged, and propagating.**
+  Humanoid Guide's Hand MK2 table is unchanged (3 kg strength,
+  0.45 kg, 15 DOF, no sensors, prototype). A RoboGeeks page
+  (https://robogeeks.org/robots/allonic-hand-mk2, fetched
+  2027-01-01, publication date not established) now mixes the
+  directory weight (450 g) with Allonic's own counts (32 DOF,
+  16 actuators). Directory figures are acquiring a life of their
+  own; neither figure is Allonic-published.
+- **D7: source present, text unchanged.** Deeplist still carries
+  the "no weak points" formulation; its page also now states
+  founded 2021 and repeats the gen-2 figures. When that expansion
+  appeared cannot be proven from the fetch.
+
+### Numbers audit refresh
+
+No change as of 2027-01-01. Every quantitative claim in the v1.0
+table was re-confirmed at its source. No new quantitative claim,
+price, specification, or measurement was found. The absent list
+remains accurate as far as this pass could verify: machine price,
+part price, build envelope, absolute yarn/carrier counts, timed
+build for a named part with defined start/stop, any mechanical
+test result, repeatability or yield figures, pilot metrics.
+
+### Patents negative finding, restated
+
+Fresh searches on 2027-01-01 surfaced no patent application or
+grant naming Allonic or its founders. The Hungarian Intellectual
+Property Office story was re-fetched: it names the founders and
+the 3D Tissue Braiding Technology and cites no patent number.
+The v1.0 caveat still applies: applications typically publish
+about 18 months after filing, so absence of a published document
+is not proof no application exists. Allonic's own word remains
+"proprietary" (see D3).
+
+### New third-party material since 2026-11-23
+
+No new Allonic first-party material was found. Third-party only:
+
+- **Biped.news dexterous-hand taxonomy** (checked 2026-12-26)
+  lists the braided hand under tendon drive, corroborating
+  16 actuators / 32 DOF, and notes no published service interval.
+  http://biped.news/dexterous-hand-taxonomy
+- **Biped.news funding tracker** (checked 2026-12-26, latest
+  record 2026-12-25): Allonic's only entry remains the
+  2026-02-10 $7.2M pre-seed. No new round recorded.
+  https://biped.news/funding-tracker
+- **Springer BICA 2026 chapter** (first online 2026-12-02),
+  "Comparative Analysis of Kinematics and Control in Finger
+  Prostheses: From Classical Hinges to Biomimetic Structures
+  Like Allonic", citing allonic.co. Paywalled beyond preview;
+  whether it repeats or adds claims could not be verified.
+  https://link.springer.com/chapter/10.1007/978-3-032-44649-7_36
+
+### Gap in v1.0, flagged not backdated
+
+- **€1 million NRDIO Fast Track grant, December 2025.**
+  February 2026 LinkedIn posts report Allonic received a €1M
+  NRDIO grant "in last December", i.e. December 2025, before
+  this inventory was compiled. v1.0 does not mention it. Recorded
+  here as a pre-inventory funding fact, third-party reported,
+  not as a post-November development.
+
+### Could not verify in this pass
+
+- **Sifted** article body returned paywall-scrambled text on
+  direct fetch; headline and description readable, body not
+  verifiable line by line. Items resting partly on Sifted: A2
+  endpoint quote, A4 "a couple of minutes" version, A10
+  business-model account, C2 manipulators focus.
+- **D2/D3 primary source** (Threads post) was not re-fetched;
+  independent corroboration exists that the coverage ran
+  2026-03-17. Neither Meta nor NASA appears as an investor in
+  any funding report or Allonic statement found.
+- **Crunchbase** shows a news item dated 2026-12-23 behind its
+  paywall; content unverifiable, not treated as a new claim.
+- **Springer chapter** body paywalled (above).
+- **RoboGeeks and Deeplist** page dates not established, so
+  their content cannot be dated relative to 2026-11-23.
