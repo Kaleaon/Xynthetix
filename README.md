@@ -108,6 +108,13 @@ Everything in this repository is open source and stays open source.
   grades from datasheets, pelvis/feet/head placement, contact-aided
   invariant EKF vs simpler filters, and why calibration and contact
   correction matter more than navigation-grade bias stability
+- [Thermal sensing for skin](docs/thermal-sensing-skin.md) —
+  temperature sensing at two depths per heater zone: why 3 mm of
+  silicone (~84 s lag, 0.8–2.3 K gradient) defeats any single
+  sensor, pulsed-excitation NTCs as the field sensor, Pt1000 and
+  ±0.1 °C digital ICs demoted to reference nodes, infrared
+  rejected for control on emissivity arithmetic, and the fault
+  checks the physics allows
 - [Body plan research map](docs/body-plan-research-map.md) —
   subsystem decomposition, open questions, first experiments, and
   scaling for complete synthetic bodies

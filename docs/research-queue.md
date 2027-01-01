@@ -223,6 +223,10 @@ below feeds that destination:
       point latency budgets, MEMS grades from datasheets, placement,
       contact-aided estimation, costed pelvis/feet/head set.
       → `docs/imu-vestibular-balance-sensing.md` (2026-12-25).
+- [x] Thermal sensing for skin: two-depth NTC pairs per heater
+      zone, pulsed excitation, Pt1000/digital-IC reference roles,
+      infrared emissivity veto, fault detection and calibration.
+      → `docs/thermal-sensing-skin.md` (2027-01-01).
 
 ### Landscape & safety
 - [x] Allonic 3D Tissue Braiding: public technical claims inventory,
@@ -2287,3 +2291,29 @@ below feeds that destination:
   local commit baefc65. Checks: `git diff --check` passed, disk
   72 GB free, and the untracked pre-existing draft in docs/ left
   untouched and uncommitted.
+
+- **2027-01-01 (Fri)** — Added `docs/thermal-sensing-skin.md`.
+  The sensing & control backlog was fully checked off, so this
+  took the next gap in the workstream: thermal sensing is in the
+  queue scope and assumed by the skin-heater note (element-bonded
+  sensor, 39 °C software limit) but was never specified.
+  Headline findings: one sensor per zone cannot serve both
+  heater control and contact perception, because 3 mm of
+  silicone is an ~84 s diffusion lag and a 0.8–2.3 K gradient
+  at working fluxes, so the design is two NTCs per zone at two
+  depths (element + ≤1 mm under the surface), which also makes
+  heat flux and sensor-detach faults observable. Excitation
+  must be pulsed or high-series-resistance: a stiff 3.3 V/10 kΩ
+  divider dissipates ~260 µW in the thermistor, while 47 kΩ
+  series gives ~25 µW at −12.7 mV/K. Lead resistance decides
+  the field technology — 2 Ω of harness is 0.008 K on a 10 kΩ
+  NTC but 0.5 K on a Pt1000 (3.9 Ω/K) — so platinum RTDs and
+  ±0.1 °C digital ICs (TMP117/STS35 class, 2–4 I²C addresses
+  per bus) become sparse reference nodes for in-place
+  recalibration, not the field. Infrared is rejected for skin
+  control: emissivity error alone misreads a 36 °C surface by
+  0.3–2.1 K. Error budget after calibration ≈0.25–0.45 K,
+  dominated by sensor depth, not part accuracy. 7 sources
+  cited, all opened/read. Doc-only change; no code changed, no
+  tests to run. README linked. Push status: see verification
+  entry below.
