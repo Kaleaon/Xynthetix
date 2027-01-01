@@ -2317,3 +2317,11 @@ below feeds that destination:
   cited, all opened/read. Doc-only change; no code changed, no
   tests to run. README linked. Push status: see verification
   entry below.
+  Push verified: remote main
+  54daf84aa9314d844c41705ce321fabead484f42, message/date match
+  local commit 7c644473; file confirmed on main at
+  `docs/thermal-sensing-skin.md` (18,988 bytes). Checks:
+  `git diff --check` passed, added lines scanned for private
+  names, internal doc links resolved, disk 71 GB free, and the
+  untracked pre-existing draft in docs/ left untouched and
+  uncommitted.
