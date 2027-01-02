@@ -2361,3 +2361,13 @@ below feeds that destination:
   all opened/read. Doc-only change; no code changed, no tests
   to run. README linked. Disk: 68 GB free, above the 55 GB
   floor. Push status: see verification entry below.
+  Push verified: remote main
+  b990b13db031084dcfe1f6c59a16c7bd11239111, message/date match
+  local commit 3006ada; file confirmed on main via contents API
+  (docs/eu-machinery-standards-list-2027-01-02.md, 11,146 bytes).
+  Note: remote main had moved since the Jan 1 push (merged PRs
+  #1/#2, head c96201d3); local history was synced first
+  (55efa35, tree verified identical to remote) so the push did
+  not revert the merged audit work. Checks: `git diff --check`
+  passed, added lines scanned for private names, untracked
+  pre-existing draft in docs/ left untouched and uncommitted.
