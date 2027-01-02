@@ -306,6 +306,12 @@ Everything in this repository is open source and stays open source.
   standards), ISO 13482 edition 2 still under publication with the
   person-carrier question open, ISO/CD 25785-1 explicitly
   industrial-only, and the AI Act high-risk dates
+- [EU Machinery standards list — OJ verification 2027-01-02](docs/eu-machinery-standards-list-2027-01-02.md) —
+  Decision (EU) 2026/2813 as published 31 Dec 2026 and applying
+  20 Jan 2027: 793 references, 553 restricted (388 excluding
+  protection against corruption), the robot rows and their
+  restrictions, EN ISO 13482:2014 cited while edition 2 stays
+  under publication, and the technical-file shape that forces
 - [Cybersecurity as a safety function](docs/cybersecurity-protection-against-corruption.md) —
   protection against corruption for a synthetic body: EN 50742:2026
   scope/method (closing the Dec 19 gap), Machinery Regulation Annex III

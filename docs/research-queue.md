@@ -269,6 +269,13 @@ below feeds that destination:
       `docs/reference-body-service-walkthrough.md` and knee-bundle
       bench protocol `docs/knee-bundle-bench-protocol.md`.
 
+- [x] EU Machinery Regulation harmonised-standards list, OJ
+      verification: Decision (EU) 2026/2813 as published
+      31 Dec 2026, robot-row restrictions, ISO 13482 ed.2 still
+      uncited — closing the Dec 19 note's final-OJ-text gap.
+      → `docs/eu-machinery-standards-list-2027-01-02.md`
+      (2027-01-02).
+
 ## Log
 
 - **2026-11-23 (Mon)** — Queue created; first run started:
@@ -2325,3 +2332,32 @@ below feeds that destination:
   names, internal doc links resolved, disk 71 GB free, and the
   untracked pre-existing draft in docs/ left untouched and
   uncommitted.
+
+- **2027-01-02 (Sat)** — Added
+  `docs/eu-machinery-standards-list-2027-01-02.md`. The landscape &
+  safety backlog was fully checked off, so this closed the open
+  item the Dec 19 status note left: the final Official Journal
+  text. Decision (EU) 2026/2813 was published 31 Dec 2026 and
+  applies 20 Jan 2027 with Regulation (EU) 2023/1230; the
+  Directive-era list does not carry over. Published-list shape
+  (secondary counts of the annex, EUR-Lex fetch failed this
+  session and that limit is stated in the doc): 793 references
+  (1 type-A, 93 type-B, 699 type-C), 553 restricted, 388
+  excluding Annex III 1.1.9 protection against corruption, 354
+  excluding parts of 1.2.1 (tracing log + self-evolving control),
+  236 excluding 1.2.6 power/communication failure, 59 already
+  carrying withdrawal dates. Robot rows: EN ISO 13482:2014 cited
+  (row 386, restricted on 1.1.9/1.2.1) while ISO 13482 edition 2
+  was re-checked live and remains stage 60.00 under publication
+  (© ISO 2027) — so the Jan 20 presumption route runs through
+  the 2014 edition plus EN 50742:2026 (row 83, unrestricted) for
+  corruption; EN ISO 10218-1/-2:2025 restricted, 2011 editions
+  withdrawn 7 Sep 2028; no humanoid/legged entry anywhere, and
+  the home-humanoid machinery-vs-appliance classification stays
+  officially unresolved. Design-in-now: organise the technical
+  file by Annex III point, build the five-year tracing log, keep
+  the safety envelope outside any self-evolving controller, and
+  evidence loss-of-power behaviour directly. 5 sources cited,
+  all opened/read. Doc-only change; no code changed, no tests
+  to run. README linked. Disk: 68 GB free, above the 55 GB
+  floor. Push status: see verification entry below.
